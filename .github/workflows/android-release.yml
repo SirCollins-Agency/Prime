@@ -34,17 +34,13 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        run: |
-          if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
-            echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-          elif command -v sdkmanager >/dev/null 2>&1; then
-            dirname "$(command -v sdkmanager)" >> "$GITHUB_PATH"
-          else
-            echo "Android sdkmanager not found" >&2
-            exit 1
-          fi
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
+            ndk;27.1.12297006
 
       - name: Enable Yarn
         run: |

@@ -69,6 +69,21 @@ Before cutting a release, bump the version in `package.json`, `.version` and `an
 (`versionCode` and `versionName`) and add an entry to `src/utils/changelog.ts`. The in-app
 "What's new" modal looks up the entry that matches the installed `versionName`.
 
+### Automated GitHub releases
+
+Pushing a tag matching `v*` runs `.github/workflows/android-release.yml`, which builds the signed arm64
+release APK, uploads it as an artifact, and publishes it to a GitHub Release as `Prime.apk` with a
+`Prime.apk.sha256` checksum. The workflow expects these repository Actions secrets:
+
+- `PRIME_KEYSTORE_BASE64` - base64-encoded `android/app/anythingllm-upload-key.keystore` (alias
+  `anythingllm-keystore`)
+- `PRIME_KEYSTORE_PASSWORD`
+- `PRIME_KEY_PASSWORD`
+
+The README's **Download APK** button links directly to
+`https://github.com/SirCollins-Agency/Prime/releases/latest/download/Prime.apk`, so the newest release is
+immediately downloadable from the repository page.
+
 ### Compatibility identifiers
 
 Prime upgrades existing AnythingLLM Mobile installs in place and preserves their data. The following legacy
