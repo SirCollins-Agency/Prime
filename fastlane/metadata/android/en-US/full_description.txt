@@ -1,11 +1,13 @@
-Unlock the power of AI with Private AI Chat, the ultimate app for secure and private conversations with LLMs. The app brings the sophistication of cutting-edge AI directly to your device, ensuring your chats remain confidential and offline.
+Prime is a private, local-first AI assistant that lives in your pocket, not in the cloud. Chat with models running on your device, import GGUF files from your phone or a direct URL, browse Hugging Face, or connect to your own server or cloud provider.
 
 Key Features:
-- Offline Chatting: Interact with advanced AI models directly on your device without the need for an internet connection.
-- The app supports GGUF formats, allowing you to either load models locally or search directly in Hugging Face.
-- Secure & Private: Your data never leaves your device. All conversations are processed locally, providing security and peace of mind.
+- On-device chat: Run GGUF models locally with llama.rn, with automatic memory fit checks and a prompt budget that keeps conversations inside the model context window.
+- Flexible model import: Import GGUF files from your device with progress and validation, download models from Hugging Face, or add a model from a direct URL. Downloads can be paused, resumed and retried.
+- Deep native integration: Ask with Prime from any app's text-selection menu, use Prime as your Android assistant, and share files or links straight into a chat (Android).
+- Private by design: Conversations, documents, embeddings and tool results stay on your device unless you choose a cloud provider or server.
+- Powerful tools: Web search and reading, memory, scheduled jobs, calendar, reminders, document reading and generation, chat export and voice input.
 
 How It Works:
-- Download & Install: Get the app from the App store (or) Play store (or) F-Droid and install it on your device.
-- Download Model Weights: Connect to the Internet to download the required model weights (in GGUF format, e.g., from Huggingface).
-- Chat Offline: Once setup is complete, enjoy private, offline conversations with the model anytime, anywhere.
+- Download & Install: Get Prime from the Play Store and install it on your device.
+- Choose a model: Import a local GGUF, browse Hugging Face, or connect a provider. Model weights stay on your device for offline use.
+- Chat: Start a conversation, attach documents or images, or use voice input. Your data stays on your device.

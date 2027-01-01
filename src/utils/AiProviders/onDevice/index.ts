@@ -30,8 +30,10 @@ export type IOnDeviceAvailableModel = {
   provider?: string;
   /** True when the model was found in storage but is not in any list we know about */
   isUnknown?: boolean;
-  /** True when the user added this model from Hugging Face (see `utils/models/imported`) */
+  /** True when the user added this model from Hugging Face, a URL or local storage (see `utils/models/imported`) */
   isImported?: boolean;
+  /** Where an imported model came from. */
+  source?: 'huggingface' | 'url' | 'local';
   imageUrl?: string | null;
   /** Vision projector that must be downloaded next to the model for image input - catalog models only. */
   mmproj?: Model['mmproj'];
@@ -259,11 +261,12 @@ export default class OnDeviceProvider extends BaseOpenAILikeProvider {
       id: m.modelId,
       modelId: m.modelId,
       name: m.name,
-      description: m.repoId ? describeImportedModel(m) : m.description,
+      description: describeImportedModel(m) || m.description,
       size: m.size,
       downloadUrl: m.downloadUrl,
       isPreset: false,
       isImported: true,
+      source: m.source,
       provider: m.author,
       imageUrl: null,
     }));

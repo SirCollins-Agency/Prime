@@ -19,7 +19,7 @@ interface SpecialToolsProps {
 /**
  * Settings > Special tools: the system-level integrations that live outside the app's own screens.
  * Each one can be switched off here so it stops appearing in the OS. Today that is Context awareness,
- * the "Ask with AnythingLLM" entry in other apps' text-selection toolbars (Android).
+ * the "Ask with Prime" entry in other apps' text-selection toolbars (Android).
  */
 export default function SpecialTools({ goToPage }: SpecialToolsProps) {
   const { t } = useTranslation();
@@ -91,7 +91,7 @@ function ContextAwarenessSetting() {
         <View className="flex flex-row items-center justify-between" style={{ gap: 12 }}>
           <View className="flex flex-row items-center flex-1" style={{ gap: 10 }}>
             <TextAa size={20} color={palette.icon} />
-            <Text className="text-white light:text-[#0E0F0F] text-lg">{t('settings.special_tools.ask_with_anythingllm_toggle')}</Text>
+            <Text className="text-white light:text-[#0E0F0F] text-lg">{t('settings.special_tools.ask_with_prime_toggle')}</Text>
           </View>
           {available ? (
             <ToggleSwitch isOn={enabled ?? true} onToggle={toggle} />

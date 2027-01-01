@@ -53,7 +53,7 @@ export default function OnboardingWelcome() {
             <View className="flex flex-col items-start flex-1" style={{ maxWidth: 460, gap: 28 }}>
               <View className="flex flex-col items-start gap-y-3">
                 <Text className="text-[#B2DDFF] light:text-[#0284C7] text-2xl">{t('onboarding.welcome.title')}</Text>
-                <Image source={require("@/assets/logo/anything-llm.png")} resizeMode="contain" style={{ width: 330, height: 48, tintColor: isLight ? palette.icon : undefined }} />
+                <Image source={isLight ? require("@/assets/logo/prime-logo-dark.png") : require("@/assets/logo/prime-logo.png")} resizeMode="contain" style={{ width: 330, height: 86 }} />
               </View>
               <Text className="text-white light:text-[#0E0F0F] text-xl" style={{ lineHeight: 30 }}>
                 {t('onboarding.welcome.description')}
@@ -83,7 +83,7 @@ export default function OnboardingWelcome() {
         <View className="flex flex-col h-full justify-between py-4">
           <View className="flex flex-col justify-center items-center gap-y-2">
             <Text className="text-[#B2DDFF] light:text-[#0284C7] text-xl">{t('onboarding.welcome.title')}</Text>
-            <Image source={require("@/assets/logo/anything-llm.png")} resizeMode="contain" style={{ width: 220, height: 32, tintColor: isLight ? palette.icon : undefined }} />
+            <Image source={isLight ? require("@/assets/logo/prime-logo-dark.png") : require("@/assets/logo/prime-logo.png")} resizeMode="contain" style={{ width: 220, height: 57 }} />
           </View>
           <Image
             source={WELCOME_ART}

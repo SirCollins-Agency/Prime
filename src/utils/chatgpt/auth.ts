@@ -29,7 +29,7 @@ const SCOPES = 'openid profile email offline_access resource.invoke chatgpt.toke
 /** The scope that lets us bill requests to the user's ChatGPT plan. The consent screen lets users decline it. */
 const PLAN_USAGE_SCOPE = 'chatgpt.tokens.use.direct';
 const DYNAMIC_CLIENT_ID = 'dynamic_agent_client';
-const APP_NAME = 'AnythingLLM';
+const APP_NAME = 'Prime';
 /** Replaced by the native module with the port it is listening on. */
 const PORT_PLACEHOLDER = '__LOOPBACK_PORT__';
 /** Must stay exactly this - the docs: "`/callback` does not match `/auth/callback`". */
@@ -37,7 +37,9 @@ const CALLBACK_PATH = '/auth/callback';
 const SIGN_IN_TIMEOUT_MS = 10 * 60_000;
 /** Refresh this long before the access token expires so a request never goes out with a dying token. */
 const REFRESH_SKEW_MS = 2 * 60_000;
-const KEYCHAIN_SERVICE = 'com.anythingllm.chatgpt';
+const KEYCHAIN_SERVICE = 'app.prime.chatgpt';
+/** Legacy service holding an existing ChatGPT session; migrated on first read. */
+const LEGACY_KEYCHAIN_SERVICE = 'com.anythingllm.chatgpt';
 
 type StoredCredentials = {
   email: string;
@@ -179,7 +181,19 @@ class ChatGPTAuth {
   private async load(): Promise<StoredCredentials | null> {
     if (this.credentials !== undefined) return this.credentials;
     try {
-      const stored = await Keychain.getGenericPassword({ service: KEYCHAIN_SERVICE });
+      let stored = await Keychain.getGenericPassword({ service: KEYCHAIN_SERVICE });
+      if (!stored) {
+        const legacy = await Keychain.getGenericPassword({ service: LEGACY_KEYCHAIN_SERVICE });
+        if (legacy) {
+          const parsed = JSON.parse(legacy.password) as StoredCredentials;
+          await Keychain.setGenericPassword(parsed.email || 'chatgpt', legacy.password, {
+            service: KEYCHAIN_SERVICE,
+            accessible: Keychain.ACCESSIBLE.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+          });
+          await Keychain.resetGenericPassword({ service: LEGACY_KEYCHAIN_SERVICE }).catch(() => false);
+          stored = legacy;
+        }
+      }
       this.credentials = stored ? (JSON.parse(stored.password) as StoredCredentials) : null;
     } catch (error) {
       log('Could not read stored credentials', error);
@@ -199,7 +213,10 @@ class ChatGPTAuth {
 
   private async clear() {
     this.credentials = null;
-    await Keychain.resetGenericPassword({ service: KEYCHAIN_SERVICE }).catch(() => false);
+    await Promise.all([
+      Keychain.resetGenericPassword({ service: KEYCHAIN_SERVICE }).catch(() => false),
+      Keychain.resetGenericPassword({ service: LEGACY_KEYCHAIN_SERVICE }).catch(() => false),
+    ]);
   }
 
   async getAccount(): Promise<ChatGPTAccount | null> {

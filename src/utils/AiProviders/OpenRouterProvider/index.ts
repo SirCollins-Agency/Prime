@@ -63,12 +63,12 @@ class OpenRouterProvider extends BaseOpenAILikeProvider {
     this.client = new OpenAILite({
       apiKey: this.apiKey,
       baseURL: this.baseURL,
-      // App attribution so usage shows up under AnythingLLM on openrouter.ai/rankings
+      // App attribution so usage shows up under Prime on openrouter.ai/rankings
       // - same headers the desktop server sends (utils/AiProviders/openRouter).
       // https://openrouter.ai/docs/api-reference/overview#headers
       defaultHeaders: {
-        'HTTP-Referer': 'https://anythingllm.com',
-        'X-Title': 'AnythingLLM Mobile',
+        'HTTP-Referer': 'https://prime.app',
+        'X-Title': 'Prime Mobile',
       },
     });
     this.log(`${this.connectionProvider} initialized with model ${this.model}`);

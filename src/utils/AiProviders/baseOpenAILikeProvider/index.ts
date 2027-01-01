@@ -20,6 +20,8 @@ import WorkspaceChatSummary, { type ChatSummaryType } from "@/database/models/Wo
 import { chatsAfterSummary } from "@/utils/chat/compaction";
 import TokenManager from "@/utils/tiktoken";
 import { contextLimitFlags } from "@/utils/chat/contextLimit";
+import { ContextWindowError, fitChatMessagesToBudget, isContextLimitError, sanitizeToolMessageSequence } from "@/utils/chat/contextBudget";
+import { truncateMiddle } from "@/utils/chat/contextCompaction";
 
 interface BaseLLMProviderConfig {
   provider: string;
@@ -554,20 +556,22 @@ export default abstract class BaseOpenAILikeProvider {
     // has room for retrieved chunks.
     const fullDocuments = this.isExternalProvider ? await this.getFullContextDocuments(threadSlug, onStatus) : [];
 
+    const formattedMessages = this.constructMessages({
+      chatHistory: shaped.history,
+      userPrompt: userPrompt.prompt as string,
+      attachments: (userPrompt.response?.attachments ?? []) as IAttachment[],
+      contextTexts: shaped.contextTexts,
+      summary: shaped.summary,
+      memories,
+      documentsBlock: formatDocumentsBlock(fullDocuments),
+    });
+
     return {
       citations: [
         ...this.buildDocumentCitations(vectorSearchResults),
         ...this.buildFullDocumentCitations(fullDocuments),
       ],
-      formattedMessages: this.constructMessages({
-        chatHistory: shaped.history,
-        userPrompt: userPrompt.prompt as string,
-        attachments: (userPrompt.response?.attachments ?? []) as IAttachment[],
-        contextTexts: shaped.contextTexts,
-        summary: shaped.summary,
-        memories,
-        documentsBlock: formatDocumentsBlock(fullDocuments),
-      }),
+      formattedMessages,
     }
   }
 
@@ -760,22 +764,189 @@ export default abstract class BaseOpenAILikeProvider {
   }
 
   /**
+   * Counts a chat request the way providers charge it: message roles/content overhead plus the
+   * serialized tool schema (if any). Falls back to a conservative character estimate when the
+   * tokenizer cannot run for a model id.
+   */
+  private estimateRequestTokens(messages: any[], tools: any[] = []): number {
+    let messageTokens = 0;
+    try {
+      const manager = new TokenManager();
+      messageTokens = messages.reduce((sum, message: any) => {
+        const content = typeof message?.content === 'string'
+          ? message.content
+          : JSON.stringify(message?.content ?? '');
+        const body = `${message?.role ?? ''}: ${content}`;
+        let count = 0;
+        try { count = manager.countFromString(body); } catch { count = Math.ceil(body.length / 4); }
+        return sum + count + 4;
+      }, 3);
+    } catch {
+      messageTokens = messages.reduce((sum, message: any) => {
+        const content = typeof message?.content === 'string' ? message.content : JSON.stringify(message?.content ?? '');
+        return sum + Math.ceil(content.length / 4) + 4;
+      }, 3);
+    }
+    if (!tools?.length) return messageTokens;
+    const toolText = JSON.stringify(tools);
+    let toolTokens = 0;
+    try { toolTokens = new TokenManager().countFromString(toolText); } catch { toolTokens = Math.ceil(toolText.length / 4); }
+    return messageTokens + toolTokens;
+  }
+
+  private async windowForRequest(): Promise<number | null> {
+    try {
+      const window = await Promise.race([
+        this.contextWindow().catch(() => null),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 1_500)),
+      ]);
+      return typeof window === 'number' && window > 0 ? Math.floor(window) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Fits messages and tool schemas into the model's known context window before a request is made.
+   * Messages are trimmed first (oldest history, then oversized optional content), then tool schemas
+   * are kept up to the remaining room. Unknown windows pass through untouched and rely on the
+   * request retry + typed error mapping instead.
+   */
+  protected async prepareRequestForWindow(
+    messages: any[],
+    tools: any[] = [],
+    windowOverride?: number | null,
+  ): Promise<{ messages: any[]; tools: any[] }> {
+    const window = windowOverride ?? await this.windowForRequest();
+    if (!window || window <= 64) return { messages, tools };
+    const replyReserve = Math.min(4096, Math.max(64, Math.floor(window * 0.1)));
+    const budget = Math.max(32, window - replyReserve);
+
+    const tokensForMessages = (items: any[]) => {
+      const count = this.estimateRequestTokens(items, []);
+      return count;
+    };
+
+    if (this.estimateRequestTokens(messages, tools) <= budget) return { messages, tools };
+
+    const fitted = fitChatMessagesToBudget({
+      messages: messages as any[],
+      maxTokens: budget,
+      countTokens: tokensForMessages,
+      truncate: (text, maxChars) => truncateMiddle(text, maxChars),
+    });
+    let workingMessages = fitted.messages as any[];
+
+    // Hard guard: if template/system overhead alone could not be fitted (for example an enormous
+    // fixed system message that the helper refused to drop), remove all optional history to be sure.
+    workingMessages = sanitizeToolMessageSequence(workingMessages);
+    let messageTokens = this.estimateRequestTokens(workingMessages, []);
+    while (messageTokens > budget && workingMessages.length > 1) {
+      const removeAt = workingMessages[0]?.role === 'system' ? 1 : 0;
+      if (removeAt >= workingMessages.length - 1) break;
+      workingMessages = sanitizeToolMessageSequence([
+        ...workingMessages.slice(0, removeAt),
+        ...workingMessages.slice(removeAt + 1),
+      ]);
+      messageTokens = this.estimateRequestTokens(workingMessages, []);
+    }
+    if (messageTokens > budget) {
+      throw new ContextWindowError();
+    }
+
+    let room = budget - messageTokens;
+    if (!tools.length || room <= 0) {
+      if (tools.length) this.log(`Dropped all tool definitions to fit the ${window} token context window`);
+      return { messages: workingMessages, tools: [] };
+    }
+    let keptTools: any[] = [];
+    for (const tool of tools) {
+      const candidate = [...keptTools, tool];
+      if (this.estimateRequestTokens(workingMessages, candidate) <= budget) keptTools = candidate;
+      else break;
+    }
+    if (keptTools.length !== tools.length) {
+      this.log(`Kept ${keptTools.length}/${tools.length} tool definition(s) to fit the ${window} token context window`);
+    }
+    this.log(`Prepared prompt within the ${window} token window (${this.estimateRequestTokens(workingMessages, keptTools)} tokens, budget ${budget})`);
+    return { messages: workingMessages, tools: keptTools };
+  }
+
+  private compactMessagesForRetry(messages: any[]): any[] {
+    // Aggressive fallback when the server rejected a prompt even though its window was unknown or
+    // larger than expected: keep the system prompt plus the latest user message, drop all tool
+    // call/result pairs (strict APIs reject orphaned tool messages), strip images, cap long text.
+    const sanitized = sanitizeToolMessageSequence(messages as any[]) as any[];
+    const system = sanitized[0]?.role === 'system' ? sanitized[0] : null;
+    const lastUser = [...sanitized].reverse().find(message => message?.role === 'user');
+    const fallback = [...sanitized].reverse().find(message =>
+      message?.role === 'assistant' && !message?.tool_calls && this.messageTextForBudget(message).trim().length > 0,
+    );
+    const anchor = lastUser ?? fallback ?? sanitized[sanitized.length - 1];
+    const compact: any[] = [];
+    if (system) compact.push({ ...system, content: this.capRetryText(this.messageTextForBudget(system), 1_000) });
+    if (anchor && anchor !== system) {
+      const { tool_calls: _dropped, ...plain } = anchor;
+      compact.push({ ...plain, content: this.capRetryText(this.messageTextForBudget(plain), 3_000) });
+    }
+    return sanitizeToolMessageSequence(compact as any[]) as any[];
+  }
+
+  private messageTextForBudget(message: any): string {
+    if (typeof message?.content === 'string') return message.content;
+    if (Array.isArray(message?.content)) {
+      return message.content
+        .filter((part: any) => part?.type === 'text')
+        .map((part: any) => String(part?.text ?? ''))
+        .join('\n');
+    }
+    if (message?.content == null) return '';
+    try { return JSON.stringify(message.content); } catch { return String(message.content); }
+  }
+
+  private capRetryText(text: string, maxChars: number): string {
+    return text.length > maxChars ? truncateMiddle(text, maxChars) : text;
+  }
+
+  /**
    * Gets the chat completion from the model.
    * Returns the text response and metrics in a single call, no streaming.
    */
   private async getChatCompletion(messages: any[] = [], availableTools: any[] = []): Promise<ICompleteResponse> {
     this.log('Running chat completion...');
-    const result = await LLMPerformanceMonitor.measureAsyncFunction(
-      // @ts-ignore
-      this.client.chat.completions
-        .create({
-          model: this.model,
-          messages: this.formatMessagesForRequest(messages),
-          ...this.temperatureParam(),
-          tools: availableTools,
-          ...this.extraRequestParams(availableTools.length > 0),
-        }, { signal: this.abortSignal ?? undefined })
-    ) as unknown as { duration: number, output: Partial<any> & MonitoredStream & { usage: StreamMetrics } };
+    const request = await this.prepareRequestForWindow(messages, availableTools);
+    let result: any;
+    try {
+      result = await LLMPerformanceMonitor.measureAsyncFunction(
+        // @ts-ignore
+        this.client.chat.completions
+          .create({
+            model: this.model,
+            messages: this.formatMessagesForRequest(request.messages),
+            ...this.temperatureParam(),
+            ...(request.tools.length ? { tools: request.tools } : {}),
+            ...this.extraRequestParams(request.tools.length > 0),
+          }, { signal: this.abortSignal ?? undefined })
+      ) as unknown as { duration: number, output: Partial<any> & MonitoredStream & { usage: StreamMetrics } };
+    } catch (error) {
+      if (!isContextLimitError(error)) throw error;
+      const retryMessages = this.compactMessagesForRetry(request.messages);
+      try {
+        result = await LLMPerformanceMonitor.measureAsyncFunction(
+          // @ts-ignore
+          this.client.chat.completions
+            .create({
+              model: this.model,
+              messages: this.formatMessagesForRequest(retryMessages),
+              ...this.temperatureParam(),
+              ...this.extraRequestParams(false),
+            }, { signal: this.abortSignal ?? undefined })
+        ) as unknown as { duration: number, output: Partial<any> & MonitoredStream & { usage: StreamMetrics } };
+      } catch (retryError) {
+        if (isContextLimitError(retryError)) throw new ContextWindowError();
+        throw retryError;
+      }
+    }
 
     const choices = result.output?.choices;
     if (!choices || choices.length === 0 || !choices[0].message.content) throw new Error('No response from LLM');
@@ -803,25 +974,41 @@ export default abstract class BaseOpenAILikeProvider {
    * Left out, the turn's signal applies. Overrides must pass it on.
    */
   async streamGetChatCompletion(messages: any[] = [], availableTools: any[] = [], signal?: AbortSignal | null): Promise<IStreamableResponse> {
-    // One controller per request (the stream handler uses it for its own timeout), chained
-    // to the turn-level signal so the stop button tears this request down too.
-    const abortController = new AbortController();
-    linkAbortSignal(abortController, signal === undefined ? this.abortSignal : signal);
-    const stream = await LLMPerformanceMonitor.measureStream(
-      // @ts-ignore
-      this.client.chat.completions.create({
-        model: this.model,
-        stream: true,
-        ...(this.supportsStreamUsage() ? { stream_options: { include_usage: true } } : {}),
-        messages: this.formatMessagesForRequest(messages),
-        ...this.temperatureParam(),
-        ...(availableTools.length > 0 ? { tools: availableTools, tool_choice: 'auto' } : {}),
-        ...this.extraRequestParams(availableTools.length > 0),
-      }, { controller: abortController }),
-      messages,
-    );
-
-    return { stream, abortController };
+    const request = await this.prepareRequestForWindow(messages, availableTools);
+    const open = async (requestMessages: any[], requestTools: any[]) => {
+      // One controller per request (the stream handler uses it for its own timeout), chained
+      // to the turn-level signal so the stop button tears this request down too.
+      const abortController = new AbortController();
+      linkAbortSignal(abortController, signal === undefined ? this.abortSignal : signal);
+      const stream = await LLMPerformanceMonitor.measureStream(
+        // @ts-ignore
+        this.client.chat.completions.create({
+          model: this.model,
+          stream: true,
+          ...(this.supportsStreamUsage() ? { stream_options: { include_usage: true } } : {}),
+          messages: this.formatMessagesForRequest(requestMessages),
+          ...this.temperatureParam(),
+          ...(requestTools.length > 0 ? { tools: requestTools, tool_choice: 'auto' } : {}),
+          ...this.extraRequestParams(requestTools.length > 0),
+        }, { controller: abortController }),
+        requestMessages,
+      );
+      return { stream, abortController };
+    };
+    try {
+      return await open(request.messages, request.tools);
+    } catch (error) {
+      // The server may know a smaller window than our cache (or none was known). Retry once with a
+      // compact, tool-free prompt instead of letting a raw "context is full" error reach the user.
+      if (!isContextLimitError(error)) throw error;
+      this.log('Provider rejected the prompt as too large - retrying once with a compact tool-free prompt');
+      try {
+        return await open(this.compactMessagesForRetry(request.messages), []);
+      } catch (retryError) {
+        if (isContextLimitError(retryError)) throw new ContextWindowError();
+        throw retryError;
+      }
+    }
   }
 
   private async handleDefaultStreamResponse(stream: any, handler: IStreamCallback, abortController: AbortController): Promise<ICompleteResponse> {

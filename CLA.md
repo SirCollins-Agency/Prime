@@ -1,24 +1,24 @@
-# AnythingLLM Mobile Individual Contributor License Agreement
+# Prime Individual Contributor License Agreement
 
-Thank you for your interest in contributing to AnythingLLM Mobile ("the Project"), owned and maintained by Mintplex Labs ("Mintplex Labs", "we", "us").
+Thank you for your interest in contributing to Prime ("the Project"), maintained by the Prime maintainers ("we", "us"). Prime is a derivative of AnythingLLM Mobile, originally created by Mintplex Labs; upstream copyright, license and attribution notices are preserved. This Agreement is adapted from the upstream contributor agreement for use with the Project.
 
-This Contributor License Agreement ("Agreement") documents the rights granted by contributors to Mintplex Labs. By signing this Agreement you accept its terms for all Contributions you have submitted in the past or will submit in the future to the Project. You keep ownership of your Contributions; this Agreement only grants us a license to use them.
+This Contributor License Agreement ("Agreement") documents the rights granted by contributors to us. By signing this Agreement you accept its terms for all Contributions you have submitted in the past or will submit in the future to the Project. You keep ownership of your Contributions; this Agreement only grants us a license to use them.
 
 ## 1. Definitions
 
 **"You"** means the individual who signs this Agreement.
 
-**"Contribution"** means any original work of authorship, including any modifications or additions to an existing work, that You intentionally submit to Mintplex Labs for inclusion in the Project, whether through a pull request, patch, issue, comment, or any other form of communication directed at the Project.
+**"Contribution"** means any original work of authorship, including any modifications or additions to an existing work, that You intentionally submit to us for inclusion in the Project, whether through a pull request, patch, issue, comment, or any other form of communication directed at the Project.
 
 ## 2. Copyright License
 
-You grant Mintplex Labs, and recipients of software distributed by Mintplex Labs, a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Your Contributions and such derivative works.
+You grant us, and recipients of software distributed by us, a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Your Contributions and such derivative works.
 
-This license includes the right for Mintplex Labs to license Your Contributions, as part of the Project or otherwise, under any license terms of its choosing, including open source licenses such as the GNU General Public License and proprietary or commercial licenses, and to distribute the Project through any channel, including app stores whose terms are incompatible with a particular open source license.
+This license includes the right for us to license Your Contributions, as part of the Project or otherwise, under any license terms of its choosing, including open source licenses such as the GNU General Public License and proprietary or commercial licenses, and to distribute the Project through any channel, including app stores whose terms are incompatible with a particular open source license.
 
 ## 3. Patent License
 
-You grant Mintplex Labs, and recipients of software distributed by Mintplex Labs, a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Project, where such license applies only to those patent claims licensable by You that are necessarily infringed by Your Contribution alone or by the combination of Your Contribution with the Project. If any entity institutes patent litigation against You or any other entity (including a cross-claim or counterclaim in a lawsuit) alleging that Your Contribution, or the Project to which You contributed, constitutes direct or contributory patent infringement, then any patent licenses granted to that entity under this Agreement for that Contribution terminate as of the date such litigation is filed.
+You grant us, and recipients of software distributed by us, a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Project, where such license applies only to those patent claims licensable by You that are necessarily infringed by Your Contribution alone or by the combination of Your Contribution with the Project. If any entity institutes patent litigation against You or any other entity (including a cross-claim or counterclaim in a lawsuit) alleging that Your Contribution, or the Project to which You contributed, constitutes direct or contributory patent infringement, then any patent licenses granted to that entity under this Agreement for that Contribution terminate as of the date such litigation is filed.
 
 ## 4. Your Representations
 
@@ -28,11 +28,11 @@ You represent that:
 2. Each of Your Contributions is Your original creation, or You have clearly identified any third-party code, its license, and its origin in the submission.
 3. To Your knowledge, Your Contributions do not violate any third party's copyrights, trademarks, patents, or other intellectual property rights.
 
-You agree to notify Mintplex Labs of any facts or circumstances that would make these representations inaccurate in any respect.
+You agree to notify us of any facts or circumstances that would make these representations inaccurate in any respect.
 
 ## 5. No Obligation
 
-Mintplex Labs is not obligated to use, include, or distribute Your Contributions.
+We are not obligated to use, include, or distribute Your Contributions.
 
 ## 6. Disclaimer
 

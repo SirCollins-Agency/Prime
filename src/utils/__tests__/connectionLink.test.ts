@@ -9,6 +9,10 @@ describe('parseConnectionLink', () => {
     expect(parseConnectionLink('https://llm.example.com/api/mobile?t=x')?.connectionUrl).toBe('https://llm.example.com/api/mobile');
   });
   test('deep link format, including the triple slash form', () => {
+    expect(parseConnectionLink(`prime://connect?url=${encodeURIComponent(address)}`)).toEqual(expected);
+    expect(parseConnectionLink(`prime:///connect?url=${encodeURIComponent(address)}`)).toEqual(expected);
+  });
+  test('legacy anythingllm deep links keep working', () => {
     expect(parseConnectionLink(`anythingllm://connect?url=${encodeURIComponent(address)}`)).toEqual(expected);
     expect(parseConnectionLink(`anythingllm:///connect?url=${encodeURIComponent(address)}`)).toEqual(expected);
   });
@@ -17,8 +21,11 @@ describe('parseConnectionLink', () => {
     expect(parseConnectionLink('http://192.168.1.20:3001/api/mobile')).toBeNull(); // no token
     expect(parseConnectionLink('http://192.168.1.20:3001/other?t=abc')).toBeNull();
     expect(parseConnectionLink('ftp://192.168.1.20/api/mobile?t=abc')).toBeNull();
+    expect(parseConnectionLink('prime://connect')).toBeNull();
     expect(parseConnectionLink('anythingllm://connect')).toBeNull();
+    expect(parseConnectionLink(`prime://connect?url=${encodeURIComponent('javascript:alert(1)')}`)).toBeNull();
     expect(parseConnectionLink(`anythingllm://connect?url=${encodeURIComponent('javascript:alert(1)')}`)).toBeNull();
+    expect(parseConnectionLink(`prime://pull-hf?url=${encodeURIComponent(address)}`)).toBeNull();
     expect(parseConnectionLink(`anythingllm://pull-hf?url=${encodeURIComponent(address)}`)).toBeNull();
   });
 });

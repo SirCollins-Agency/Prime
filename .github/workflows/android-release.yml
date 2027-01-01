@@ -1,0 +1,111 @@
+name: Build and release Android APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        run: |
+          if [ -d "$ANDROID_HOME/cmdline-tools/latest/bin" ]; then
+            echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            dirname "$(command -v sdkmanager)" >> "$GITHUB_PATH"
+          else
+            echo "Android sdkmanager not found" >&2
+            exit 1
+          fi
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+
+      - name: Enable Yarn
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+
+      - name: Install JS dependencies
+        run: yarn install --frozen-lockfile
+        env:
+          CI: "true"
+          HUSKY: "0"
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+      - name: Configure release signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PRIME_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PRIME_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PRIME_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "Missing PRIME_KEYSTORE_BASE64 repository secret" >&2
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/anythingllm-upload-key.keystore
+          {
+            echo "APP_RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "APP_RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
+          } > .env
+          chmod 600 .env android/app/anythingllm-upload-key.keystore
+
+      - name: Build release APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleRelease --no-daemon
+        env:
+          APP_RELEASE_STORE_PASSWORD: ${{ secrets.PRIME_KEYSTORE_PASSWORD }}
+          APP_RELEASE_KEY_PASSWORD: ${{ secrets.PRIME_KEY_PASSWORD }}
+
+      - name: Package APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk dist/Prime.apk
+          sha256sum dist/Prime.apk > dist/Prime.apk.sha256
+          ls -lh dist
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prime-APK
+          path: |
+            dist/Prime.apk
+            dist/Prime.apk.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "Prime $TAG" --generate-notes --latest
+          gh release upload "$TAG" dist/Prime.apk dist/Prime.apk.sha256 --clobber

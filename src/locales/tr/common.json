@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "Özel Araçlar",
-      "ask_with_anythingllm": "\"AnythingLLM ile Sor\"",
+      "ask_with_prime": "\"Prime ile Sor\"",
       "page_title": "Özel araçlar",
-      "added_toast": "AnythingLLM ile Sor, metin seçimi menülerine eklendi",
-      "removed_toast": "AnythingLLM ile Sor, metin seçimi menülerinden kaldırıldı",
+      "added_toast": "Prime ile Sor, metin seçimi menülerine eklendi",
+      "removed_toast": "Prime ile Sor, metin seçimi menülerinden kaldırıldı",
       "context_awareness": "İçerik Farkındalığı",
-      "ask_with_anythingllm_toggle": "AnythingLLM ile Sor",
+      "ask_with_prime_toggle": "Prime ile Sor",
       "android_only": "Yalnızca Android",
-      "description_available": "Herhangi bir uygulamada metni seçtiğinizde görünen menüye \"AnythingLLM ile Sor\" öğesini ekler. Yazdığınız şeyi cilalayabilir, kısaltabilir veya düzeltebilir, ya da buraya seçtiğiniz modeldi kullanarak okuduğunuz şeyi özetleyebilir, açıklayabilir ve araştırabilirsiniz.",
-      "description_unavailable": "Android'de AnythingLLM, herhangi bir uygulamada metin seçtiğinizde gösterilen menüde görünebilir ve seçtiğiniz modeldi onu düzenlemek veya özetlemek için kullanabilirsiniz. iOS uygulamalar için bu hook sunmuyor.",
+      "description_available": "Herhangi bir uygulamada metni seçtiğinizde görünen menüye \"Prime ile Sor\" öğesini ekler. Yazdığınız şeyi cilalayabilir, kısaltabilir veya düzeltebilir, ya da buraya seçtiğiniz modeldi kullanarak okuduğunuz şeyi özetleyebilir, açıklayabilir ve araştırabilirsiniz.",
+      "description_unavailable": "Android'de Prime, herhangi bir uygulamada metin seçtiğinizde gösterilen menüde görünebilir ve seçtiğiniz modeldi onu düzenlemek veya özetlemek için kullanabilirsiniz. iOS uygulamalar için bu hook sunmuyor.",
       "assistant": "Cihaz Yardımcı"
     },
     "assistant": {
       "page_title": "Cihaz Yardımcı",
       "status_title": "Varsayılan asistan",
-      "status_on": "AnythingLLM, varsayılan asistanınız",
-      "status_off": "AnythingLLM, varsayılan asistanınız değil",
+      "status_on": "Prime, varsayılan asistanınız",
+      "status_off": "Prime, varsayılan asistanınız değil",
       "set_up": "Kurulum",
       "change": "Değiştir",
-      "setup_steps": "Açılan Android ayarlarında, \"Varsayılan dijital asistan uygulaması\" seçeneğine dokunun ve AnythingLLM'ı seçin. Bu sayfa bazen \"Uygulamalar > Varsayılan uygulamalar\" altında bulunabilir. Tamamladığınızda buraya geri dönün.",
-      "description": "AnythingLLM'ı telefonunuzdaki asistan özelliğiyle (genellikle ana ekran düğmesine veya navigasyon çubuğuna uzun basma) herhangi bir uygulamada açın ve seçtiğiniz modelle (cihaz üzerinde veya kendi sunucunuzda) sorgulayın. Bu, Gemini'nin yerini alır; aynı Android' ayarında istediğiniz zaman geri dönebilirsiniz.",
-      "description_unavailable": "Android, AnythingLLM, telefonunuzun Gemini'si yerine, herhangi bir uygulama üzerinden kolayca erişebileceğiniz bir asistan olarak kullanılabilir. iOS, uygulamaların Siri'yi değiştirmesine izin vermez.",
-      "description_no_role": "Bu cihaz kendi yerleşik asistanını kullanmaya devam eder ve diğer uygulamaların onun yerini almasına izin vermez. Bu nedenle AnythingLLM burada asistan hareketiyle açılamaz.",
+      "setup_steps": "Açılan Android ayarlarında, \"Varsayılan dijital asistan uygulaması\" seçeneğine dokunun ve Prime'ı seçin. Bu sayfa bazen \"Uygulamalar > Varsayılan uygulamalar\" altında bulunabilir. Tamamladığınızda buraya geri dönün.",
+      "description": "Prime'ı telefonunuzdaki asistan özelliğiyle (genellikle ana ekran düğmesine veya navigasyon çubuğuna uzun basma) herhangi bir uygulamada açın ve seçtiğiniz modelle (cihaz üzerinde veya kendi sunucunuzda) sorgulayın. Bu, Gemini'nin yerini alır; aynı Android' ayarında istediğiniz zaman geri dönebilirsiniz.",
+      "description_unavailable": "Android, Prime, telefonunuzun Gemini'si yerine, herhangi bir uygulama üzerinden kolayca erişebileceğiniz bir asistan olarak kullanılabilir. iOS, uygulamaların Siri'yi değiştirmesine izin vermez.",
+      "description_no_role": "Bu cihaz kendi yerleşik asistanını kullanmaya devam eder ve diğer uygulamaların onun yerini almasına izin vermez. Bu nedenle Prime burada asistan hareketiyle açılamaz.",
       "not_supported": "Bu cihazda desteklenmiyor",
       "need_help": "Yardıma mı ihtiyacınız var?",
       "circle_to_search_note": "Ana ekran düğmesine uzun basmak bunun yerine Seçerek Ara'yı açıyorsa, Android Ayarları > Ekran > Gezinme çubuğu bölümünden Seçerek Ara'yı kapatın. Bu özellik açık olduğu sürece, hangi asistanı seçerseniz seçin Android bu hareketi her zaman Google'a verir.",
@@ -186,13 +186,13 @@
       "privacy": "Gizlilik Politikası"
     },
     "reset": {
-      "title": "AnythingLLM'i Sıfırla",
-      "confirm_message": "AnythingLLM'i sıfırlamak istediğinizden emin misiniz? Bu, tüm çalışma alanlarınız, sohbetleriniz, yüklü modelleriniz ve tercihlelerinizi silecektir.",
+      "title": "Prime'i Sıfırla",
+      "confirm_message": "Prime'i sıfırlamak istediğinizden emin misiniz? Bu, tüm çalışma alanlarınız, sohbetleriniz, yüklü modelleriniz ve tercihlelerinizi silecektir.",
       "confirm_button": "Evet, Her Şeyi Sıfırla"
     },
     "update_failed": "Ayar güncellenemedi",
     "version": {
-      "about": "AnythingLLM Hakkında",
+      "about": "Prime Hakkında",
       "update_available_title": "Güncelleme Mevcut",
       "update_available_message": "{{version}} sürümü mevcut. Lütfen en son sürüme güncelleyin.",
       "go_to_app_store": "Uygulama Mağazasına Git"
@@ -202,7 +202,7 @@
       "disabled_toast": "Anonim telemetri devre dışı bırakıldı",
       "usage_data": "Kullanım Verileri",
       "share_toggle": "Anonim telemetri paylaş",
-      "description_events": "AnythingLLM, \"bir sohbet tamamlandı\" veya \"bir araç kullanıldı\" gibi az sayıda anonim etkinlik gönderir, böylece hangi özelliklerin önemli olduğunu ve nerede bir sorun olduğunu görebiliriz.",
+      "description_events": "Prime, \"bir sohbet tamamlandı\" veya \"bir araç kullanıldı\" gibi az sayıda anonim etkinlik gönderir, böylece hangi özelliklerin önemli olduğunu ve nerede bir sorun olduğunu görebiliriz.",
       "description_privacy": "Bu hiçbir zaman sohbetlerinizi, belgelerinizi, istemlerinizi veya uygulamayı nasıl kullandığınız hakkında herhangi bir özel şey içermez. Hiçbir hesap yok ve sizi tanımlayan hiçbir şey yok.",
       "description_opt_out": "Bunu açık tutmak daha iyi bir uygulama oluşturmamıza yardımcı olur. İstediğiniz zaman kapatabilirsiniz ve başka hiçbir şey gönderilmeyecektir."
     },
@@ -370,7 +370,7 @@
       "all_day": "Tüm gün boyunca",
       "open_failed": "Takvim uygulamasını açamadım",
       "saved": "Takviminize eklendi",
-      "permission_denied": "Ayar menüsünden, \"AnythingLLM\" için takvim erişimini etkinleştirerek etkinlik ekleyin.",
+      "permission_denied": "Ayar menüsünden, \"Prime\" için takvim erişimini etkinleştirerek etkinlik ekleyin.",
       "add_with": "Ekle",
       "save_ics": ".ics dosyasını kaydet",
       "save_failed": "Etkinlik dosyasını kaydedemedi.",
@@ -465,7 +465,9 @@
       "model_busy": "Model şu anda başka bir sohbetle ilgileniyor. Bittiğinde tekrar deneyin.",
       "timed_out": "Bir yanıt alınmadan istek zaman aşımına uğradı. Bağlantı kaybolmuş olabilir.",
       "show_more": "Daha fazla",
-      "show_less": "Daha az göster"
+      "show_less": "Daha az göster",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "Çalışma alanı notlarını çağırma"
@@ -514,8 +516,8 @@
     },
     "could_not_start": "Hızlı Eylemler başlatılamadı",
     "dismiss": "Kapat",
-    "setup_needed": "AnythingLLM'i seçim menüsünde kullanmak için kurulumunu tamamlayın.",
-    "open_anythingllm": "AnythingLLM'i Aç",
+    "setup_needed": "Prime'i seçim menüsünde kullanmak için kurulumunu tamamlayın.",
+    "open_prime": "Prime'i Aç",
     "select_model": "Başlamak için yukarıda bir model seçin.",
     "copied_paste": "Kopyalandı - seçiminizin üzerine yapıştırın",
     "copy_and_close": "Kopyala ve kapat",
@@ -530,10 +532,10 @@
   "assistant": {
     "could_not_start": "Yardımcı başlatılamadı",
     "dismiss": "İptal et",
-    "setup_needed": "AnythingLLM'ı ayarlama işlemini tamamlayın ve onu asistanınız olarak kullanın.",
-    "open_anythingllm": "AnythingLLM'i aç",
+    "setup_needed": "Prime'ı ayarlama işlemini tamamlayın ve onu asistanınız olarak kullanın.",
+    "open_prime": "Prime'i aç",
     "select_model": "Başlamak için yukarıdaki bir modeli seçin.",
-    "placeholder": "Soruyu gönderin AnythingLLM",
+    "placeholder": "Soruyu gönderin Prime",
     "placeholder_followup": "Daha fazla bilgi için…",
     "listening": "Dinleniyor…",
     "share_screen": "Ekranı paylaş",
@@ -561,8 +563,8 @@
       "details_copied": "Hata detayları kopyalandı",
       "report_github": "GitHub'da Bildir",
       "something_went_wrong": "Bir şeyler yanlış gitti",
-      "reported_automatically": "Bu hata Mintplex Labs'a otomatik olarak bildirildi.",
-      "telemetry_disabled": "Telemetri devre dışı bırakılmış olması nedeniyle, bu hatayı Mintplex Labs'a otomatik olarak bildirmedik, bunun yerine bir GitHub sorunu açmalısınız.",
+      "reported_automatically": "Bu hata Prime'a otomatik olarak bildirildi.",
+      "telemetry_disabled": "Telemetri devre dışı bırakılmış olması nedeniyle, bu hatayı Prime'a otomatik olarak bildirmedik, bunun yerine bir GitHub sorunu açmalısınız.",
       "go_home": "Evime Dön",
       "message_failed": "Bu mesaj bir hata nedeniyle gösterilemedi.",
       "hide_details": "Hata detaylarını gizle",
@@ -573,19 +575,19 @@
     "play_video": "Videoyu oynat",
     "pause_video": "Videoyu Duraklat",
     "whats_new": "Yeni Neler Var",
-    "tour_title": "AnythingLLM'in neler yapabileceği",
+    "tour_title": "Prime'in neler yapabileceği",
     "device_assistant": {
       "title": "Gemini alanına kendi yapay zeka uygulamanızı ekleyin",
-      "body": "AnythingLLM'yi telefonunuzun asistanı yapın ve Gemini'de kullandığınız aynı hareketiyle herhangi bir uygulamadan açın. Ekrandaki içeri hakkında bilgi alın - seçtiğiniz model tarafından yanıtlanacaktır.",
+      "body": "Prime'yi telefonunuzun asistanı yapın ve Gemini'de kullandığınız aynı hareketiyle herhangi bir uygulamadan açın. Ekrandaki içeri hakkında bilgi alın - seçtiğiniz model tarafından yanıtlanacaktır.",
       "cta": "Cihaz Yardımcısını Ayarla"
     },
     "quick_actions": {
-      "title": "Herhangi bir yerden AnythingLLM ile sor",
-      "body": "Herhangi bir uygulamada metni seçin ve modelinizle cilalaması, kısaltması, özetlemesi veya açıklaması için \"AnythingLLM ile Sor\" tuşuna dokunun. Ayarlar > Özel araçlar'dan istediğiniz zaman kapatabilirsiniz."
+      "title": "Herhangi bir yerden Prime ile sor",
+      "body": "Herhangi bir uygulamada metni seçin ve modelinizle cilalaması, kısaltması, özetlemesi veya açıklaması için \"Prime ile Sor\" tuşuna dokunun. Ayarlar > Özel araçlar'dan istediğiniz zaman kapatabilirsiniz."
     },
     "share_sheet": {
       "title": "Herhangi bir şeyi bir sohbete paylaşın",
-      "body": "Fotoğrafları, belgeleri ve bağlantıları herhangi bir uygulamadan doğrudan AnythingLLM'e gönderin. Yeni bir iş parçacığına giriş yaparlar, ekli ve sorulmaya hazırdırlar."
+      "body": "Fotoğrafları, belgeleri ve bağlantıları herhangi bir uygulamadan doğrudan Prime'e gönderin. Yeni bir iş parçacığına giriş yaparlar, ekli ve sorulmaya hazırdırlar."
     },
     "scheduled_jobs": {
       "title": "Zamanlanmış işler",
@@ -608,13 +610,13 @@
     },
     "location": {
       "downloads": "İndirilenler",
-      "ios_exports": "Dosyalar > iPhone'umda > AnythingLLM > Dışa Aktarımlar",
+      "ios_exports": "Dosyalar > iPhone'umda > Prime > Dışa Aktarımlar",
       "open_downloads": "İndirilenler'de Aç",
       "open_files": "Dosyalar'da Aç"
     },
     "storage_permission": {
       "title": "İndirilenler'e Kaydet",
-      "message": "AnythingLLM, dosyayı İndirilenler klasörünüze kaydetmek için depolama erişimine ihtiyaç duyuyor."
+      "message": "Prime, dosyayı İndirilenler klasörünüze kaydetmek için depolama erişimine ihtiyaç duyuyor."
     },
     "export": {
       "text_label": "Metin",
@@ -693,7 +695,7 @@
     "calendar_event_reading": {
       "name": "Takvimi Oku",
       "description": "Asistan'ı kullanarak takvim etkinliklerinizi okuyun.",
-      "permission_denied": "Takvim erişimi engellendi. Telefon ayarlarınızda AnythingLLM için etkinleştirerek takviminizi görüntüleyebilirsiniz.",
+      "permission_denied": "Takvim erişimi engellendi. Telefon ayarlarınızda Prime için etkinleştirerek takviminizi görüntüleyebilirsiniz.",
       "status_date": "{{date}} için takvim okuyor",
       "status_today": "Bugün için takvim okuyor",
       "status_tomorrow": "Yarın için takvim okuyor",
@@ -753,7 +755,7 @@
       "name": "Uyarılar ve Hatırlatıcılar",
       "description": "Saat uygulamanızda alarm ve zamanlayıcıları ayarlayın ve onayladıktan sonra. Bir günden daha uzun süre sonra gelen hatırlatıcılar takviminizde yer alır.",
       "default_label": "Hatırlatıcı",
-      "calendar_notes": "Hatırlatıcı AnythingLLM'dan ayarlandı",
+      "calendar_notes": "Hatırlatıcı Prime'dan ayarlandı",
       "status_asking": "Hatırlatıcı ayarlama isteği \"{{label}}\"",
       "approval_alarm": "{{when}} için \"{{label}}\" alarmı kurulsun mu?",
       "approval_timer": "{{duration}} süreli \"{{label}}\" zamanlayıcısı başlatılsın mı? {{when}} sona erecek.",
@@ -887,7 +889,7 @@
       "delete_title": "Anıyı sil?",
       "enable": "Anıları etkinleştir",
       "enable_description": "Sizin veya bu çalışma alanı hakkındaki gerçeklerin enjeksiyonuna izin verin.",
-      "remote_notice": "Bu çalışma alanı AnythingLLM sunucunuz tarafından yanıtlanmaktadır, bu nedenle anıları sohbetlerde kullanılmaz. Global anılar yine de cihazda ve bulut çalışma alanlarınızda uygulanır.",
+      "remote_notice": "Bu çalışma alanı Prime sunucunuz tarafından yanıtlanmaktadır, bu nedenle anıları sohbetlerde kullanılmaz. Global anılar yine de cihazda ve bulut çalışma alanlarınızda uygulanır.",
       "edit_memory": "Anıyı düzenle",
       "new_memory": "Yeni anı",
       "delete_memory": "Anıyı sil"
@@ -982,7 +984,7 @@
     },
     "sections": {
       "found_on_device": "Bu cihazda bulundu",
-      "added_from_hf": "Hugging Face ile eklendi",
+      "added_from_hf": "Added by you",
       "other": "Diğer"
     },
     "vector_storage": {
@@ -998,7 +1000,7 @@
     },
     "speech_to_text": {
       "permission_title": "Mikrofon erişimi",
-      "permission_message": "AnythingLLM'ın, konuşmanızı metne dönüştürebilmesi için mikrofon erişimine ihtiyacı vardır.",
+      "permission_message": "Prime'ın, konuşmanızı metne dönüştürebilmesi için mikrofon erişimine ihtiyacı vardır.",
       "permission_required_title": "Mikrofon erişimi gereklidir",
       "permission_required_message": "Sesli metne dönüştürme özelliğini kullanmak için cihazınızın ayarlarında mikrofon erişimini etkinleştirin.",
       "language_unavailable": "Sesli giriş bu cihazda {{language}} dilinde kullanılamıyor. Ayarlar > Sesli giriş dili bölümünden başka bir dil seçin.",
@@ -1016,7 +1018,7 @@
       "attach": "Ekleyin",
       "create_failed": "Belge oluşturma başarısız oldu",
       "camera_permission_title": "Kamera erişimi",
-      "camera_permission_message": "AnythingLLM'ın, isteğinizi yerine getirmek için fotoğraf çekmesi gerekiyor.",
+      "camera_permission_message": "Prime'ın, isteğinizi yerine getirmek için fotoğraf çekmesi gerekiyor.",
       "max_reached_one": "Her sorguya {{count}} kadar farklı öğe ekleyebilirsiniz.",
       "max_reached_other": "Her sorguya {{count}} kadar farklı öğe ekleyebilirsiniz.",
       "camera_permission_required": "Foto çekmek için kamera izni gereklidir.",
@@ -1041,7 +1043,7 @@
     },
     "low_memory": {
       "title": "Düşük bellek",
-      "advice": "Bellek dolduğunda telefonunuz, yanıtı tamamlamak için AnythingLLM kapatabilir ve bu, bir çöküş gibi görünebilir. Diğer uygulamaları kapatın veya daha güvenilir yanıtlar için uzak bir bağlantı kullanın.",
+      "advice": "Bellek dolduğunda telefonunuz, yanıtı tamamlamak için Prime kapatabilir ve bu, bir çöküş gibi görünebilir. Diğer uygulamaları kapatın veya daha güvenilir yanıtlar için uzak bir bağlantı kullanın.",
       "free": "Boş",
       "total": "Toplam",
       "model_loaded": "Model (Yüklenmiş)",
@@ -1098,7 +1100,32 @@
       "reranking": "Sonuçları yeniden sırala",
       "reading_documents_one": "{{count}} ekli belgeyi okuyun",
       "reading_documents_other": "{{count}} eklenen belgeleri okuma"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "Model eklenemedi. Bağlantıyı kontrol edip tekrar deneyin."
+    },
+    "url_model_description": "Doğrudan bir bağlantıdan eklendi ({{host}})."
   },
   "providers": {
     "descriptions": {
@@ -1145,7 +1172,7 @@
       "plan_hint": "ChatGPT Plus veya Pro planı gerektirir. Kullanım, planınızın limitlerinden düşülür.",
       "experimental_note": "Deneysel: ChatGPT planınızın diğer uygulamalarda kullanılmasına yönelik OpenAI desteği hâlâ önizleme aşamasındadır ve değişebilir veya çalışmayı durdurabilir.",
       "notice_title": "ChatGPT planınızı kullanın",
-      "notice_body": "AnythingLLM'deki uygun yapay zekâ istekleri ChatGPT planınızı kullanacak. Kullanımı istediğiniz zaman ChatGPT ayarlarınızdan yönetebilirsiniz.",
+      "notice_body": "Prime'deki uygun yapay zekâ istekleri ChatGPT planınızı kullanacak. Kullanımı istediğiniz zaman ChatGPT ayarlarınızdan yönetebilirsiniz.",
       "notice_confirm": "Anladım",
       "signed_in_as": "{{email}} olarak oturum açıldı",
       "your_account": "ChatGPT hesabınız",
@@ -1157,7 +1184,7 @@
       "denied": "ChatGPT bağlantısına izin verilmedi. ChatGPT gerekli bir iznin kullanılamadığını belirttiyse planınız burada kullanılamaz - ChatGPT ile oturum açmak için Plus veya Pro planı gerekir.",
       "errors": {
         "not_eligible": "ChatGPT hesabınız burada kullanılamaz. ChatGPT ile oturum açmak için Plus veya Pro planı gerekir.",
-        "usage_limit": "ChatGPT planınızda AnythingLLM kullanım limitine ulaştınız. Kullanımı {{url}} adresinden yönetin",
+        "usage_limit": "ChatGPT planınızda Prime kullanım limitine ulaştınız. Kullanımı {{url}} adresinden yönetin",
         "usage_unavailable": "ChatGPT planı kullanımı geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin.",
         "unsupported": "Bu istek, ChatGPT planınızda bulunmayan bir özelliği kullanıyor."
       }
@@ -1190,6 +1217,8 @@
     "cancel_download_message": "{{model}} işlemi duracak ve kısmi indirme silinecektir.",
     "keep_downloading": "Devam et",
     "cancel_download": "İndirmeyi iptal et",
+    "pause_download": "İndirmeyi duraklat",
+    "resume_download": "İndirmeyi sürdür",
     "notification_complete_title": "İndirme tamamlandı",
     "notification_complete_body": "{{model}} indirildi",
     "download_failed_title": "İndirme başarısız oldu",
@@ -1199,7 +1228,9 @@
     "storage_low": "Depolama alanı az! Model {{modelSize}} > {{freeSpace}} için yer var",
     "storage_check_failed": "Depolama alanı kontrol edilemedi",
     "setup_failed_title": "Kurulum başarısız oldu",
-    "setup_failed_message": "HF model indirme işlemi başarısız: {{error}}"
+    "setup_failed_message": "HF model indirme işlemi başarısız: {{error}}",
+    "data_usage_model_unknown_size": "Modelin boyutu bilinmediğinden indirmek için Wi-Fi bağlantısı kullanmanızı öneririz.",
+    "download_model_message_unknown_size": "Bu, modeli cihazınıza indirecektir. Tam boyutu bilinmiyor."
   },
   "onboarding": {
     "welcome": {
@@ -1228,7 +1259,7 @@
       "url_must_be_gguf": "URL'ün \".gguf\" ile bitmesi gerekir."
     },
     "survey": {
-      "title": "AnythingLLM size nasıl yardımcı olabilir?",
+      "title": "Prime size nasıl yardımcı olabilir?",
       "description": "Size en uygun olanı seçin.",
       "options": {
         "productivity": "Verimliliği Artır",
@@ -1240,14 +1271,14 @@
     },
     "data_handling": {
       "title": "Veri Yönetimi ve Gizlilik",
-      "description": "AnythingLLM ile, tüm sohbetler, belgeler ve diğer veriler cihazınızda işlenir ve saklanır.",
+      "description": "Prime ile, tüm sohbetler, belgeler ve diğer veriler cihazınızda işlenir ve saklanır.",
       "local_chats_title": "Yerel Sohbetler",
       "local_chats_description": "Tüm sohbetler cihazınızda saklanır.",
       "embedding_title": "Belge Entegrasyonu",
       "embedding_description": "Tüm belgeler ve işlemler cihazınızda gerçekleştirilir.",
       "agents_title": "AI Destek",
       "agents_description": "Tüm ajanlar, cihazınızda çalışır ve yalnızca gerekli durumlarda (örneğin, web araması) interneti kullanır.",
-      "experience": "Deneyin AnythingLLM",
+      "experience": "Deneyin Prime",
       "setting_up": "İlk çalışma alanınızı oluşturma",
       "default_workspace_name": "Çalışma Alanım"
     }
@@ -1315,8 +1346,8 @@
     }
   },
   "connect": {
-    "title": "AnythingLLM ile bağlantı kur",
-    "scan_description": "AnythingLLM örneğinizin veya istemcinizin QR kodunu tarayarak, AI'ınızı mobil cihazınızda kullanmak için verilerini senkronize edin!",
+    "title": "Prime ile bağlantı kur",
+    "scan_description": "Prime örneğinizin veya istemcinizin QR kodunu tarayarak, AI'ınızı mobil cihazınızda kullanmak için verilerini senkronize edin!",
     "previous_connections": "Önceki Sohbetler",
     "verify": {
       "title": "Bağlantıyı doğrula",
@@ -1324,14 +1355,14 @@
       "registering": "Cihazınızı kaydettiniz...",
       "few_seconds": "Bu işlem birkaç saniye sürebilir...",
       "awaiting_approval": "Onay bekleniyor...",
-      "approve_in_app": "Lütfen AnythingLLM uygulamasında cihazı onaylayın...",
+      "approve_in_app": "Lütfen Prime uygulamasında cihazı onaylayın...",
       "collecting_data": "Verileri toplama...",
       "register_failed": "Cihazın kaydı başarısız oldu. Lütfen tekrar deneyin.",
       "register_failed_reason": "Cihazın kaydı başarısız: {{reason}}",
       "approval_failed": "Cihazın kaydı veya doğrulanması başarısız oldu. Lütfen tekrar deneyin."
     },
     "import": {
-      "connection_expired": "Mevcut AnythingLLM Desktop bağlantınızın süresi doldu.",
+      "connection_expired": "Mevcut Prime Desktop bağlantınızın süresi doldu.",
       "refresh_failed": "Çalışma alanlarını yenileme başarısız oldu",
       "go_home": "Ana sayfaya dön",
       "thread_count_one": "{{formatted}} Konu",
@@ -1344,10 +1375,10 @@
       "sync_workspace_failed": "Çalışma alanı senkronizasyonu başarısız {{name}}",
       "sync_workspace_too_large": "{{name}} çalışma alanı, bu cihaza senkronize edilebilecek çok fazla sohbet içeriyor.",
       "workspaces": "Çalışma Alanları",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Sunucu",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime Sunucu",
       "empty_title": "Hiçbir çalışma alanı bulunamadı",
-      "empty_body": "AnythingLLM'de bir çalışma alanı oluşturun, ardından yenilemek için aşağı çekin.",
+      "empty_body": "Prime'de bir çalışma alanı oluşturun, ardından yenilemek için aşağı çekin.",
       "sync_explainer": "Senkronlama, bu cihazdaki çalışma alanının tüm sohbetlerini ve mesajlarını kopyalar. Tekrar senkronlama, bu kopyayı günceller. Varsayılan sohbetler senkronlanmaz."
     }
   },
@@ -1544,13 +1575,13 @@
     "channels": {
       "download_progress": "İndirme durumu",
       "chat_replies": "Yanıtlar",
-      "chat_replies_description": "Yanıtın tamamlandığında AnythingLLM arka planda olduğunda bildirim",
+      "chat_replies_description": "Yanıtın tamamlandığında Prime arka planda olduğunda bildirim",
       "scheduled_jobs": "Planlanan Görevler",
       "scheduled_jobs_description": "Planlanan görev bittiğinde bildirim"
     },
     "blocked_nudge": {
       "title": "Yanıtların tamamlandığında bildirim alın",
-      "message": "AnythingLLM için bildirimler kapalı. Telefonunuz kilitliyken yanıtın tamamlandığını bildirimle almak için açın.",
+      "message": "Prime için bildirimler kapalı. Telefonunuz kilitliyken yanıtın tamamlandığını bildirimle almak için açın.",
       "not_now": "Şimdi değil",
       "open_settings": "Ayarları aç"
     },
@@ -1568,18 +1599,18 @@
     }
   },
   "home": {
-    "welcome_title": "Hoş geldiniz AnythingLLM",
+    "welcome_title": "Hoş geldiniz Prime",
     "get_started": "Yeni bir çalışma alanı oluşturarak başlayın.",
     "create_workspace": "Çalışma Alanı Oluştur",
     "default_workspace_name": "Çalışma Alanım"
   },
   "share": {
-    "unsupported_content": "Sadece dosyalar, resimler ve bağlantılar paylaşılabilir. AnythingLLM",
-    "finish_onboarding": "AnythingLLM'u tamamlamadan paylaşmayın",
+    "unsupported_content": "Sadece dosyalar, resimler ve bağlantılar paylaşılabilir. Prime",
+    "finish_onboarding": "Prime'u tamamlamadan paylaşmayın",
     "open_failed": "Paylaşılan içeriye erişilemedi"
   },
   "deep_links": {
-    "finish_onboarding": "AnythingLLM'u kurmayı tamamlamadan bağlantıları açmayın.",
+    "finish_onboarding": "Prime'u kurmayı tamamlamadan bağlantıları açmayın.",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

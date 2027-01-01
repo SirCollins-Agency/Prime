@@ -41,9 +41,9 @@ interface AssistantSettingsProps {
 }
 
 /**
- * Settings > Assistant: whether AnythingLLM is the device's default assistant app (and a way
+ * Settings > Assistant: whether Prime is the device's default assistant app (and a way
  * into the Android settings where that is chosen - apps cannot claim the role themselves), plus how the
- * overlay behaves when it opens. The behaviors only show once AnythingLLM holds the role.
+ * overlay behaves when it opens. The behaviors only show once Prime holds the role.
  */
 export default function AssistantSettings({ goToPage }: AssistantSettingsProps) {
   const { t } = useTranslation();

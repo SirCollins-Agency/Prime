@@ -290,11 +290,11 @@ export function buildIcs(event: CalendarEvent): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Mintplex Labs//AnythingLLM Mobile//EN',
+    'PRODID:-//Prime//Prime Mobile//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${generateUUID()}@anythingllm`,
+    `UID:${generateUUID()}@prime.app`,
     `DTSTAMP:${utc(Date.now())}`,
     ...when,
     rrule ? `RRULE:${rrule}` : null,

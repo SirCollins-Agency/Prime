@@ -1,1 +1,1 @@
-Anythingllm is a companion app.
+Prime is a private, local-first AI assistant.

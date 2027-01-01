@@ -6,9 +6,9 @@ import useHighjackBackButtonPress from "@/hooks/useHighjackBackButtonPress";
 import { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "@/utils/paths";
-import AnythingLLMExternal from "@/utils/AnythingLLMExternal";
+import PrimeExternal from "@/utils/PrimeExternal";
 import WorkspaceItem from "./WorkspaceItem";
-import { CommandResponses } from "@/utils/AnythingLLMExternal";
+import { CommandResponses } from "@/utils/PrimeExternal";
 import uiStore from "@/store/UIStore";
 import { showToast } from "@/utils/Notification";
 import { unregisterConnection } from "../index";
@@ -34,13 +34,13 @@ export function ImportView({ params }: ImportViewProps) {
     const column = usePageColumn();
     const navigation = useNavigation();
 
-    const [module, setModule] = useState<AnythingLLMExternal | null>(null);
+    const [module, setModule] = useState<PrimeExternal | null>(null);
     const [workspaces, setWorkspaces] = useState<CommandResponses['workspaces']['workspaces']>([]);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
 
     const goBack = () => {
-        uiStore.removeFromStorage('current_anythingllm_external_connection');
+        uiStore.removeFromStorage('current_prime_external_connection');
         navigation.reset({
             index: 0,
             // @ts-ignore
@@ -51,7 +51,7 @@ export function ImportView({ params }: ImportViewProps) {
     useHighjackBackButtonPress(goBack);
 
     const goHome = async () => {
-        await uiStore.removeFromStorage('current_anythingllm_external_connection');
+        await uiStore.removeFromStorage('current_prime_external_connection');
         uiStore.emitter.emit(uiStore.globalEvents.REFRESH_WORKSPACES);
         navigation.reset({
             index: 0,
@@ -62,13 +62,13 @@ export function ImportView({ params }: ImportViewProps) {
 
     async function getWorkspaces() {
         if (!params?.connectionUrl || !params?.deviceToken) return;
-        const module = new AnythingLLMExternal(params.connectionUrl, params.deviceToken);
+        const module = new PrimeExternal(params.connectionUrl, params.deviceToken);
         setModule(module);
 
         const validateConnection = await module.tokenIsApproved();
         if (!validateConnection) {
             showToast(t('connect.import.connection_expired'), 'short');
-            await uiStore.removeFromStorage('current_anythingllm_external_connection');
+            await uiStore.removeFromStorage('current_prime_external_connection');
             await unregisterConnection({ connectionUrl: params.connectionUrl, token: params.deviceToken, platform: 'desktop' });
             navigation.reset({
                 index: 0,
@@ -163,7 +163,7 @@ export function ImportView({ params }: ImportViewProps) {
                             {workspaces.map((workspace, index) => (
                                 <WorkspaceItem
                                     key={workspace.id}
-                                    module={module as AnythingLLMExternal}
+                                    module={module as PrimeExternal}
                                     workspace={workspace}
                                     last={index === workspaces.length - 1}
                                 />

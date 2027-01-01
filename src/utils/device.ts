@@ -122,23 +122,23 @@ export const getModelDescription = (
   return `Size: ${sizeString} | Parameters: ${paramsString}`;
 };
 
-export async function hasEnoughSpace(model: Model): Promise<boolean> {
+export async function hasEnoughSpaceForBytes(requiredSpaceBytes: number, reserveBytes = 0): Promise<boolean> {
   try {
-    const requiredSpaceBytes = model.size;
-
-    if (isNaN(requiredSpaceBytes) || requiredSpaceBytes <= 0) {
-      console.error('Invalid model size:', model.size);
-      return false;
-    }
-
+    if (!Number.isFinite(requiredSpaceBytes) || requiredSpaceBytes <= 0) return false;
     const freeDiskBytes = await DeviceInfo.getFreeDiskStorage('important');
-    console.log('Free disk space:', freeDiskBytes);
-
-    return requiredSpaceBytes <= freeDiskBytes;
+    return requiredSpaceBytes + Math.max(0, reserveBytes) <= freeDiskBytes;
   } catch (error) {
     console.error('Error fetching free disk space:', error);
     return false;
   }
+}
+
+export async function hasEnoughSpace(model: Model): Promise<boolean> {
+  if (!Number.isFinite(Number(model?.size)) || Number(model?.size) <= 0) {
+    console.error('Invalid model size:', model?.size);
+    return false;
+  }
+  return hasEnoughSpaceForBytes(Number(model.size));
 }
 
 /**

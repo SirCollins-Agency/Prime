@@ -1,4 +1,4 @@
-import AnythingLLMExternal, { CommandResponses } from "@/utils/AnythingLLMExternal";
+import PrimeExternal, { CommandResponses } from "@/utils/PrimeExternal";
 import { formatBytes, formatNumber, numberToPercentageString } from "@/utils/formatters";
 import { CheckCircle, WarningCircle } from "phosphor-react-native";
 import { useEffect, useState } from "react";
@@ -9,7 +9,7 @@ import { useJobColors } from "@/screens/ScheduledJobs/components";
 
 type IStatus = 'idle' | 'syncing' | 'synced' | 'error';
 interface WorkspaceItemProps {
-    module: AnythingLLMExternal;
+    module: PrimeExternal;
     workspace: CommandResponses['workspaces']['workspaces'][number];
     /** Last row in the card - drops the divider */
     last: boolean;
@@ -39,7 +39,7 @@ export default function WorkspaceItem({ module, workspace, last }: WorkspaceItem
 }
 
 /** Pill on the right of each row - fixed min width so the row does not shift between states */
-function SyncButton({ module, workspace }: { module: AnythingLLMExternal, workspace: CommandResponses['workspaces']['workspaces'][number] }) {
+function SyncButton({ module, workspace }: { module: PrimeExternal, workspace: CommandResponses['workspaces']['workspaces'][number] }) {
     const { t } = useTranslation();
     const JOB_COLORS = useJobColors();
     const [status, setStatus] = useState<IStatus>('idle');

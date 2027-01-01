@@ -50,15 +50,15 @@ function ThemedPaperProvider({ children }: { children: React.ReactNode }) {
 
 function LoadingSpinner() {
   const theme = useTheme();
-  return <ActivityIndicator size="large" animating={true} color={theme.colors.anythingllm.text.primary} />;
+  return <ActivityIndicator size="large" animating={true} color={theme.colors.prime.text.primary} />;
 }
 
 const App = observer(() => {
   useEnablePushNotifications();
   useNotificationTapNavigation();
-  // Files and images other apps share to AnythingLLM open in a new thread with the content attached.
+  // Files and images other apps share to Prime open in a new thread with the content attached.
   useSharedContentNavigation();
-  // anythingllm:// links, eg. Hugging Face "Use this model" opening the on-device model picker.
+  // prime:// links, eg. Hugging Face "Use this model" opening the on-device model picker.
   useDeepLinkNavigation();
   // Runs due scheduled jobs while the app is open and keeps the background wake-up armed.
   useScheduledJobsTicker();

@@ -98,6 +98,7 @@ try {
     const apksOutputPath = `android/app/build/outputs/apks/app-release-v${version}-universal.apks`;
 
     console.log('Validating keystore files exist...');
+    // Legacy keystore path/alias retained for existing release signing keys.
     const keystorePath = 'android/app/anythingllm-upload-key.keystore';
     const keystorePassword = process.env.APP_RELEASE_STORE_PASSWORD;
     const keystoreAlias = 'anythingllm-keystore';
@@ -139,7 +140,7 @@ try {
 
     // Rename the APK to app-release-v${version}-universal.apk
     const apkPath = path.join(outputDir, `universal.apk`);
-    fs.renameSync(apkPath, path.join(outputDir, `anythingllm-universal.apk`));
+    fs.renameSync(apkPath, path.join(outputDir, `prime-universal.apk`));
 
     // Clean up zip file
     fs.unlinkSync(zipPath);
@@ -151,18 +152,18 @@ try {
     // Create release folder
     const releaseFolder = `release/v${version}`;
     if (!fs.existsSync(releaseFolder)) fs.mkdirSync(releaseFolder, { recursive: true });
-    fs.copyFileSync(aabPath, path.join(releaseFolder, `anythingllm-v${version}.aab`));
+    fs.copyFileSync(aabPath, path.join(releaseFolder, `prime-v${version}.aab`));
 
     // Copy APK to cdn/**
     const cdnFolder = path.join(releaseFolder, `cdn`);
     if (!fs.existsSync(cdnFolder)) fs.mkdirSync(cdnFolder, { recursive: true });
-    fs.copyFileSync(path.join(outputDir, `anythingllm-universal.apk`), path.join(cdnFolder, `anythingllm-universal.apk`));
+    fs.copyFileSync(path.join(outputDir, `prime-universal.apk`), path.join(cdnFolder, `prime-universal.apk`));
     fs.writeFileSync(path.join(cdnFolder, `version.txt`), version);
 
     console.log(`✅ Android release build completed successfully!`);
     console.log(`📱 Universal APK extracted to: ${releaseFolder}`);
-    console.log(`📦 AAB bundle: ${path.join(releaseFolder, `anythingllm-v${version}.aab`)}`);
-    console.log(`🎯 Final APK: ${path.join(cdnFolder, `anythingllm-universal.apk`)}`);
+    console.log(`📦 AAB bundle: ${path.join(releaseFolder, `prime-v${version}.aab`)}`);
+    console.log(`🎯 Final APK: ${path.join(cdnFolder, `prime-universal.apk`)}`);
 } catch (error) {
     console.error('❌ Build failed:', error);
     process.exit(1);

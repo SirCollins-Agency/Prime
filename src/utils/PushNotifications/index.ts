@@ -81,8 +81,9 @@ class PushNotifications {
     private createChannels() {
         // Primary notification channel
         notifee.createChannel({
+            // Legacy Android channel ids are kept so existing users keep their per-channel settings.
             id: 'anythingllm-channel',
-            name: 'AnythingLLM',
+            name: 'Prime',
         }).then(createdChannelId => this.channels.primary = createdChannelId);
 
         // Progress channel to prevent vibration/sounds

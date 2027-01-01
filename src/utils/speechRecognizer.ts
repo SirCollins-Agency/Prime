@@ -21,7 +21,7 @@ export type SpeechRecognizerInfo = {
 };
 
 export type SpeechRecognizers = {
-  /** Installed recognizers, Google's first. Leaves out AnythingLLM's own assistant forwarder. */
+  /** Installed recognizers, Google's first. Leaves out Prime's own assistant forwarder. */
   recognizers: SpeechRecognizerInfo[];
   /** What dictation uses when none is picked, or null when that is the system default. */
   automatic: string | null;

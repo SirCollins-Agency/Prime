@@ -4,7 +4,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export type ThemePreference = 'system' | 'light' | 'dark';
 export const THEME_PREFERENCES: ThemePreference[] = ['system', 'light', 'dark'];
 
-const STORAGE_KEY = 'anythingllm_theme_preference';
+const STORAGE_KEY = 'prime_theme_preference';
+/** Read once so the chosen appearance survives the Prime rebrand. */
+const LEGACY_STORAGE_KEY = 'anythingllm_theme_preference';
 
 // Android 9 and older have no system theme, yet React Native reports them as light.
 const hasSystemTheme = Platform.OS !== 'android' || Platform.Version >= 29;
@@ -32,10 +34,15 @@ let hydration: Promise<void> | null = null;
 export function hydrateThemePreference(): Promise<void> {
   if (!hydration) {
     apply();
-    hydration = AsyncStorage.getItem(STORAGE_KEY)
-      .then(saved => {
-        if (saved === 'light' || saved === 'dark') {
-          preference = saved;
+    hydration = AsyncStorage.multiGet([STORAGE_KEY, LEGACY_STORAGE_KEY])
+      .then(async ([[, saved], [, legacy]]) => {
+        const value = saved ?? legacy;
+        if (saved === null && legacy !== null) {
+          await AsyncStorage.setItem(STORAGE_KEY, legacy).catch(() => {});
+          await AsyncStorage.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
+        }
+        if (value === 'light' || value === 'dark') {
+          preference = value;
           apply();
         }
       })

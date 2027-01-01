@@ -5,7 +5,7 @@ import {
   ArrowLeft,
   CaretRight,
   File,
-  RedditLogo,
+  ChatsCircle,
   FileText,
   FileLock,
   ChartBar,
@@ -29,7 +29,7 @@ import { isQuickContextAvailable } from '@/quickContext';
 import { isAssistantAvailable } from '@/assistant';
 import { IWorkspacePageKey } from '../index';
 import uiStore from '@/store/UIStore';
-import { PATHS } from '@/utils/paths';
+import { PATHS, PRIME_URLS } from '@/utils/paths';
 import useHighjackBackButtonPress from '@/hooks/useHighjackBackButtonPress';
 import AwaitableAlert from '@/components/AwaitableAlert';
 import { useEffect, useRef, useState } from 'react';
@@ -81,13 +81,13 @@ function parsedModelName(modelName: string) {
 const ABOUT_LINKS: SupportLink[] = [
   {
     title: tKey('settings.about.star_github'),
-    link: "https://github.com/Mintplex-Labs/Anything-LLM",
+    link: PRIME_URLS.github,
     icon: GithubLogo,
   },
   {
     title: tKey('settings.about.join_community'),
-    link: 'https://www.reddit.com/r/anythingllm/',
-    icon: RedditLogo,
+    link: PRIME_URLS.community,
+    icon: ChatsCircle,
   },
 ]
 
@@ -107,12 +107,12 @@ const UTILITY_LINKS: SupportLink[] = [
 const LEGAL_LINKS: SupportLink[] = [
   {
     title: tKey('settings.legal.terms'),
-    link: 'https://docs.anythingllm.com/mobile/terms',
+    link: PRIME_URLS.terms,
     icon: FileText,
   },
   {
     title: tKey('settings.legal.privacy'),
-    link: 'https://docs.anythingllm.com/mobile/privacy',
+    link: PRIME_URLS.privacy,
     icon: FileLock,
   },
 ]
@@ -150,7 +150,7 @@ export function MainView({ goToPage }: MainViewProps) {
     });
     return true;
   }
-  async function resetAnythingLLM() {
+  async function resetPrime() {
     const confirm = await AwaitableAlert(
       t('settings.reset.title'),
       t('settings.reset.confirm_message'),
@@ -283,7 +283,7 @@ export function MainView({ goToPage }: MainViewProps) {
                 )}
                 {isQuickContextAvailable() && (
                   <SupportItem
-                    title={t('settings.special_tools.ask_with_anythingllm')}
+                    title={t('settings.special_tools.ask_with_prime')}
                     icon={<TextAa size={18} color={palette.icon} />}
                     onPress={() => goToPage('special_tools')}
                     borderBottom={false}
@@ -293,7 +293,7 @@ export function MainView({ goToPage }: MainViewProps) {
             </View>
           )}
 
-          {/* About AnythingLLM */}
+          {/* About Prime */}
           <View className="w-full flex flex-col" style={{ gap: 12 }}>
             <ApkVersion />
             <View
@@ -476,7 +476,7 @@ export function MainView({ goToPage }: MainViewProps) {
 
         <View className="w-full flex flex-col" style={{ gap: 12 }}>
           <TouchableOpacity
-            onPress={resetAnythingLLM}
+            onPress={resetPrime}
             style={{ backgroundColor: palette.dangerSurface }}
             className="flex flex-row items-center justify-center rounded-lg p-4 mb-4">
             <Text style={{ color: palette.danger }} className="text-lg font-medium">

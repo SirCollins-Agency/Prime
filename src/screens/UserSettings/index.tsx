@@ -33,7 +33,7 @@ export type IWorkspacePageKey = keyof typeof PAGES;
 
 // Local event emitter for Settings page navigation
 const eventEmitter = new NativeEventEmitter();
-/** Route params: `page` opens Settings straight on a sub-page (used by anythingllm:// deep links). */
+/** Route params: `page` opens Settings straight on a sub-page (used by prime:// deep links). */
 export type UserSettingsRouteParams = { page?: IWorkspacePageKey };
 
 export default function UserSettings() {

@@ -4,7 +4,7 @@ import LEGACY_MODEL_MAP from './legacy';
 export type ModelMap = Record<string, Record<string, number>>;
 
 /**
- * AnythingLLM provider -> LiteLLM `litellm_provider` tag, for the providers the app offers.
+ * Prime provider -> LiteLLM `litellm_provider` tag, for the providers the app offers.
  * Same mapping as `ContextWindowFinder.trackedProviders` in the desktop server.
  */
 export const TRACKED_PROVIDERS = {

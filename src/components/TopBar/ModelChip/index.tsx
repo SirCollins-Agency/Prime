@@ -30,7 +30,7 @@ import { findIconByModelName, findIconByProvider } from '@/components/MonoProvid
 import useLlmPreference from '@/hooks/useLLMPreference';
 import useModelManager from '@/hooks/useModelManager';
 import * as RNFS from '@dr.pogodin/react-native-fs';
-import { resolveDestinationPathFromGGUFUrl } from '@/utils/models/defaults';
+import { resolveModelStoragePath } from '@/utils/models/defaults';
 import {
   useBottomSheet,
   BOTTOM_SHEET_NAMES,
@@ -49,6 +49,7 @@ import uiStore from '@/store/UIStore';
 import { AVAILABLE_LLM_PROVIDERS } from '@/utils/llmproviders';
 import HuggingFaceImport from '@/components/HuggingFaceImport';
 import AddFromHuggingFaceCard from '@/components/HuggingFaceImport/AddCard';
+import { DirectUrlModelCard, LocalModelImportCard } from '@/components/ModelImport';
 import useModelFit from '@/hooks/useModelFit';
 import ImportedModels, { ImportedModel } from '@/utils/models/imported';
 import { IAvailableModel } from '@/utils/AiProviders/baseOpenAILikeProvider';
@@ -285,6 +286,7 @@ export interface AvailableModel {
   provider?: string;
   isUnknown?: boolean;
   isImported?: boolean;
+  source?: ImportedModel['source'];
   imageUrl?: string | null;
 }
 
@@ -308,10 +310,14 @@ function AvailableModels({
   const {
     modelDownloadUrl,
     downloadProgress,
+    isDownloadPaused,
+    canPauseDownload,
     downloadedModels,
     selectedModel,
     downloadModel,
     cancelDownload,
+    pauseDownload,
+    resumeDownload,
     uninstallModel,
     selectModel,
     runPreDownloadConfirmations,
@@ -350,15 +356,40 @@ function AvailableModels({
       downloadUrl: imported.downloadUrl,
       isPreset: false,
       isImported: true,
+      source: imported.source,
       provider: imported.author,
     };
-    const onDisk = await RNFS.exists(resolveDestinationPathFromGGUFUrl(model.downloadUrl));
+    const storagePath = resolveModelStoragePath(imported);
+    const onDisk = !!storagePath && await RNFS.exists(storagePath);
     if (!onDisk && !(await runPreDownloadConfirmations(model))) return false;
     await ImportedModels.add(imported);
     await fetchModels();
     setView('list');
     setSearchQuery('');
-    return downloadModel(model, false);
+    // Start the download in the background so the picker returns to the list immediately while
+    // progress/completion are reflected through useModelManager.
+    downloadModel(model, false).catch(error => {
+      console.error('Failed to start imported model download:', error);
+    });
+    return true;
+  };
+
+  const importLocalModel = async (imported: ImportedModel) => {
+    const model: AvailableModel = {
+      id: imported.modelId,
+      modelId: imported.modelId,
+      name: imported.name,
+      description: imported.description,
+      size: imported.size,
+      downloadUrl: imported.downloadUrl,
+      isPreset: false,
+      isImported: true,
+      source: imported.source,
+      provider: imported.author,
+    };
+    await fetchModels();
+    await downloadModel(model, false);
+    await fetchModels();
   };
 
   const filteredModels = useMemo(() => {
@@ -440,10 +471,14 @@ function AvailableModels({
             {t('top_bar.model_chip.no_models_found', { query: searchQuery })}
           </Text>
           {isNative && (
-            <AddFromHuggingFaceCard
-              onPress={() => openImport(searchQuery)}
-              hint={t('top_bar.model_chip.hf_lookup_hint', { query: searchQuery })}
-            />
+            <>
+              <AddFromHuggingFaceCard
+                onPress={() => openImport(searchQuery)}
+                hint={t('top_bar.model_chip.hf_lookup_hint', { query: searchQuery })}
+              />
+              <LocalModelImportCard onImported={importLocalModel} disabled={!!modelDownloadUrl} />
+              <DirectUrlModelCard onImport={importAndDownload} disabled={!!modelDownloadUrl} />
+            </>
           )}
         </View>
       )}
@@ -459,7 +494,13 @@ function AvailableModels({
           }}
           showsVerticalScrollIndicator={true}
           scrollEnabled={true}
-          ListFooterComponent={isNative ? <AddFromHuggingFaceCard onPress={() => openImport()} /> : null}
+          ListFooterComponent={isNative ? (
+            <View style={{ gap: 10, paddingTop: 6 }}>
+              <AddFromHuggingFaceCard onPress={() => openImport()} />
+              <LocalModelImportCard onImported={importLocalModel} disabled={!!modelDownloadUrl} />
+              <DirectUrlModelCard onImport={importAndDownload} disabled={!!modelDownloadUrl} />
+            </View>
+          ) : null}
           renderItem={({ item }) => {
             if (item.type === 'header') return <ProviderSectionHeader title={item.title} />;
 
@@ -479,6 +520,9 @@ function AvailableModels({
                 }}
                 onUninstall={() => uninstallModel(model)}
                 onCancelDownload={cancelDownload}
+                isPaused={isDownloadPaused}
+                onPauseDownload={canPauseDownload ? pauseDownload : undefined}
+                onResumeDownload={canPauseDownload ? resumeDownload : undefined}
               />
             );
           }}

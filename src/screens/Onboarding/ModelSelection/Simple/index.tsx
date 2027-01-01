@@ -26,10 +26,14 @@ export default function SimpleModelSelection({ setMode }: SelectionModeProps) {
   const {
     modelDownloadUrl,
     downloadProgress,
+    isDownloadPaused,
+    canPauseDownload,
     downloadedModels,
     selectedModel,
     downloadModel,
     cancelDownload,
+    pauseDownload,
+    resumeDownload,
     runPreDownloadConfirmations,
   } = useModelManager({ llmPreferences, fetchLLMPreference, LLMProvider });
   // Badge each preset with how it fits this phone's RAM and call out the best one.
@@ -74,6 +78,9 @@ export default function SimpleModelSelection({ setMode }: SelectionModeProps) {
             memoryFit={fitFor(card)}
             isRecommended={recommended?.id === card.id}
             onCancelDownload={cancelDownload}
+            isPaused={isDownloadPaused}
+            onPauseDownload={canPauseDownload ? pauseDownload : undefined}
+            onResumeDownload={canPauseDownload ? resumeDownload : undefined}
             onSelect={async () => {
               // If the user has not granted permissions to receive notifications we cannot download models in the background
               // so we need to await the entire download process

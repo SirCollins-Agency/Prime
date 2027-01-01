@@ -39,8 +39,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.anythingllm"
+    namespace "com.prime.app"
     defaultConfig {
+        // Legacy install ID retained so existing installs upgrade in place and keep their data.
         applicationId "com.anythingllm"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
@@ -59,6 +60,7 @@ android {
             keyPassword 'android'
         }
         release {
+            // Legacy keystore name/alias retained so existing release signing keys keep signing updates.
             storeFile file("anythingllm-upload-key.keystore")
             storePassword project.env.get("APP_RELEASE_STORE_PASSWORD")
             keyAlias "anythingllm-keystore"

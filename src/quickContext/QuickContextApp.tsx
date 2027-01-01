@@ -241,7 +241,7 @@ function CardHeader({ workspace, onClose }: { workspace: WorkspaceType | null; o
     const isLight = useIsLightMode();
     return (
         <View className="flex flex-row items-center justify-between" style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 }}>
-            <Image source={isLight ? require('@/assets/logo/anything-llm-dark.png') : require('@/assets/logo/anything-llm.png')} style={{ width: 110, height: 36 }} resizeMode="contain" />
+            <Image source={isLight ? require('@/assets/logo/prime-logo-dark.png') : require('@/assets/logo/prime-logo.png')} style={{ width: 110, height: 36 }} resizeMode="contain" />
             <View style={{ flex: 1, alignItems: 'center', paddingTop: 5 }}>
                 {workspace && <ModelChip workspace={workspace} />}
             </View>
@@ -267,7 +267,7 @@ function CardPlaceholder({ session, error, setupNeeded, needsModel, selectedText
         content = (
             <>
                 <Text className="text-white light:text-[#0E0F0F] text-base text-center">{t('quick_context.setup_needed')}</Text>
-                <Pill label={t('quick_context.open_anythingllm')} icon={<ArrowSquareOut size={16} color={palette.onInverse} />} primary onPress={openMainApp} />
+                <Pill label={t('quick_context.open_prime')} icon={<ArrowSquareOut size={16} color={palette.onInverse} />} primary onPress={openMainApp} />
             </>
         );
     } else if (error) {

@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "特殊工具",
-      "ask_with_anythingllm": "「使用 AnythingLLM 提問」",
+      "ask_with_prime": "「使用 Prime 提問」",
       "page_title": "特殊工具",
-      "added_toast": "已將「使用 AnythingLLM 提問」加入文字選取功能表",
-      "removed_toast": "已從文字選取功能表移除「使用 AnythingLLM 提問」",
+      "added_toast": "已將「使用 Prime 提問」加入文字選取功能表",
+      "removed_toast": "已從文字選取功能表移除「使用 Prime 提問」",
       "context_awareness": "內容識別",
-      "ask_with_anythingllm_toggle": "使用 AnythingLLM 提問",
+      "ask_with_prime_toggle": "使用 Prime 提問",
       "android_only": "僅限 Android",
-      "description_available": "將「使用 AnythingLLM 提問」新增到任何應用程式中選取文字時出現的功能表。用它來潤飾、縮短或修正您正在撰寫的內容，或摘要、說明及研究您正在閱讀的內容 - 使用您在此選取的模型。",
-      "description_unavailable": "在 Android 上，AnythingLLM 可以出現在任何應用程式中選取文字時顯示的功能表中，以使用您選擇的模型編輯或摘要。iOS 不為應用程式提供此掛鉤。",
+      "description_available": "將「使用 Prime 提問」新增到任何應用程式中選取文字時出現的功能表。用它來潤飾、縮短或修正您正在撰寫的內容，或摘要、說明及研究您正在閱讀的內容 - 使用您在此選取的模型。",
+      "description_unavailable": "在 Android 上，Prime 可以出現在任何應用程式中選取文字時顯示的功能表中，以使用您選擇的模型編輯或摘要。iOS 不為應用程式提供此掛鉤。",
       "assistant": "設備助理"
     },
     "assistant": {
       "page_title": "設備助理",
       "status_title": "預設助理",
-      "status_on": "AnythingLLM 預設助理",
-      "status_off": "AnythingLLM 並非您的預設助理",
+      "status_on": "Prime 預設助理",
+      "status_off": "Prime 並非您的預設助理",
       "set_up": "設定",
       "change": "修改",
-      "setup_steps": "在開啟的 Android 設定中，輕觸「預設數位助理應用程式」並選擇 AnythingLLM。此頁面有時位於「應用程式」>「預設應用程式」中。完成後請返回此處。",
-      "description": "透過手機助理手勢（通常是長按主畫面或導航欄）在任何應用程式中開啟 AnythingLLM，然後使用您選擇的模型（無論是裝置內或您自己的伺服器），詢問。這取代了 Gemini 功能；您可以在相同的 Android 設定中隨時切換回。",
-      "description_unavailable": "在 Android 上，AnythingLLM 可以取代 Gemini，作為手機上的助理，透過任何應用程式的動作即可開啟。iOS 不允許應用程式取代 Siri。",
-      "description_no_role": "此裝置保留其內建的助理，不允許其他應用程式取代它，因此在這裡無法透過助理手勢開啟 AnythingLLM。",
+      "setup_steps": "在開啟的 Android 設定中，輕觸「預設數位助理應用程式」並選擇 Prime。此頁面有時位於「應用程式」>「預設應用程式」中。完成後請返回此處。",
+      "description": "透過手機助理手勢（通常是長按主畫面或導航欄）在任何應用程式中開啟 Prime，然後使用您選擇的模型（無論是裝置內或您自己的伺服器），詢問。這取代了 Gemini 功能；您可以在相同的 Android 設定中隨時切換回。",
+      "description_unavailable": "在 Android 上，Prime 可以取代 Gemini，作為手機上的助理，透過任何應用程式的動作即可開啟。iOS 不允許應用程式取代 Siri。",
+      "description_no_role": "此裝置保留其內建的助理，不允許其他應用程式取代它，因此在這裡無法透過助理手勢開啟 Prime。",
       "not_supported": "此裝置不支援",
       "need_help": "需要協助設定？",
       "circle_to_search_note": "如果長按主畫面按鈕開啟的是「圈選即搜」，請在 Android 設定 > 螢幕 > 導覽列中關閉「圈選即搜」。只要此功能處於開啟狀態，無論您選擇哪個助理，Android 都會將該手勢交給 Google。",
@@ -186,13 +186,13 @@
       "privacy": "隱私政策"
     },
     "reset": {
-      "title": "重設 AnythingLLM",
-      "confirm_message": "您確定要重設 AnythingLLM 嗎？這將刪除您的所有工作區、聊天、已安裝的模型和偏好設定。",
+      "title": "重設 Prime",
+      "confirm_message": "您確定要重設 Prime 嗎？這將刪除您的所有工作區、聊天、已安裝的模型和偏好設定。",
       "confirm_button": "是的，重設所有內容"
     },
     "update_failed": "無法更新設定",
     "version": {
-      "about": "關於 AnythingLLM",
+      "about": "關於 Prime",
       "update_available_title": "有可用的更新",
       "update_available_message": "版本 {{version}} 可用。請更新至最新版本。",
       "go_to_app_store": "前往應用程式商店"
@@ -202,7 +202,7 @@
       "disabled_toast": "已停用匿名遙測",
       "usage_data": "使用資料",
       "share_toggle": "分享匿名遙測",
-      "description_events": "AnythingLLM 會傳送少量匿名事件，例如「聊天已完成」或「工具已使用」，以便我們能夠看到哪些功能很重要以及哪些地方出現問題。",
+      "description_events": "Prime 會傳送少量匿名事件，例如「聊天已完成」或「工具已使用」，以便我們能夠看到哪些功能很重要以及哪些地方出現問題。",
       "description_privacy": "這永遠不會包含您的聊天、文件、提示或您使用應用程式的方式的任何具體內容。沒有帳戶，也沒有任何識別您的內容。",
       "description_opt_out": "保持啟用有助於我們建立更好的應用程式。您隨時可以將其關閉，不會再傳送任何內容。"
     },
@@ -364,7 +364,7 @@
       "all_day": "全天",
       "open_failed": "無法開啟日曆應用程式",
       "saved": "已新增至您的日曆",
-      "permission_denied": "在「設定」中，允許AnythingLLM存取日曆，以便新增活動。",
+      "permission_denied": "在「設定」中，允許Prime存取日曆，以便新增活動。",
       "add_with": "新增",
       "save_ics": "儲存 .ics 檔案",
       "save_failed": "無法儲存活動檔案",
@@ -452,7 +452,9 @@
       "model_busy": "模型正在回覆其他聊天。請稍後再試。",
       "timed_out": "要求在收到回應前逾時。連線可能已中斷。",
       "show_more": "顯示更多",
-      "show_less": "顯示更少"
+      "show_less": "顯示更少",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "正在回想工作區附註"
@@ -501,8 +503,8 @@
     },
     "could_not_start": "無法啟動快速動作",
     "dismiss": "關閉",
-    "setup_needed": "完成 AnythingLLM 的設定以從選取項目功能表中使用。",
-    "open_anythingllm": "開啟 AnythingLLM",
+    "setup_needed": "完成 Prime 的設定以從選取項目功能表中使用。",
+    "open_prime": "開啟 Prime",
     "select_model": "選擇上方的模型以開始使用。",
     "copied_paste": "已複製 - 在您的選取項目上貼上",
     "copy_and_close": "複製並關閉",
@@ -517,10 +519,10 @@
   "assistant": {
     "could_not_start": "無法啟動助理",
     "dismiss": "取消",
-    "setup_needed": "完成設定 AnythingLLM，以便您使用它作為您的助手。",
-    "open_anythingllm": "開啟 AnythingLLM",
+    "setup_needed": "完成設定 Prime，以便您使用它作為您的助手。",
+    "open_prime": "開啟 Prime",
     "select_model": "選擇一個模型開始使用。",
-    "placeholder": "提問 AnythingLLM",
+    "placeholder": "提問 Prime",
     "placeholder_followup": "提出追問",
     "listening": "正在收聽…",
     "share_screen": "分享螢幕",
@@ -547,8 +549,8 @@
       "details_copied": "已複製錯誤詳細資訊",
       "report_github": "在 GitHub 上報告",
       "something_went_wrong": "出現問題",
-      "reported_automatically": "此錯誤已自動報告給 Mintplex Labs。",
-      "telemetry_disabled": "您已停用遙測，因此我們未自動向 Mintplex Labs 報告此錯誤，您應該改為提出 GitHub 議題。",
+      "reported_automatically": "此錯誤已自動報告給 Prime。",
+      "telemetry_disabled": "您已停用遙測，因此我們未自動向 Prime 報告此錯誤，您應該改為提出 GitHub 議題。",
       "go_home": "回首頁",
       "message_failed": "由於發生錯誤，無法顯示此訊息。",
       "hide_details": "隱藏錯誤詳細資訊",
@@ -559,19 +561,19 @@
     "play_video": "播放影片",
     "pause_video": "暫停影片",
     "whats_new": "新增功能",
-    "tour_title": "AnythingLLM 可以做什麼",
+    "tour_title": "Prime 可以做什麼",
     "device_assistant": {
       "title": "請將 Gemini 替換為您自己的 AI",
-      "body": "將 AnythingLLM 設為手機的助理，並使用與 Gemini 相同的手勢從任何應用程式中開啟它。詢問螢幕上的內容，由您選擇的模型回答。",
+      "body": "將 Prime 設為手機的助理，並使用與 Gemini 相同的手勢從任何應用程式中開啟它。詢問螢幕上的內容，由您選擇的模型回答。",
       "cta": "設定設備助理"
     },
     "quick_actions": {
-      "title": "在任何地方使用 AnythingLLM 提問",
-      "body": "在任何應用程式中選取文字並點按「使用 AnythingLLM 提問」以使用您的模型潤飾、縮短、摘要或說明。隨時可以在 [設定] > [特殊工具] 中將其關閉。"
+      "title": "在任何地方使用 Prime 提問",
+      "body": "在任何應用程式中選取文字並點按「使用 Prime 提問」以使用您的模型潤飾、縮短、摘要或說明。隨時可以在 [設定] > [特殊工具] 中將其關閉。"
     },
     "share_sheet": {
       "title": "在聊天中分享任何內容",
-      "body": "將照片、文件和連結從任何應用程式直接傳送到 AnythingLLM。它們會在新的執行緒中出現，已附加並準備好詢問。"
+      "body": "將照片、文件和連結從任何應用程式直接傳送到 Prime。它們會在新的執行緒中出現，已附加並準備好詢問。"
     },
     "scheduled_jobs": {
       "title": "排定的工作",
@@ -594,13 +596,13 @@
     },
     "location": {
       "downloads": "下載",
-      "ios_exports": "檔案 > 在我的 iPhone 上 > AnythingLLM > 匯出",
+      "ios_exports": "檔案 > 在我的 iPhone 上 > Prime > 匯出",
       "open_downloads": "在下載中開啟",
       "open_files": "在檔案中開啟"
     },
     "storage_permission": {
       "title": "保存到下載",
-      "message": "AnythingLLM 需要儲存空間存取權限以將檔案保存到您的下載資料夾。"
+      "message": "Prime 需要儲存空間存取權限以將檔案保存到您的下載資料夾。"
     },
     "export": {
       "text_label": "文字",
@@ -672,7 +674,7 @@
     "calendar_event_reading": {
       "name": "讀取日曆",
       "description": "使用助手讀取您的日曆事件。",
-      "permission_denied": "日曆存取權限未被允許。請在手機設定中為AnythingLLM開啟此權限，以便讀取您的日曆。",
+      "permission_denied": "日曆存取權限未被允許。請在手機設定中為Prime開啟此權限，以便讀取您的日曆。",
       "status_date": "正在讀取您的日曆 {{date}}",
       "status_today": "正在讀取您今天的日曆",
       "status_tomorrow": "正在讀取您明天的日曆",
@@ -725,7 +727,7 @@
       "name": "鬧鐘與提醒",
       "description": "在您的時鐘應用程式中設定鬧鐘和計時器後，系統會自動將它們添加到您的日曆中。",
       "default_label": "提醒",
-      "calendar_notes": "設定提醒時間：AnythingLLM",
+      "calendar_notes": "設定提醒時間：Prime",
       "status_asking": "設定提醒 \"{{label}}\"",
       "approval_alarm": "設定鬧鐘 \"{{label}}\" 在 {{when}}？",
       "approval_timer": "開始計時 \"{{duration}}\" \"{{label}}\"？ 結束時間為 \"{{when}}\"。",
@@ -855,7 +857,7 @@
       "delete_title": "刪除記憶？",
       "enable": "啟用記憶",
       "enable_description": "允許注入關於您或此工作區的事實。",
-      "remote_notice": "此工作區由您的 AnythingLLM 伺服器回答，因此記憶不用於其聊天。全球記憶仍然適用於您的裝置上和雲端工作區。",
+      "remote_notice": "此工作區由您的 Prime 伺服器回答，因此記憶不用於其聊天。全球記憶仍然適用於您的裝置上和雲端工作區。",
       "edit_memory": "編輯記憶",
       "new_memory": "新記憶",
       "delete_memory": "刪除記憶"
@@ -947,7 +949,7 @@
     },
     "sections": {
       "found_on_device": "在此裝置上找到",
-      "added_from_hf": "從 Hugging Face 新增",
+      "added_from_hf": "Added by you",
       "other": "其他"
     },
     "vector_storage": {
@@ -963,7 +965,7 @@
     },
     "speech_to_text": {
       "permission_title": "麥克風存取",
-      "permission_message": "AnythingLLM 需要麥克風存取權限以將您的語音轉錄為提示。",
+      "permission_message": "Prime 需要麥克風存取權限以將您的語音轉錄為提示。",
       "permission_required_title": "需要麥克風存取",
       "permission_required_message": "在您的裝置設定中啟用麥克風存取以使用語音轉文字。",
       "language_unavailable": "此裝置不支援 {{language}} 語音輸入。請在 設定 > 語音輸入語言 中選擇其他語言。",
@@ -981,7 +983,7 @@
       "attach": "附加",
       "create_failed": "無法為附件建立文件",
       "camera_permission_title": "相機存取",
-      "camera_permission_message": "AnythingLLM 需要相機為您的提示拍照。",
+      "camera_permission_message": "Prime 需要相機為您的提示拍照。",
       "max_reached_other": "每個提示最多可以附加 {{count}} 項",
       "camera_permission_required": "需要相機許可權才能拍照",
       "camera_open_failed": "無法開啟相機",
@@ -1002,7 +1004,7 @@
     },
     "low_memory": {
       "title": "記憶體不足",
-      "advice": "當記憶空間不足時，手機可能會在回復的過程中關閉 AnythingLLM，以釋放空間，這看起來就像是系統崩潰。請關閉其他應用程式，或切換到遠端模型連接，以獲得更可靠的回應。",
+      "advice": "當記憶空間不足時，手機可能會在回復的過程中關閉 Prime，以釋放空間，這看起來就像是系統崩潰。請關閉其他應用程式，或切換到遠端模型連接，以獲得更可靠的回應。",
       "free": "可用",
       "total": "總計",
       "model_loaded": "模型 (已載入)",
@@ -1056,7 +1058,32 @@
       "searching_documents": "正在搜尋您的文件",
       "reranking": "重新排列結果",
       "reading_documents_other": "正在讀取 {{count}} 個附加文件"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "無法新增模型。請檢查連結後重試。"
+    },
+    "url_model_description": "透過直接連結新增（{{host}}）。"
   },
   "providers": {
     "descriptions": {
@@ -1103,7 +1130,7 @@
       "plan_hint": "需要 ChatGPT Plus 或 Pro 方案。使用量會計入你的方案限額。",
       "experimental_note": "實驗性：OpenAI 對於在其他應用程式中使用 ChatGPT 方案的支援仍處於預覽階段，可能會變更或停止運作。",
       "notice_title": "使用你的 ChatGPT 方案",
-      "notice_body": "AnythingLLM 中符合資格的 AI 請求將使用你的 ChatGPT 方案。你可以隨時在 ChatGPT 設定中管理使用量。",
+      "notice_body": "Prime 中符合資格的 AI 請求將使用你的 ChatGPT 方案。你可以隨時在 ChatGPT 設定中管理使用量。",
       "notice_confirm": "知道了",
       "signed_in_as": "已登入為 {{email}}",
       "your_account": "你的 ChatGPT 帳戶",
@@ -1115,7 +1142,7 @@
       "denied": "未允許連線至 ChatGPT。如果 ChatGPT 表示所需權限無法使用，你的方案就無法在此使用 - 使用 ChatGPT 登入需要 Plus 或 Pro 方案。",
       "errors": {
         "not_eligible": "你的 ChatGPT 帳戶無法在此使用。使用 ChatGPT 登入需要 Plus 或 Pro 方案。",
-        "usage_limit": "你的 ChatGPT 方案已達到 AnythingLLM 的使用上限。請前往 {{url}} 管理使用量",
+        "usage_limit": "你的 ChatGPT 方案已達到 Prime 的使用上限。請前往 {{url}} 管理使用量",
         "usage_unavailable": "ChatGPT 方案使用暫時無法使用。請稍後再試。",
         "unsupported": "此請求使用了你的 ChatGPT 方案不支援的功能。"
       }
@@ -1148,6 +1175,8 @@
     "cancel_download_message": "{{model}} 將停止下載，並刪除已下載的部分。",
     "keep_downloading": "繼續下載",
     "cancel_download": "取消下載",
+    "pause_download": "暫停下載",
+    "resume_download": "繼續下載",
     "notification_complete_title": "下載完成",
     "notification_complete_body": "已下載 {{model}}",
     "download_failed_title": "下載失敗",
@@ -1157,7 +1186,9 @@
     "storage_low": "儲存空間不足！模型 {{modelSize}} > {{freeSpace}} 可用",
     "storage_check_failed": "無法檢查儲存空間",
     "setup_failed_title": "下載設定失敗",
-    "setup_failed_message": "無法設定 HF 模型下載：{{error}}"
+    "setup_failed_message": "無法設定 HF 模型下載：{{error}}",
+    "data_usage_model_unknown_size": "由於模型大小未知，建議您使用 Wi-Fi 連線下載。",
+    "download_model_message_unknown_size": "這會將模型下載到您的裝置。其確切大小未知。"
   },
   "onboarding": {
     "welcome": {
@@ -1186,7 +1217,7 @@
       "url_must_be_gguf": "URL 必須以 .gguf 結尾"
     },
     "survey": {
-      "title": "AnythingLLM 可以幫助您做什麼？",
+      "title": "Prime 可以幫助您做什麼？",
       "description": "選擇最適用於您的。",
       "options": {
         "productivity": "提升生產力",
@@ -1198,14 +1229,14 @@
     },
     "data_handling": {
       "title": "資料處理與隱私",
-      "description": "使用 AnythingLLM，所有聊天、文件和其他資料都在您的裝置上處理和儲存。",
+      "description": "使用 Prime，所有聊天、文件和其他資料都在您的裝置上處理和儲存。",
       "local_chats_title": "完全本機聊天",
       "local_chats_description": "所有聊天都儲存在您的裝置上。",
       "embedding_title": "文件嵌入",
       "embedding_description": "所有文件和處理都在您的裝置上完成。",
       "agents_title": "AI 代理",
       "agents_description": "所有代理都在您的裝置上執行，僅在需要時使用網際網路 (例如：網路搜尋)",
-      "experience": "體驗 AnythingLLM",
+      "experience": "體驗 Prime",
       "setting_up": "設定您的第一個工作區",
       "default_workspace_name": "我的工作區"
     }
@@ -1273,8 +1304,8 @@
     }
   },
   "connect": {
-    "title": "連接到 AnythingLLM",
-    "scan_description": "掃描 AnythingLLM 執行個體或用戶端的 QR 碼以同步其資料到此行動裝置，以便隨處進行 AI！",
+    "title": "連接到 Prime",
+    "scan_description": "掃描 Prime 執行個體或用戶端的 QR 碼以同步其資料到此行動裝置，以便隨處進行 AI！",
     "previous_connections": "先前的連接",
     "verify": {
       "title": "驗證連接",
@@ -1282,14 +1313,14 @@
       "registering": "正在註冊您的裝置...",
       "few_seconds": "這可能需要幾秒鐘...",
       "awaiting_approval": "等待批准...",
-      "approve_in_app": "請在 AnythingLLM 應用程式中批准裝置...",
+      "approve_in_app": "請在 Prime 應用程式中批准裝置...",
       "collecting_data": "正在收集執行個體資料...",
       "register_failed": "無法註冊裝置。請重試。",
       "register_failed_reason": "無法註冊裝置：{{reason}}",
       "approval_failed": "無法註冊或批准裝置。請重試。"
     },
     "import": {
-      "connection_expired": "您與 AnythingLLM Desktop 的現有連接已過期。",
+      "connection_expired": "您與 Prime Desktop 的現有連接已過期。",
       "refresh_failed": "無法重新整理工作區",
       "go_home": "返回首頁",
       "thread_count_other": "{{formatted}} 個執行緒",
@@ -1300,10 +1331,10 @@
       "sync_workspace_failed": "無法同步工作區 {{name}}",
       "sync_workspace_too_large": "工作空間 {{name}} 的對話訊息太多，無法同步到此裝置",
       "workspaces": "工作空間",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Server",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime Server",
       "empty_title": "未找到任何工作空間",
-      "empty_body": "在「AnythingLLM」中建立工作區，然後下拉以刷新。",
+      "empty_body": "在「Prime」中建立工作區，然後下拉以刷新。",
       "sync_explainer": "同步會將工作區的對話和聊天記錄複製到此裝置。再次同步會覆蓋之前的複製。預設對話區的聊天記錄不會被同步。"
     }
   },
@@ -1497,13 +1528,13 @@
     "channels": {
       "download_progress": "下載進度",
       "chat_replies": "聊天回覆",
-      "chat_replies_description": "當 AnythingLLM 在背景時回覆完成時發出警報",
+      "chat_replies_description": "當 Prime 在背景時回覆完成時發出警報",
       "scheduled_jobs": "排定的工作",
       "scheduled_jobs_description": "排定工作完成執行時發出警報"
     },
     "blocked_nudge": {
       "title": "回覆完成時取得通知",
-      "message": "AnythingLLM 的通知已關閉。啟用它們可在您的手機鎖定時收到回覆完成時的嗡聲。",
+      "message": "Prime 的通知已關閉。啟用它們可在您的手機鎖定時收到回覆完成時的嗡聲。",
       "not_now": "現在不要",
       "open_settings": "開啟設定"
     },
@@ -1521,18 +1552,18 @@
     }
   },
   "home": {
-    "welcome_title": "歡迎來到 AnythingLLM",
+    "welcome_title": "歡迎來到 Prime",
     "get_started": "透過建立新工作區開始使用。",
     "create_workspace": "建立工作區",
     "default_workspace_name": "我的工作區"
   },
   "share": {
-    "unsupported_content": "只有檔案、映像和連結可以分享到 AnythingLLM",
-    "finish_onboarding": "在分享到它之前完成設定 AnythingLLM",
+    "unsupported_content": "只有檔案、映像和連結可以分享到 Prime",
+    "finish_onboarding": "在分享到它之前完成設定 Prime",
     "open_failed": "無法開啟共享內容"
   },
   "deep_links": {
-    "finish_onboarding": "在開啟連結到它之前完成設定 AnythingLLM",
+    "finish_onboarding": "在開啟連結到它之前完成設定 Prime",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

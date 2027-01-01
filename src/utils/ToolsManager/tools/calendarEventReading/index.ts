@@ -57,7 +57,7 @@ export default {
                 : i18n.t('tools.calendar_event_reading.status_date', { date: query.label }));
 
             // Normally granted when the tool was switched on - access can be revoked in settings since.
-            if (!(await ensureCalendarPermission(true))) return 'Calendar access is not granted, so the calendar could not be read. Tell the user to allow calendar access for AnythingLLM in their phone settings.';
+            if (!(await ensureCalendarPermission(true))) return 'Calendar access is not granted, so the calendar could not be read. Tell the user to allow calendar access for Prime in their phone settings.';
 
             const events = eventsInRange(await RNCalendarEvents.fetchAllEvents(query.startDate, query.endDate) ?? [], query);
             if (!events.length) return `There are no events in the user's calendar for ${query.label}.`;

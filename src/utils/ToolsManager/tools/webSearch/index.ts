@@ -73,6 +73,7 @@ export default {
         youSearchUrl: 'https://api.you.com/v1/agents/search',
         youSearchCount: 10,
         anythingLLMPublicSearXNGKey: '1hwFZHYnPHyK1cynbPq9oYbA0tCWpmPss9q8NYUTPyBXpUBPu833fi',
+        // Legacy header name expected by the public SearXNG proxy.
         anythingLLMPublicSerpHeader: 'x-anythingllm-searxng-serp',
     },
     execute: async function (args: { query: string } | string, streamEmitter: (event: IStreamEvent, data: any) => void): Promise<string> {
@@ -102,19 +103,19 @@ export default {
     },
 
     /**
-     * Identifies this client to search providers, eg: `AnythingLLMMobile/1.1.0`.
+     * Identifies this client to search providers, eg: `PrimeMobile/1.1.0`.
      */
     _getUserAgent(): string {
         let version = 'unknown';
         try {
             version = DeviceInfo.getVersion() || version;
         } catch { }
-        return `AnythingLLMMobile/${version}`;
+        return `PrimeMobile/${version}`;
     },
 
     /**
      * You.com Search - keyless free tier (100 queries/day per IP, responds 402 once exhausted).
-     * Mirrors the `_youSearch` engine in AnythingLLM core.
+     * Mirrors the upstream `_youSearch` engine.
      * Returns `null` on any request failure so the caller can fall back to SearXNG.
      * An empty-but-successful response is returned as-is since SearXNG is unlikely to do better.
      */

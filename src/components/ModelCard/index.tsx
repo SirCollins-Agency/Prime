@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, Image } from 'react-native';
-import { DownloadSimple, Cube, Question, Trash } from 'phosphor-react-native';
+import { DownloadSimple, Cube, Question, Trash, Pause, Play } from 'phosphor-react-native';
 import MODEL_CARDS from '@/utils/models/defaults';
 import { findMonoProviderIcon } from '@/components/MonoProviderIcon';
 import { DownloadRing } from '@/components/DownloadSurface';
@@ -19,6 +19,11 @@ interface ModelCardProps {
   onUninstall: () => void;
   /** Tapping a card that is downloading cancels it (the handler confirms first). */
   onCancelDownload?: () => void;
+  /** True while the in-flight download is paused (Android WorkManager). */
+  isPaused?: boolean;
+  /** Pause/resume callbacks are only supplied where resumable downloads are supported. */
+  onPauseDownload?: () => void;
+  onResumeDownload?: () => void;
   /** Device-memory verdict for this model's weights, see `useModelFit`. null/undefined shows no badge. */
   memoryFit?: MemoryFit | null;
   /** Marks the row as the best pick for this phone. */
@@ -34,6 +39,9 @@ export default function ModelCard({
   onSelect,
   onUninstall,
   onCancelDownload,
+  isPaused = false,
+  onPauseDownload,
+  onResumeDownload,
   memoryFit = null,
   isRecommended = false,
 }: ModelCardProps) {
@@ -128,8 +136,29 @@ export default function ModelCard({
             )}
           </View>
           {isDownloading ? (
-            <View className="flex-row items-center ml-4">
-              <DownloadRing progress={downloadProgress} />
+            <View className="flex-row items-center ml-4" style={{ gap: 8 }}>
+              {isPaused && onResumeDownload ? (
+                <TouchableOpacity
+                  onPress={onResumeDownload}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('downloads.resume_download')}
+                  className="w-[28px] h-[28px] justify-center items-center">
+                  <Play size={20} color={palette.success} weight="fill" />
+                </TouchableOpacity>
+              ) : !isPaused && onPauseDownload ? (
+                <TouchableOpacity
+                  onPress={onPauseDownload}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('downloads.pause_download')}
+                  className="w-[28px] h-[28px] justify-center items-center">
+                  <Pause size={20} color={palette.icon} weight="fill" />
+                </TouchableOpacity>
+              ) : null}
+              <View style={{ opacity: isPaused ? 0.55 : 1 }}>
+                <DownloadRing progress={downloadProgress} />
+              </View>
             </View>
           ) : isDownloaded ? (
             // An icon, not a label: a text button squeezes the description onto more lines than in other rows.

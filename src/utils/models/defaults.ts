@@ -62,7 +62,7 @@ export const RERANKER_MODEL = {
 export const EMBEDDING_MODEL = {
     id: 'default',
     name: 'Default',
-    description: 'The default embedding model for AnythingLLM.',
+    description: 'The default embedding model for Prime.',
     size: '84.1MB',
 
     // Nomic Embed Text works best, all the All-MiniLM-L6-v2 models are too compressed and suck.
@@ -85,6 +85,42 @@ export function resolveDestinationPathFromGGUFUrl(url: string) {
         file: splits.slice(-1)[0],
     }
     return `${RNFS.DocumentDirectoryPath}/models/gguf/${creator.creator}/${creator.model}/${creator.file}`;
+}
+
+/** Absolute path for any model-shaped object, including imported/local/direct-URL models. */
+export function resolveModelStoragePath(model: {
+    storagePath?: string;
+    downloadUrl?: string;
+    modelId?: string;
+    id?: string;
+} | null | undefined): string {
+    if (!model) return '';
+    if (model.storagePath) return model.storagePath;
+    // Imported Hugging Face, direct-URL and local models all use their id as the relative path
+    // under models/gguf (and Hugging Face ids match the URL-derived path exactly).
+    const modelId = model.modelId || model.id;
+    if (modelId && /\.gguf$/i.test(modelId)) {
+        return `${RNFS.DocumentDirectoryPath}/models/gguf/${modelId}`;
+    }
+    if (model.downloadUrl) {
+        try {
+            const resolved = resolveDestinationPathFromGGUFUrl(model.downloadUrl);
+            if (resolved && !resolved.includes('/undefined/')) return resolved;
+        } catch {
+            // Fall through to the direct-URL layout below.
+        }
+        try {
+            const parsed = new URL(model.downloadUrl);
+            const fileName = decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop() || '');
+            if (fileName.toLowerCase().endsWith('.gguf')) {
+                const host = parsed.hostname.replace(/[^A-Za-z0-9.-]/g, '_');
+                return `${RNFS.DocumentDirectoryPath}/models/gguf/direct/${host}/${fileName}`;
+            }
+        } catch {
+            // Unparseable URL - no path.
+        }
+    }
+    return '';
 }
 
 export default MODEL_CARDS;

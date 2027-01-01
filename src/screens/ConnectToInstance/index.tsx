@@ -2,7 +2,7 @@ import useRedirect from "@/hooks/useRedirect";
 import { useEffect, useState } from "react";
 import { useRoute } from "@react-navigation/native";
 import uiStore from "@/store/UIStore";
-import AnythingLLMExternal from "@/utils/AnythingLLMExternal";
+import PrimeExternal from "@/utils/PrimeExternal";
 
 import { MainView } from "./Main";
 import { VerifyView } from "./Verify";
@@ -31,11 +31,11 @@ export default function ConnectToInstance() {
       // A new pairing (scanned code or deep link) wins over a connection left over from an earlier import.
       const params = (route?.params ?? {}) as { page?: IWorkspacePageKey, connectionUrl?: string, registrationToken?: string };
       if (params.page === 'verify' && params.connectionUrl && params.registrationToken) {
-        await uiStore.removeFromStorage('current_anythingllm_external_connection');
+        await uiStore.removeFromStorage('current_prime_external_connection');
         setPage({ key: 'verify', params });
         return;
       }
-      const externalConnection = await uiStore.getFromStorage('current_anythingllm_external_connection', null) as IExternalConnection | null;
+      const externalConnection = await uiStore.getFromStorage('current_prime_external_connection', null) as IExternalConnection | null;
       if (externalConnection) {
         setPage({ key: 'import', params: { ...route?.params ?? {}, connectionUrl: externalConnection.connectionUrl, deviceToken: externalConnection.token } });
       } else {
@@ -50,15 +50,15 @@ export default function ConnectToInstance() {
 }
 
 /**
- * Unregister a connection from the AnythingLLM instance
+ * Unregister a connection from the Prime instance
  * - Removes the connection from the local storage + the current connection
- * - Sends a command to the AnythingLLM instance to unregister the device (blindly)
+ * - Sends a command to the Prime instance to unregister the device (blindly)
  */
 export async function unregisterConnection(connection: IExternalConnection): Promise<IExternalConnection[]> {
-  const connections = await uiStore.getFromStorage('anythingllm_external_connections', []) as IExternalConnection[];
+  const connections = await uiStore.getFromStorage('prime_external_connections', []) as IExternalConnection[];
   const newConnections = connections.filter((c) => c.token !== connection.token);
-  await uiStore.removeFromStorage('current_anythingllm_external_connection');
-  await uiStore.setToStorage('anythingllm_external_connections', newConnections);
-  try { await (new AnythingLLMExternal(connection.connectionUrl, connection.token)).sendCommand('unregister-device'); } catch { }
+  await uiStore.removeFromStorage('current_prime_external_connection');
+  await uiStore.setToStorage('prime_external_connections', newConnections);
+  try { await (new PrimeExternal(connection.connectionUrl, connection.token)).sendCommand('unregister-device'); } catch { }
   return newConnections;
 }

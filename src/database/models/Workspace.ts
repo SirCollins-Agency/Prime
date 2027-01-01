@@ -8,7 +8,7 @@ import Document from './Document';
 import uiStore from '@/store/UIStore';
 import Memory from './Memory';
 import WorkspaceChatSummary from './WorkspaceChatSummary';
-import AnythingLLMExternal from '@/utils/AnythingLLMExternal';
+import PrimeExternal from '@/utils/PrimeExternal';
 import Telemetry from '@/utils/Telemetry';
 import { getDefaultContextLength } from '@/utils/contextLength';
 import i18n from '@/i18n';
@@ -171,7 +171,7 @@ export default class Workspace extends Model {
       remoteServerReachable: async (): Promise<boolean> => {
         if (!isRemote || !remoteConfig) return false;
         try {
-          const external = new AnythingLLMExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
+          const external = new PrimeExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
           const response = await external.tokenIsApproved();
           return response;
         } catch (error) {
@@ -182,7 +182,7 @@ export default class Workspace extends Model {
       remoteModelTag: async (): Promise<string> => {
         if (!isRemote || !remoteConfig) return '';
         try {
-          const external = new AnythingLLMExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
+          const external = new PrimeExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
           const response = await external.sendCommand('model-tag', { workspaceSlug: remoteConfig.slug });
           return response.model;
         } catch (error) {

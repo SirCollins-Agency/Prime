@@ -27,7 +27,7 @@ const CHANGELOG: ChangelogEntry[] = [
   {
     version: '1.3.1',
     content: [
-      '- **Device Assistant (Android)** — replace Gemini with your own AI. Open AnythingLLM over any app with the same gesture, talk or type, and share your screen with vision models. Set it up under Settings > Special tools > Device Assistant',
+      '- **Device Assistant (Android)** — replace Gemini with your own AI. Open Prime over any app with the same gesture, talk or type, and share your screen with vision models. Set it up under Settings > Special tools > Device Assistant',
       '- **Sign in with ChatGPT (experimental)** — use your ChatGPT Plus or Pro plan as a provider, no API key needed',
       '- **Alarms, timers and reminders (Android)** — ask in chat and the assistant sets a timer, an alarm or a calendar reminder for you',
       '- **Always approve tools** — tick "Always approve this tool" to skip the prompt next time. Manage them under Settings > Utility > Tool auto-approvals',
@@ -77,8 +77,8 @@ const CHANGELOG: ChangelogEntry[] = [
   {
     version: '1.2.0',
     content: [
-      '- **Ask with AnythingLLM** — select text in any app and tap it to polish, shorten, summarize or explain with your model. Turn off under Settings > Special tools',
-      '- **Share to AnythingLLM** — send photos, documents and links from any app straight into a chat',
+      '- **Ask with Prime** — select text in any app and tap it to polish, shorten, summarize or explain with your model. Turn off under Settings > Special tools',
+      '- **Share to Prime** — send photos, documents and links from any app straight into a chat',
       '- **Memory** — the assistant remembers what you tell it, globally or per workspace, and recalls it when relevant',
       '- **Scheduled jobs** — ask for a recurring task (a morning digest, a weekly check-in) and it runs on schedule',
       '- **Create documents** — generate Word, PDF, PowerPoint and text files from a chat',

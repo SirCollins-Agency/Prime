@@ -5,10 +5,11 @@ import ModelCard from '@/components/ModelCard';
 import { groupModelsByProvider, ProviderSectionHeader } from '@/components/ModelCard/ProviderSections';
 import { useState, useEffect, Fragment, useCallback, useMemo } from 'react';
 import OnDeviceProvider from '@/utils/AiProviders/onDevice';
-import { resolveDestinationPathFromGGUFUrl } from '@/utils/models/defaults';
+import { resolveModelStoragePath } from '@/utils/models/defaults';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import HuggingFaceImport from '@/components/HuggingFaceImport';
 import AddFromHuggingFaceCard from '@/components/HuggingFaceImport/AddCard';
+import { DirectUrlModelCard, LocalModelImportCard } from '@/components/ModelImport';
 import ImportedModels, { ImportedModel } from '@/utils/models/imported';
 import useModelFit from '@/hooks/useModelFit';
 import { consumePendingHfPull, PendingHfPull } from '@/utils/DeepLinks';
@@ -33,14 +34,19 @@ export default function NativeOptions({
   const [availableModels, setAvailableModels] = useState<any[]>([]);
   const [showAllModels, setShowAllModels] = useState(false);
   const [showImport, setShowImport] = useState(false);
-  // Set when the picker was opened by an anythingllm://pull-hf link: the repo to show and the file to highlight.
+  // Set when the picker was opened by a prime://pull-hf link: the repo to show and the file to highlight.
   const [importPull, setImportPull] = useState<PendingHfPull | null>(null);
   const {
     modelDownloadUrl,
     downloadProgress,
+    isDownloadPaused,
+    canPauseDownload,
+    downloadedModels,
     selectedModel,
     downloadModel,
     cancelDownload,
+    pauseDownload,
+    resumeDownload,
     uninstallModel,
     runPreDownloadConfirmations,
   } = useModelManager({ llmPreferences, fetchLLMPreference, LLMProvider });
@@ -49,10 +55,9 @@ export default function NativeOptions({
     if (LLMProvider) {
       const models = await (LLMProvider as OnDeviceProvider).availableModels();
       for (const model of models) {
+        const path = resolveModelStoragePath(model);
         // @ts-ignore
-        const path = resolveDestinationPathFromGGUFUrl(model.downloadUrl);
-        // @ts-ignore
-        model.isDownloaded = await RNFS.exists(path);
+        model.isDownloaded = !!path && await RNFS.exists(path);
       }
       setAvailableModels(models);
     } else setAvailableModels([]);
@@ -92,16 +97,39 @@ export default function NativeOptions({
       downloadUrl: imported.downloadUrl,
       isPreset: false,
       isImported: true,
+      source: imported.source,
       provider: imported.author,
     };
-    const onDisk = await RNFS.exists(resolveDestinationPathFromGGUFUrl(model.downloadUrl));
+    const storagePath = resolveModelStoragePath(imported);
+    const onDisk = !!storagePath && await RNFS.exists(storagePath);
     if (!onDisk && !(await runPreDownloadConfirmations(model))) return false;
     await ImportedModels.add(imported);
     await fetchModels();
     closeImport();
-    const started = await downloadModel(model, false);
-    await fetchModels(); // pick up isDownloaded once the download settles
-    return started;
+    // Start the download in the background so the import modal can close as soon as the model is
+    // accepted; the model list shows progress/completion through useModelManager.
+    downloadModel(model, false).catch(error => {
+      console.error('Failed to start imported model download:', error);
+    });
+    return true;
+  };
+
+  const importLocalModel = async (imported: ImportedModel) => {
+    const model = {
+      id: imported.modelId,
+      modelId: imported.modelId,
+      name: imported.name,
+      description: imported.description,
+      size: imported.size,
+      downloadUrl: imported.downloadUrl,
+      isPreset: false,
+      isImported: true,
+      source: imported.source,
+      provider: imported.author,
+    };
+    await fetchModels();
+    await downloadModel(model, false);
+    await fetchModels();
   };
 
   const handleUninstall = async (model: any) => {
@@ -133,7 +161,7 @@ export default function NativeOptions({
               key={`settings-${sectionIndex}-${model.modelId}-${index}`}
               model={model}
               isSelected={selectedModel === model.modelId}
-              isDownloaded={model.isDownloaded}
+              isDownloaded={downloadedModels[model.modelId] ?? model.isDownloaded}
               modelDownloadUrl={modelDownloadUrl}
               downloadProgress={downloadProgress}
               memoryFit={fitFor(model)}
@@ -141,6 +169,9 @@ export default function NativeOptions({
               onSelect={() => downloadModel(model)}
               onUninstall={() => handleUninstall(model)}
               onCancelDownload={cancelDownload}
+              isPaused={isDownloadPaused}
+              onPauseDownload={canPauseDownload ? pauseDownload : undefined}
+              onResumeDownload={canPauseDownload ? resumeDownload : undefined}
             />
           ))}
         </Fragment>
@@ -155,6 +186,8 @@ export default function NativeOptions({
         </TouchableOpacity>
       )}
       <AddFromHuggingFaceCard onPress={() => setShowImport(true)} />
+      <LocalModelImportCard onImported={importLocalModel} disabled={!!modelDownloadUrl} />
+      <DirectUrlModelCard onImport={importAndDownload} disabled={!!modelDownloadUrl} />
 
       <Modal
         visible={showImport}

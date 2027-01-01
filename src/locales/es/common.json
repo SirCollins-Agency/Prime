@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "Herramientas especiales",
-      "ask_with_anythingllm": "\"Preguntar con AnythingLLM\"",
+      "ask_with_prime": "\"Preguntar con Prime\"",
       "page_title": "Herramientas especiales",
-      "added_toast": "\"Preguntar con AnythingLLM\" agregado a los menús de selección de texto",
-      "removed_toast": "\"Preguntar con AnythingLLM\" eliminado de los menús de selección de texto",
+      "added_toast": "\"Preguntar con Prime\" agregado a los menús de selección de texto",
+      "removed_toast": "\"Preguntar con Prime\" eliminado de los menús de selección de texto",
       "context_awareness": "Conocimiento del contexto",
-      "ask_with_anythingllm_toggle": "Preguntar con AnythingLLM",
+      "ask_with_prime_toggle": "Preguntar con Prime",
       "android_only": "Solo Android",
-      "description_available": "Agrega \"Preguntar con AnythingLLM\" al menú que aparece cuando selecciona texto en cualquier aplicación. Úselo para pulir, acortar o corregir lo que está escribiendo, o para resumir, explicar e investigar lo que está leyendo, con el modelo que haya seleccionado aquí.",
-      "description_unavailable": "En Android, AnythingLLM puede aparecer en el menú que se muestra cuando selecciona texto en cualquier aplicación, para editarlo o resumirlo con su modelo elegido. iOS no ofrece este gancho a las aplicaciones.",
+      "description_available": "Agrega \"Preguntar con Prime\" al menú que aparece cuando selecciona texto en cualquier aplicación. Úselo para pulir, acortar o corregir lo que está escribiendo, o para resumir, explicar e investigar lo que está leyendo, con el modelo que haya seleccionado aquí.",
+      "description_unavailable": "En Android, Prime puede aparecer en el menú que se muestra cuando selecciona texto en cualquier aplicación, para editarlo o resumirlo con su modelo elegido. iOS no ofrece este gancho a las aplicaciones.",
       "assistant": "Asistente del dispositivo"
     },
     "assistant": {
       "page_title": "Asistente del dispositivo",
       "status_title": "Asistente predeterminado",
-      "status_on": "AnythingLLM es tu asistente predeterminado",
-      "status_off": "AnythingLLM no es tu asistente predeterminado.",
+      "status_on": "Prime es tu asistente predeterminado",
+      "status_off": "Prime no es tu asistente predeterminado.",
       "set_up": "Configurar",
       "change": "Cambiar",
-      "setup_steps": "En la configuración Android, toque \"Aplicación de asistente digital predeterminada\" y seleccione AnythingLLM. La página puede estar en la sección \"Aplicaciones\" > \"Aplicaciones predeterminadas\". Regrese aquí cuando haya terminado.",
-      "description": "Inicie AnythingLLM desde cualquier aplicación utilizando el gesto de su asistente en el teléfono (normalmente, mantener pulsado el botón de inicio o la barra de navegación) y pregunte con el modelo que haya seleccionado, ya sea en el dispositivo o en su propio servidor. Esto reemplaza a Gemini: puede volver a configurarlo en cualquier momento, dentro de la misma Android.",
-      "description_unavailable": "En Android, AnythingLLM puede ser el asistente de tu teléfono en lugar de Gemini, que se abre con cualquier gesto en cualquier aplicación. iOS no permite que las aplicaciones reemplacen a Siri.",
-      "description_no_role": "Este dispositivo mantiene su propio asistente integrado y no permite que otras aplicaciones ocupen su lugar, por lo que aquí no se puede abrir AnythingLLM con el gesto del asistente.",
+      "setup_steps": "En la configuración Android, toque \"Aplicación de asistente digital predeterminada\" y seleccione Prime. La página puede estar en la sección \"Aplicaciones\" > \"Aplicaciones predeterminadas\". Regrese aquí cuando haya terminado.",
+      "description": "Inicie Prime desde cualquier aplicación utilizando el gesto de su asistente en el teléfono (normalmente, mantener pulsado el botón de inicio o la barra de navegación) y pregunte con el modelo que haya seleccionado, ya sea en el dispositivo o en su propio servidor. Esto reemplaza a Gemini: puede volver a configurarlo en cualquier momento, dentro de la misma Android.",
+      "description_unavailable": "En Android, Prime puede ser el asistente de tu teléfono en lugar de Gemini, que se abre con cualquier gesto en cualquier aplicación. iOS no permite que las aplicaciones reemplacen a Siri.",
+      "description_no_role": "Este dispositivo mantiene su propio asistente integrado y no permite que otras aplicaciones ocupen su lugar, por lo que aquí no se puede abrir Prime con el gesto del asistente.",
       "not_supported": "No compatible con este dispositivo",
       "need_help": "¿Necesitas ayuda para configurarlo?",
       "circle_to_search_note": "Si al mantener pulsado el botón de inicio se abre Rodea para buscar, desactívalo en Ajustes de Android > Pantalla > Barra de navegación. Mientras esté activado, Android siempre asigna ese gesto a Google, independientemente del asistente que elijas.",
@@ -186,13 +186,13 @@
       "privacy": "Política de privacidad"
     },
     "reset": {
-      "title": "Restablecer AnythingLLM",
-      "confirm_message": "¿Está seguro de que desea restablecer AnythingLLM? Esto eliminará todos sus espacios de trabajo, chats, modelos instalados y preferencias.",
+      "title": "Restablecer Prime",
+      "confirm_message": "¿Está seguro de que desea restablecer Prime? Esto eliminará todos sus espacios de trabajo, chats, modelos instalados y preferencias.",
       "confirm_button": "Sí, restablecer todo"
     },
     "update_failed": "No se pudo actualizar la configuración",
     "version": {
-      "about": "Acerca de AnythingLLM",
+      "about": "Acerca de Prime",
       "update_available_title": "Actualización disponible",
       "update_available_message": "La versión {{version}} está disponible. Por favor, actualice a la última versión.",
       "go_to_app_store": "Ir a la tienda de aplicaciones"
@@ -202,7 +202,7 @@
       "disabled_toast": "Telemetría anónima desactivada",
       "usage_data": "Datos de uso",
       "share_toggle": "Compartir telemetría anónima",
-      "description_events": "AnythingLLM envía una pequeña cantidad de eventos anónimos, como \"se completó un chat\" o \"se utilizó una herramienta\", para que podamos ver qué características importan y dónde fallan las cosas.",
+      "description_events": "Prime envía una pequeña cantidad de eventos anónimos, como \"se completó un chat\" o \"se utilizó una herramienta\", para que podamos ver qué características importan y dónde fallan las cosas.",
       "description_privacy": "Esto nunca incluye sus chats, documentos, prompts o nada específico sobre cómo usa la aplicación. No hay cuenta ni nada que lo identifique.",
       "description_opt_out": "Dejar esto activado nos ayuda a construir una mejor aplicación. Puede desactivarlo en cualquier momento y no se enviará nada más."
     },
@@ -376,7 +376,7 @@
       "all_day": "Todo el día",
       "open_failed": "No se pudo abrir la aplicación de calendario.",
       "saved": "Agregado a tu calendario",
-      "permission_denied": "Permita el acceso al calendario para AnythingLLM en la configuración para añadir eventos.",
+      "permission_denied": "Permita el acceso al calendario para Prime en la configuración para añadir eventos.",
       "add_with": "Añadir",
       "save_ics": "Guardar archivo .ics",
       "save_failed": "No se pudo guardar el archivo del evento.",
@@ -478,7 +478,9 @@
       "model_busy": "El modelo está ocupado respondiendo en otra conversación. Inténtalo de nuevo cuando termine.",
       "timed_out": "El tiempo de espera de la solicitud agotó antes de recibir una respuesta. La conexión puede perderse.",
       "show_more": "Mostrar más",
-      "show_less": "Mostrar menos"
+      "show_less": "Mostrar menos",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "Recordando notas del espacio de trabajo"
@@ -527,8 +529,8 @@
     },
     "could_not_start": "No se pudo iniciar acciones rápidas",
     "dismiss": "Descartar",
-    "setup_needed": "Termine de configurar AnythingLLM para usarlo desde el menú de selección.",
-    "open_anythingllm": "Abrir AnythingLLM",
+    "setup_needed": "Termine de configurar Prime para usarlo desde el menú de selección.",
+    "open_prime": "Abrir Prime",
     "select_model": "Seleccione un modelo arriba para empezar.",
     "copied_paste": "Copiado - péguelo sobre su selección",
     "copy_and_close": "Copiar y cerrar",
@@ -543,10 +545,10 @@
   "assistant": {
     "could_not_start": "No se pudo iniciar el asistente.",
     "dismiss": "Cancelar",
-    "setup_needed": "Termina de configurar AnythingLLM para usarlo como tu asistente.",
-    "open_anythingllm": "Abrir AnythingLLM",
+    "setup_needed": "Termina de configurar Prime para usarlo como tu asistente.",
+    "open_prime": "Abrir Prime",
     "select_model": "Seleccione un modelo para comenzar.",
-    "placeholder": "Haz tu pregunta AnythingLLM",
+    "placeholder": "Haz tu pregunta Prime",
     "placeholder_followup": "Haz una pregunta adicional…",
     "listening": "Escuchando…",
     "share_screen": "Compartir pantalla",
@@ -575,8 +577,8 @@
       "details_copied": "Detalles del error copiados",
       "report_github": "Reportar en GitHub",
       "something_went_wrong": "Algo salió mal",
-      "reported_automatically": "Este error fue reportado a Mintplex Labs automáticamente.",
-      "telemetry_disabled": "Tiene la telemetría desactivada, por lo que no reportamos automáticamente este error a Mintplex Labs, debería abrir un problema en GitHub en su lugar.",
+      "reported_automatically": "Este error fue reportado a Prime automáticamente.",
+      "telemetry_disabled": "Tiene la telemetría desactivada, por lo que no reportamos automáticamente este error a Prime, debería abrir un problema en GitHub en su lugar.",
       "go_home": "Ir a inicio",
       "message_failed": "Este mensaje no se pudo mostrar debido a un error.",
       "hide_details": "Ocultar detalles del error",
@@ -587,19 +589,19 @@
     "play_video": "Reproducir video",
     "pause_video": "Pausar video",
     "whats_new": "Novedades",
-    "tour_title": "Lo que AnythingLLM puede hacer",
+    "tour_title": "Lo que Prime puede hacer",
     "device_assistant": {
       "title": "Reemplaza Gemini con tu propio modelo de IA",
-      "body": "Haz de AnythingLLM tu asistente personal y ábrelo desde cualquier aplicación con el mismo gesto que utilizas para Gemini. Pregunta sobre lo que aparece en la pantalla, y la respuesta la dará el modelo que hayas seleccionado.",
+      "body": "Haz de Prime tu asistente personal y ábrelo desde cualquier aplicación con el mismo gesto que utilizas para Gemini. Pregunta sobre lo que aparece en la pantalla, y la respuesta la dará el modelo que hayas seleccionado.",
       "cta": "Configurar asistente de dispositivo"
     },
     "quick_actions": {
-      "title": "Pregunte con AnythingLLM en cualquier lugar",
-      "body": "Seleccione texto en cualquier aplicación y toque \"Preguntar con AnythingLLM\" para pulir, acortar, resumir o explicar con su modelo. Desactive en cualquier momento en Configuración > Herramientas especiales."
+      "title": "Pregunte con Prime en cualquier lugar",
+      "body": "Seleccione texto en cualquier aplicación y toque \"Preguntar con Prime\" para pulir, acortar, resumir o explicar con su modelo. Desactive en cualquier momento en Configuración > Herramientas especiales."
     },
     "share_sheet": {
       "title": "Comparta cualquier cosa en un chat",
-      "body": "Envíe fotos, documentos y enlaces desde cualquier aplicación directamente a AnythingLLM. Llegan en un nuevo hilo, adjuntos y listos para preguntar."
+      "body": "Envíe fotos, documentos y enlaces desde cualquier aplicación directamente a Prime. Llegan en un nuevo hilo, adjuntos y listos para preguntar."
     },
     "scheduled_jobs": {
       "title": "Trabajos programados",
@@ -622,13 +624,13 @@
     },
     "location": {
       "downloads": "Descargas",
-      "ios_exports": "Archivos > En mi iPhone > AnythingLLM > Exportaciones",
+      "ios_exports": "Archivos > En mi iPhone > Prime > Exportaciones",
       "open_downloads": "Abrir en Descargas",
       "open_files": "Abrir en Archivos"
     },
     "storage_permission": {
       "title": "Guardar en Descargas",
-      "message": "AnythingLLM necesita acceso al almacenamiento para guardar el archivo en su carpeta Descargas."
+      "message": "Prime necesita acceso al almacenamiento para guardar el archivo en su carpeta Descargas."
     },
     "export": {
       "text_label": "Texto",
@@ -714,7 +716,7 @@
     "calendar_event_reading": {
       "name": "Leer calendario",
       "description": "Use el asistente para leer sus eventos de calendario.",
-      "permission_denied": "El acceso al calendario no está permitido. Actívalo para AnythingLLM en la configuración de tu teléfono para leer tu calendario.",
+      "permission_denied": "El acceso al calendario no está permitido. Actívalo para Prime en la configuración de tu teléfono para leer tu calendario.",
       "status_date": "Leyendo su calendario para {{date}}",
       "status_today": "Leyendo su calendario para hoy",
       "status_tomorrow": "Leyendo su calendario para mañana",
@@ -781,7 +783,7 @@
       "name": "Alarmas y recordatorios",
       "description": "Establece alarmas y temporizadores en tu aplicación de reloj, una vez que las hayas aprobado. Las notificaciones con más de un día de antelación se añaden a tu calendario.",
       "default_label": "Recordatorio",
-      "calendar_notes": "Recordatorio programado para AnythingLLM",
+      "calendar_notes": "Recordatorio programado para Prime",
       "status_asking": "Solicitar la creación de una alarma \"{{label}}\"",
       "approval_alarm": "Establecer alarma para {{label}} a las {{when}}?",
       "approval_timer": "Iniciar un temporizador {{duration}} para {{label}}? Termina en {{when}}.",
@@ -919,7 +921,7 @@
       "delete_title": "¿Eliminar recuerdo?",
       "enable": "Habilitar recuerdos",
       "enable_description": "Permitir la inyección de hechos sobre usted o este espacio de trabajo.",
-      "remote_notice": "Este espacio de trabajo es respondido por su servidor AnythingLLM, por lo que los recuerdos no se usan en sus chats. Los recuerdos globales aún se aplican a sus espacios de trabajo locales y en la nube.",
+      "remote_notice": "Este espacio de trabajo es respondido por su servidor Prime, por lo que los recuerdos no se usan en sus chats. Los recuerdos globales aún se aplican a sus espacios de trabajo locales y en la nube.",
       "edit_memory": "Editar recuerdo",
       "new_memory": "Nuevo recuerdo",
       "delete_memory": "Eliminar recuerdo"
@@ -1017,7 +1019,7 @@
     },
     "sections": {
       "found_on_device": "Encontrado en este dispositivo",
-      "added_from_hf": "Agregado desde Hugging Face",
+      "added_from_hf": "Added by you",
       "other": "Otro"
     },
     "vector_storage": {
@@ -1033,7 +1035,7 @@
     },
     "speech_to_text": {
       "permission_title": "Acceso al micrófono",
-      "permission_message": "AnythingLLM necesita acceso al micrófono para transcribir su voz en un mensaje.",
+      "permission_message": "Prime necesita acceso al micrófono para transcribir su voz en un mensaje.",
       "permission_required_title": "Acceso al micrófono requerido",
       "permission_required_message": "Habilite el acceso al micrófono en la configuración de su dispositivo para usar la voz a texto.",
       "language_unavailable": "La entrada de voz no está disponible en {{language}} en este dispositivo. Elige otro idioma en Configuración > Idioma de entrada por voz.",
@@ -1051,7 +1053,7 @@
       "attach": "Adjuntar",
       "create_failed": "No se pudo crear el documento para el archivo adjunto",
       "camera_permission_title": "Acceso a la cámara",
-      "camera_permission_message": "AnythingLLM necesita la cámara para tomar una foto para su mensaje.",
+      "camera_permission_message": "Prime necesita la cámara para tomar una foto para su mensaje.",
       "max_reached_many": "Puede adjuntar hasta {{count}} elementos por mensaje",
       "max_reached_one": "Puede adjuntar hasta {{count}} elemento por mensaje",
       "max_reached_other": "Puede adjuntar hasta {{count}} elementos por mensaje",
@@ -1080,7 +1082,7 @@
     },
     "low_memory": {
       "title": "Poca memoria",
-      "advice": "Si la memoria se agota, tu teléfono podría cerrarse AnythingLLM mientras responde para liberar espacio, lo que puede parecer un fallo. Cierra otras aplicaciones o cambia a una conexión con un modelo remoto para obtener respuestas más fiables.",
+      "advice": "Si la memoria se agota, tu teléfono podría cerrarse Prime mientras responde para liberar espacio, lo que puede parecer un fallo. Cierra otras aplicaciones o cambia a una conexión con un modelo remoto para obtener respuestas más fiables.",
       "free": "Libre",
       "total": "Total",
       "model_loaded": "Modelo (cargado)",
@@ -1140,7 +1142,32 @@
       "reading_documents_many": "Leyendo {{count}} documentos adjuntos",
       "reading_documents_one": "Leyendo {{count}} documento adjunto",
       "reading_documents_other": "Leyendo {{count}} documentos adjuntos"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "No se pudo añadir el modelo. Comprueba el enlace e inténtalo de nuevo."
+    },
+    "url_model_description": "Añadido desde un enlace directo ({{host}})."
   },
   "providers": {
     "descriptions": {
@@ -1187,7 +1214,7 @@
       "plan_hint": "Requiere un plan ChatGPT Plus o Pro. El uso cuenta para los límites de tu plan.",
       "experimental_note": "Experimental: la compatibilidad de OpenAI para usar tu plan de ChatGPT en otras apps aún está en vista previa y puede cambiar o dejar de funcionar.",
       "notice_title": "Usa tu plan de ChatGPT",
-      "notice_body": "Las solicitudes de IA elegibles en AnythingLLM usarán tu plan de ChatGPT. Puedes gestionar el uso en cualquier momento en la configuración de ChatGPT.",
+      "notice_body": "Las solicitudes de IA elegibles en Prime usarán tu plan de ChatGPT. Puedes gestionar el uso en cualquier momento en la configuración de ChatGPT.",
       "notice_confirm": "Entendido",
       "signed_in_as": "Sesión iniciada como {{email}}",
       "your_account": "tu cuenta de ChatGPT",
@@ -1199,7 +1226,7 @@
       "denied": "No se permitió la conexión con ChatGPT. Si ChatGPT indicó que un permiso necesario no está disponible, tu plan no se puede usar aquí: iniciar sesión con ChatGPT requiere un plan Plus o Pro.",
       "errors": {
         "not_eligible": "Tu cuenta de ChatGPT no se puede usar aquí. Iniciar sesión con ChatGPT requiere un plan Plus o Pro.",
-        "usage_limit": "Has alcanzado el límite de uso de AnythingLLM en tu plan de ChatGPT. Gestiona el uso en {{url}}",
+        "usage_limit": "Has alcanzado el límite de uso de Prime en tu plan de ChatGPT. Gestiona el uso en {{url}}",
         "usage_unavailable": "El uso del plan de ChatGPT no está disponible temporalmente. Inténtalo de nuevo en un momento.",
         "unsupported": "Esta solicitud usa una función que no está disponible con tu plan de ChatGPT."
       }
@@ -1232,6 +1259,8 @@
     "cancel_download_message": "{{model}} detendrá la descarga y se eliminará la parte descargada.",
     "keep_downloading": "Continuar descargando",
     "cancel_download": "Cancelar descarga",
+    "pause_download": "Pausar descarga",
+    "resume_download": "Reanudar descarga",
     "notification_complete_title": "Descarga completa",
     "notification_complete_body": "Descargado {{model}}",
     "download_failed_title": "Descarga fallida",
@@ -1241,7 +1270,9 @@
     "storage_low": "¡Almacenamiento bajo! Modelo {{modelSize}} > {{freeSpace}} libre",
     "storage_check_failed": "Error al verificar el almacenamiento",
     "setup_failed_title": "Error de configuración de descarga",
-    "setup_failed_message": "Error al configurar la descarga del modelo HF: {{error}}"
+    "setup_failed_message": "Error al configurar la descarga del modelo HF: {{error}}",
+    "data_usage_model_unknown_size": "Recomendamos usar una conexión Wi-Fi para descargar el modelo, ya que su tamaño es desconocido.",
+    "download_model_message_unknown_size": "Esto descargará el modelo en su dispositivo. Su tamaño exacto es desconocido."
   },
   "onboarding": {
     "welcome": {
@@ -1270,7 +1301,7 @@
       "url_must_be_gguf": "La URL debe terminar con .gguf"
     },
     "survey": {
-      "title": "¿En qué puede ayudarle AnythingLLM?",
+      "title": "¿En qué puede ayudarle Prime?",
       "description": "Seleccione el que más se aplique a usted.",
       "options": {
         "productivity": "Aumentar la productividad",
@@ -1282,14 +1313,14 @@
     },
     "data_handling": {
       "title": "Manejo de datos y privacidad",
-      "description": "Con AnythingLLM, todos los chats, documentos y otros datos se procesan y almacenan en su dispositivo.",
+      "description": "Con Prime, todos los chats, documentos y otros datos se procesan y almacenan en su dispositivo.",
       "local_chats_title": "Chats completamente locales",
       "local_chats_description": "Todos los chats se almacenan en su dispositivo.",
       "embedding_title": "Integración de documentos",
       "embedding_description": "Todos los documentos y el procesamiento se realizan en su dispositivo.",
       "agents_title": "Agentes de IA",
       "agents_description": "Todos los agentes se ejecutan en su dispositivo y solo usan Internet cuando sea necesario (p. ej.: Búsqueda web)",
-      "experience": "Experimente AnythingLLM",
+      "experience": "Experimente Prime",
       "setting_up": "Configurando su primer espacio de trabajo",
       "default_workspace_name": "Mi espacio de trabajo"
     }
@@ -1357,8 +1388,8 @@
     }
   },
   "connect": {
-    "title": "Conectar a AnythingLLM",
-    "scan_description": "Escanee el código QR de su instancia de AnythingLLM o cliente para sincronizar sus datos a este dispositivo móvil para IA sobre la marcha.",
+    "title": "Conectar a Prime",
+    "scan_description": "Escanee el código QR de su instancia de Prime o cliente para sincronizar sus datos a este dispositivo móvil para IA sobre la marcha.",
     "previous_connections": "Conexiones anteriores",
     "verify": {
       "title": "Verificar conexión",
@@ -1366,14 +1397,14 @@
       "registering": "Registrando su dispositivo...",
       "few_seconds": "Esto puede tomar algunos segundos...",
       "awaiting_approval": "Esperando aprobación...",
-      "approve_in_app": "Por favor apruebe el dispositivo en la aplicación AnythingLLM...",
+      "approve_in_app": "Por favor apruebe el dispositivo en la aplicación Prime...",
       "collecting_data": "Recopilando datos de instancia...",
       "register_failed": "Error al registrar dispositivo. Por favor intente de nuevo.",
       "register_failed_reason": "Error al registrar dispositivo: {{reason}}",
       "approval_failed": "Error al registrar o aprobar dispositivo. Por favor intente de nuevo."
     },
     "import": {
-      "connection_expired": "Su conexión existente a AnythingLLM Desktop ha expirado.",
+      "connection_expired": "Su conexión existente a Prime Desktop ha expirado.",
       "refresh_failed": "Error al actualizar espacios de trabajo",
       "go_home": "Volver a inicio",
       "thread_count_many": "{{formatted}} hilos",
@@ -1388,10 +1419,10 @@
       "sync_workspace_failed": "Error al sincronizar espacio de trabajo {{name}}",
       "sync_workspace_too_large": "El espacio de trabajo {{name}} tiene demasiados chats para sincronizarlo con este dispositivo",
       "workspaces": "Espacios de trabajo",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Server",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime Server",
       "empty_title": "No se encontraron espacios de trabajo.",
-      "empty_body": "Crea un espacio de trabajo en AnythingLLM, luego desplázate hacia abajo para actualizar.",
+      "empty_body": "Crea un espacio de trabajo en Prime, luego desplázate hacia abajo para actualizar.",
       "sync_explainer": "Sincronizar copia los hilos y chats de un espacio de trabajo en este dispositivo. Sincronizar de nuevo reemplaza esa copia. Los chats en el hilo predeterminado no se sincronizan."
     }
   },
@@ -1591,13 +1622,13 @@
     "channels": {
       "download_progress": "Progreso de descarga",
       "chat_replies": "Respuestas de chat",
-      "chat_replies_description": "Alertas cuando una respuesta se termina mientras AnythingLLM está en segundo plano",
+      "chat_replies_description": "Alertas cuando una respuesta se termina mientras Prime está en segundo plano",
       "scheduled_jobs": "Trabajos programados",
       "scheduled_jobs_description": "Alertas cuando se termina de ejecutar un trabajo programado"
     },
     "blocked_nudge": {
       "title": "Reciba notificaciones cuando las respuestas se terminen",
-      "message": "Las notificaciones están desactivadas para AnythingLLM. Actívelas para que suene cuando una respuesta se complete mientras su teléfono está bloqueado.",
+      "message": "Las notificaciones están desactivadas para Prime. Actívelas para que suene cuando una respuesta se complete mientras su teléfono está bloqueado.",
       "not_now": "Ahora no",
       "open_settings": "Abrir configuración"
     },
@@ -1615,18 +1646,18 @@
     }
   },
   "home": {
-    "welcome_title": "Bienvenido a AnythingLLM",
+    "welcome_title": "Bienvenido a Prime",
     "get_started": "Comience creando un nuevo espacio de trabajo.",
     "create_workspace": "Crear espacio de trabajo",
     "default_workspace_name": "Mi espacio de trabajo"
   },
   "share": {
-    "unsupported_content": "Solo archivos, imágenes y enlaces se pueden compartir a AnythingLLM",
-    "finish_onboarding": "Termine de configurar AnythingLLM antes de compartir con él",
+    "unsupported_content": "Solo archivos, imágenes y enlaces se pueden compartir a Prime",
+    "finish_onboarding": "Termine de configurar Prime antes de compartir con él",
     "open_failed": "No se pudo abrir el contenido compartido"
   },
   "deep_links": {
-    "finish_onboarding": "Termine de configurar AnythingLLM antes de abrir enlaces a él",
+    "finish_onboarding": "Termine de configurar Prime antes de abrir enlaces a él",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

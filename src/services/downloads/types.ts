@@ -12,6 +12,7 @@ export interface DownloadProgress {
 
 export interface DownloadState {
   isDownloading: boolean;
+  isPaused?: boolean;
   progress: DownloadProgress | null;
   error: Error | null;
 }
@@ -22,6 +23,7 @@ export interface DownloadJob {
   downloadId?: string; // For Android downloads - UUID returned by WorkManager
   state: {
     isDownloading: boolean;
+    isPaused?: boolean;
     progress: DownloadProgress | null;
     error: Error | null;
   };
@@ -37,4 +39,5 @@ export interface DownloadEventCallbacks {
   onProgress?: (modelId: string, progress: DownloadProgress) => void;
   onComplete?: (modelId: string) => void;
   onError?: (modelId: string, error: Error) => void;
+  onCancelled?: (modelId: string) => void;
 }

@@ -10,8 +10,11 @@ export type StorageKeys =
   'onboarding_data_handling_completed' |
   'llmPreference' |
   'tools' |
-  'current_anythingllm_external_connection' |
-  'anythingllm_external_connections' |
+  'current_prime_external_connection' |
+  'prime_external_connections' |
+  'prime_models_v1' |
+  'prime_models_migrated_v1' |
+  /** Legacy registry key read once during the Prime models migration. */
   'hf_imported_models' |
   'provider_config_cache' |
   'native_config_cache' |
@@ -53,6 +56,17 @@ export class UIStore {
   emitter: NativeEventEmitter;
   globalEvents = GLOBAL_EVENTS;
 
+  /** Legacy keys read and removed once by the rebrand migration, or cleared on reset. */
+  private static readonly LEGACY_STORAGE_KEYS = [
+    'current_anythingllm_external_connection',
+    'anythingllm_external_connections',
+    'hf_imported_models',
+  ] as const;
+  private static readonly LEGACY_CONNECTION_MIGRATIONS = [
+    ['current_anythingllm_external_connection', 'current_prime_external_connection'],
+    ['anythingllm_external_connections', 'prime_external_connections'],
+  ] as const;
+
   static readonly GROUP_KEYS = {
     READY_TO_USE: 'ready_to_use',
     AVAILABLE_TO_DOWNLOAD: 'available_to_download',
@@ -64,9 +78,10 @@ export class UIStore {
     'onboarding_data_handling_completed',
     'llmPreference',
     'tools',
-    'current_anythingllm_external_connection',
-    'anythingllm_external_connections',
-    'hf_imported_models',
+    'current_prime_external_connection',
+    'prime_external_connections',
+    'prime_models_v1',
+    'prime_models_migrated_v1',
     'provider_config_cache',
     'native_config_cache',
     'memories',
@@ -101,6 +116,8 @@ export class UIStore {
 
   storage = AsyncStorage;
 
+  private storageMigration!: Promise<void>;
+
   session = new Map<string, any>();
 
   showError(message: string) {
@@ -122,13 +139,37 @@ export class UIStore {
     });
 
     this.emitter = new NativeEventEmitter();
+    this.storageMigration = this.migrateLegacyStorage();
+  }
+
+  /**
+   * One-time move of pre-Prime storage keys. The new key wins when both exist so a partially
+   * interrupted migration can be retried safely without losing what the user saved.
+   */
+  private async migrateLegacyStorage(): Promise<void> {
+    try {
+      for (const [legacyKey, newKey] of UIStore.LEGACY_CONNECTION_MIGRATIONS) {
+        const [[, legacyValue], [, newValue]] = await this.storage.multiGet([legacyKey, newKey]);
+        if (legacyValue === null) continue;
+        if (newValue === null) await this.storage.setItem(newKey, legacyValue);
+        await this.storage.removeItem(legacyKey);
+      }
+    } catch (error) {
+      console.warn('[UIStore] Could not migrate legacy storage keys', error);
+    }
+  }
+
+  private async ensureStorageMigrated(): Promise<void> {
+    await this.storageMigration;
   }
 
   async removeFromStorage(key: StorageKeys) {
+    await this.ensureStorageMigrated();
     return this.storage.removeItem(key);
   }
 
   async getFromStorage<T>(key: StorageKeys, defaultValue: T): Promise<T> {
+    await this.ensureStorageMigrated();
     return this.storage.getItem(key).then((value) => {
       if (value) return JSON.parse(value) as T;
       else return defaultValue as T;
@@ -136,12 +177,14 @@ export class UIStore {
   }
 
   async setToStorage<T>(key: StorageKeys, value: T) {
+    await this.ensureStorageMigrated();
     const result = await this.storage.setItem(key, JSON.stringify(value));
     this.emitter.emit(key, { details: value });
     return result;
   }
 
   async getAllFromStorage(): Promise<{ [key: string]: any }> {
+    await this.ensureStorageMigrated();
     return this.storage.multiGet(UIStore.STORAGE_KEYS)
       .then((result) => {
         return result.map(([key, value]) => {
@@ -189,7 +232,12 @@ export class UIStore {
   }
 
   async resetAllStorage() {
-    return await this.storage.multiRemove(UIStore.STORAGE_KEYS);
+    await this.ensureStorageMigrated();
+    return await this.storage.multiRemove([
+      ...UIStore.STORAGE_KEYS,
+      ...UIStore.LEGACY_STORAGE_KEYS,
+      'prime_models_migrated_v1',
+    ]);
   }
 
   setSessionKey(key: string, value: any, eventToEmit?: typeof GLOBAL_EVENTS[keyof typeof GLOBAL_EVENTS]) {

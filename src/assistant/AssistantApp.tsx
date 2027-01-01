@@ -264,7 +264,7 @@ function OverlayPlaceholder({ session, error, setupNeeded, needsModel }: {
                 <Text className="text-white light:text-[#0E0F0F] text-base text-center">{t('assistant.setup_needed')}</Text>
                 <TouchableOpacity onPress={openMainAppFromAssistant} activeOpacity={0.7} className="flex flex-row items-center rounded-full bg-white light:bg-[#0E0F0F]" style={{ gap: 6, paddingHorizontal: 14, paddingVertical: 8 }}>
                     <ArrowSquareOut size={16} color={palette.onInverse} />
-                    <Text className="text-sm font-medium text-black light:text-white">{t('assistant.open_anythingllm')}</Text>
+                    <Text className="text-sm font-medium text-black light:text-white">{t('assistant.open_prime')}</Text>
                 </TouchableOpacity>
             </>
         );

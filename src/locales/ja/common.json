@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "特別なツール",
-      "ask_with_anythingllm": "\"AnythingLLMで質問\"",
+      "ask_with_prime": "\"Primeで質問\"",
       "page_title": "特別なツール",
-      "added_toast": "AnythingLLMでの質問がテキスト選択メニューに追加されました",
-      "removed_toast": "AnythingLLMでの質問がテキスト選択メニューから削除されました",
+      "added_toast": "Primeでの質問がテキスト選択メニューに追加されました",
+      "removed_toast": "Primeでの質問がテキスト選択メニューから削除されました",
       "context_awareness": "コンテキスト認識",
-      "ask_with_anythingllm_toggle": "AnythingLLMで質問",
+      "ask_with_prime_toggle": "Primeで質問",
       "android_only": "Androidのみ",
-      "description_available": "任意のアプリでテキストを選択したときに表示されるメニューに「AnythingLLMで質問」を追加します。選択したモデルを使用して、書いている内容を磨く、短縮、修正したり、読んでいる内容を要約、説明、調査したりするために使用できます。",
-      "description_unavailable": "Androidでは、任意のアプリでテキストを選択したときに表示されるメニューにAnythingLLMが表示され、選択したモデルで編集または要約できます。iOSはアプリにこのフックを提供しません。",
+      "description_available": "任意のアプリでテキストを選択したときに表示されるメニューに「Primeで質問」を追加します。選択したモデルを使用して、書いている内容を磨く、短縮、修正したり、読んでいる内容を要約、説明、調査したりするために使用できます。",
+      "description_unavailable": "Androidでは、任意のアプリでテキストを選択したときに表示されるメニューにPrimeが表示され、選択したモデルで編集または要約できます。iOSはアプリにこのフックを提供しません。",
       "assistant": "デバイスアシスタント"
     },
     "assistant": {
       "page_title": "デバイスアシスタント",
       "status_title": "デフォルトアシスタント",
-      "status_on": "AnythingLLM は、デフォルトのアシスタント",
-      "status_off": "AnythingLLM は、あなたの標準的なアシスタントではありません",
+      "status_on": "Prime は、デフォルトのアシスタント",
+      "status_off": "Prime は、あなたの標準的なアシスタントではありません",
       "set_up": "設定",
       "change": "変更",
-      "setup_steps": "開いた Android の設定で「デフォルトのデジタル アシスタント アプリ」をタップし、AnythingLLM を選択してください。このページは「アプリ」>「デフォルトのアプリ」にある場合もあります。完了したらここに戻ってください。",
-      "description": "スマートフォンのアシスタント ジェスチャー（通常はホームボタンまたはナビゲーション バーの長押し）で、どのアプリの上からでも AnythingLLM を開き、選択中のモデル（デバイス上またはご自身のサーバー）に質問できます。Gemini の代わりになりますが、同じ Android の設定でいつでも元に戻せます。",
-      "description_unavailable": "Android、AnythingLLMは、Geminiの代わりに、任意のアプリからジェスチャーで起動できる、スマートフォンのアシスタントとして機能します。ただし、iOSは、Siriを他のアプリで置き換えることはできません。",
-      "description_no_role": "このデバイスは独自の組み込みアシスタントを使用しており、他のアプリが代わりになることはできません。そのため、ここではアシスタントのジェスチャーで AnythingLLM を開くことはできません。",
+      "setup_steps": "開いた Android の設定で「デフォルトのデジタル アシスタント アプリ」をタップし、Prime を選択してください。このページは「アプリ」>「デフォルトのアプリ」にある場合もあります。完了したらここに戻ってください。",
+      "description": "スマートフォンのアシスタント ジェスチャー（通常はホームボタンまたはナビゲーション バーの長押し）で、どのアプリの上からでも Prime を開き、選択中のモデル（デバイス上またはご自身のサーバー）に質問できます。Gemini の代わりになりますが、同じ Android の設定でいつでも元に戻せます。",
+      "description_unavailable": "Android、Primeは、Geminiの代わりに、任意のアプリからジェスチャーで起動できる、スマートフォンのアシスタントとして機能します。ただし、iOSは、Siriを他のアプリで置き換えることはできません。",
+      "description_no_role": "このデバイスは独自の組み込みアシスタントを使用しており、他のアプリが代わりになることはできません。そのため、ここではアシスタントのジェスチャーで Prime を開くことはできません。",
       "not_supported": "このデバイスでは対応していません",
       "need_help": "設定方法がわからない場合は",
       "circle_to_search_note": "ホームボタンを長押しすると「かこって検索」が開いてしまう場合は、Android の設定 >「ディスプレイ」>「ナビゲーション バー」で「かこって検索」をオフにしてください。オンの間は、どのアシスタントを選んでも、Android はこのジェスチャーを常に Google に割り当てます。",
@@ -186,13 +186,13 @@
       "privacy": "プライバシーポリシー"
     },
     "reset": {
-      "title": "AnythingLLMをリセット",
-      "confirm_message": "AnythingLLMをリセットしてもよろしいですか？これにより、すべてのワークスペース、チャット、インストール済みモデル、および環境設定が削除されます。",
+      "title": "Primeをリセット",
+      "confirm_message": "Primeをリセットしてもよろしいですか？これにより、すべてのワークスペース、チャット、インストール済みモデル、および環境設定が削除されます。",
       "confirm_button": "はい、すべてをリセット"
     },
     "update_failed": "設定を更新できませんでした",
     "version": {
-      "about": "AnythingLLMについて",
+      "about": "Primeについて",
       "update_available_title": "更新利用可能",
       "update_available_message": "バージョン{{version}}が利用可能です。最新バージョンに更新してください。",
       "go_to_app_store": "アプリストアに移動"
@@ -202,7 +202,7 @@
       "disabled_toast": "匿名テレメトリが無効になりました",
       "usage_data": "使用データ",
       "share_toggle": "匿名テレメトリを共有",
-      "description_events": "AnythingLLMは「チャットが完了した」や「ツールが使用された」などの小数の匿名イベントを送信し、どの機能が重要であり、どこで問題が発生しているかを確認できます。",
+      "description_events": "Primeは「チャットが完了した」や「ツールが使用された」などの小数の匿名イベントを送信し、どの機能が重要であり、どこで問題が発生しているかを確認できます。",
       "description_privacy": "これはチャット、ドキュメント、プロンプト、またはアプリの使用方法に関する具体的な情報を含みません。アカウントはなく、あなたを特定するものは何もありません。",
       "description_opt_out": "これをオンのままにすると、より良いアプリケーションの構築に役立ちます。いつでも無効にでき、それ以上何も送信されません。"
     },
@@ -364,7 +364,7 @@
       "all_day": "終日",
       "open_failed": "カレンダーアプリを開けられません",
       "saved": "カレンダーに追加",
-      "permission_denied": "設定で、イベントを追加するために、AnythingLLM へのカレンダーへのアクセスを許可する。",
+      "permission_denied": "設定で、イベントを追加するために、Prime へのカレンダーへのアクセスを許可する。",
       "add_with": "追加する",
       "save_ics": ".ics ファイルを保存する",
       "save_failed": "イベントファイルの保存に失敗しました",
@@ -452,7 +452,9 @@
       "model_busy": "モデルは別のチャットで応答中です。完了してからもう一度お試しください。",
       "timed_out": "応答が受信される前にリクエストがタイムアウトしました。接続が失われている可能性があります。",
       "show_more": "詳細を見る",
-      "show_less": "詳細を表示しない"
+      "show_less": "詳細を表示しない",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "ワークスペースノートを回想"
@@ -501,8 +503,8 @@
     },
     "could_not_start": "クイックアクションを開始できませんでした",
     "dismiss": "閉じる",
-    "setup_needed": "AnythingLLMをセットアップして、選択メニューから使用できるようにしてください。",
-    "open_anythingllm": "AnythingLLMを開く",
+    "setup_needed": "Primeをセットアップして、選択メニューから使用できるようにしてください。",
+    "open_prime": "Primeを開く",
     "select_model": "上記でモデルを選択して開始してください。",
     "copied_paste": "コピーしました-選択内容に貼り付けてください",
     "copy_and_close": "コピーして閉じる",
@@ -517,10 +519,10 @@
   "assistant": {
     "could_not_start": "アシスタントの起動に失敗",
     "dismiss": "閉じる",
-    "setup_needed": "AnythingLLM を設定して、アシスタントとして使用を開始してください。",
-    "open_anythingllm": "開く AnythingLLM",
+    "setup_needed": "Prime を設定して、アシスタントとして使用を開始してください。",
+    "open_prime": "開く Prime",
     "select_model": "上記からモデルを選択して、開始してください。",
-    "placeholder": "質問する AnythingLLM",
+    "placeholder": "質問する Prime",
     "placeholder_followup": "詳細を尋ねる…",
     "listening": "再生中…",
     "share_screen": "画面共有",
@@ -547,8 +549,8 @@
       "details_copied": "エラーの詳細がコピーされました",
       "report_github": "GitHubで報告",
       "something_went_wrong": "問題が発生しました",
-      "reported_automatically": "このエラーはMintplex Labsに自動的に報告されました。",
-      "telemetry_disabled": "テレメトリが無効になっているため、このエラーをMintplex Labsに自動報告しませんでした。代わりにGitHubで問題を開いてください。",
+      "reported_automatically": "このエラーはPrimeに自動的に報告されました。",
+      "telemetry_disabled": "テレメトリが無効になっているため、このエラーをPrimeに自動報告しませんでした。代わりにGitHubで問題を開いてください。",
       "go_home": "ホームに移動",
       "message_failed": "エラーのためこのメッセージを表示できませんでした。",
       "hide_details": "エラーの詳細を非表示",
@@ -559,19 +561,19 @@
     "play_video": "ビデオを再生",
     "pause_video": "ビデオを一時停止",
     "whats_new": "新機能",
-    "tour_title": "AnythingLLMができること",
+    "tour_title": "Primeができること",
     "device_assistant": {
       "title": "Gemini を、ご自身のAIに置き換えてください",
-      "body": "AnythingLLM を、スマートフォンのアシスタントとして設定し、Gemini で使用している同じジェスチャーで、任意のアプリから起動します。画面に表示されている内容について質問してください。回答は、選択したモデルが提供します。",
+      "body": "Prime を、スマートフォンのアシスタントとして設定し、Gemini で使用している同じジェスチャーで、任意のアプリから起動します。画面に表示されている内容について質問してください。回答は、選択したモデルが提供します。",
       "cta": "デバイスアシスタントの設定"
     },
     "quick_actions": {
-      "title": "AnythingLLMで質問どこでも",
-      "body": "任意のアプリでテキストを選択し、「AnythingLLMで質問」をタップして、モデルを使用して磨く、短くする、要約、または説明します。設定 > 特別なツールで常にオフにできます。"
+      "title": "Primeで質問どこでも",
+      "body": "任意のアプリでテキストを選択し、「Primeで質問」をタップして、モデルを使用して磨く、短くする、要約、または説明します。設定 > 特別なツールで常にオフにできます。"
     },
     "share_sheet": {
       "title": "チャットに何かを共有",
-      "body": "任意のアプリから写真、ドキュメント、リンクをAnythingLLMに直接送信します。新しいスレッドに表示され、添付され、質問する準備ができています。"
+      "body": "任意のアプリから写真、ドキュメント、リンクをPrimeに直接送信します。新しいスレッドに表示され、添付され、質問する準備ができています。"
     },
     "scheduled_jobs": {
       "title": "スケジュール済みジョブ",
@@ -594,13 +596,13 @@
     },
     "location": {
       "downloads": "ダウンロード",
-      "ios_exports": "ファイル > iPhone上 > AnythingLLM > エクスポート",
+      "ios_exports": "ファイル > iPhone上 > Prime > エクスポート",
       "open_downloads": "ダウンロードで開く",
       "open_files": "ファイルで開く"
     },
     "storage_permission": {
       "title": "ダウンロードに保存",
-      "message": "AnythingLLMはストレージにアクセスしてファイルをダウンロードフォルダに保存する必要があります。"
+      "message": "Primeはストレージにアクセスしてファイルをダウンロードフォルダに保存する必要があります。"
     },
     "export": {
       "text_label": "テキスト",
@@ -672,7 +674,7 @@
     "calendar_event_reading": {
       "name": "カレンダーを読む",
       "description": "アシスタントを使用してカレンダーイベントを読んでもらいます。",
-      "permission_denied": "カレンダーへのアクセスは許可されていません。「AnythingLLM」の設定で、電話の設定を開き、カレンダーを読み取れるように設定してください。",
+      "permission_denied": "カレンダーへのアクセスは許可されていません。「Prime」の設定で、電話の設定を開き、カレンダーを読み取れるように設定してください。",
       "status_date": "{{date}}のカレンダーを読み中",
       "status_today": "今日のカレンダーを読み中",
       "status_tomorrow": "明日のカレンダーを読み中",
@@ -725,7 +727,7 @@
       "name": "アラームとリマインダー",
       "description": "時計アプリでアラームやタイマーを設定し、承認後、リマインダーをカレンダーに追加します（1日以上先）。",
       "default_label": "リマインダー",
-      "calendar_notes": "AnythingLLM に設定",
+      "calendar_notes": "Prime に設定",
       "status_asking": "リマインダーを設定する{{label}}",
       "approval_alarm": "{{when}} にアラーム「{{label}}」を設定しますか？",
       "approval_timer": "{{duration}} のタイマー「{{label}}」を開始しますか？ {{when}} に終了します。",
@@ -855,7 +857,7 @@
       "delete_title": "メモリを削除？",
       "enable": "メモリを有効にする",
       "enable_description": "あなたまたはこのワークスペースについての事実の注入を許可します。",
-      "remote_notice": "このワークスペースはAnythingLLMサーバーで回答されるため、メモリはチャットで使用されません。グローバルメモリはまだオンデバイスおよびクラウドワークスペースに適用されます。",
+      "remote_notice": "このワークスペースはPrimeサーバーで回答されるため、メモリはチャットで使用されません。グローバルメモリはまだオンデバイスおよびクラウドワークスペースに適用されます。",
       "edit_memory": "メモリを編集",
       "new_memory": "新しいメモリ",
       "delete_memory": "メモリを削除"
@@ -947,7 +949,7 @@
     },
     "sections": {
       "found_on_device": "このデバイスで見つかり",
-      "added_from_hf": "Hugging Faceから追加",
+      "added_from_hf": "Added by you",
       "other": "その他"
     },
     "vector_storage": {
@@ -963,7 +965,7 @@
     },
     "speech_to_text": {
       "permission_title": "マイクアクセス",
-      "permission_message": "AnythingLLMはマイクにアクセスしてスピーチをプロンプトに変換する必要があります。",
+      "permission_message": "Primeはマイクにアクセスしてスピーチをプロンプトに変換する必要があります。",
       "permission_required_title": "マイクアクセスが必要",
       "permission_required_message": "音声テキスト変換を使用するには、デバイス設定でマイクアクセスを有効にしてください。",
       "language_unavailable": "このデバイスでは、{{language}}での音声入力は利用できません。「設定 > 音声入力言語」で別の言語を選択してください。",
@@ -981,7 +983,7 @@
       "attach": "添付",
       "create_failed": "添付ファイル用のドキュメント作成に失敗しました",
       "camera_permission_title": "カメラアクセス",
-      "camera_permission_message": "AnythingLLMはカメラで写真を撮ってプロンプトに追加する必要があります。",
+      "camera_permission_message": "Primeはカメラで写真を撮ってプロンプトに追加する必要があります。",
       "max_reached_other": "プロンプトごとに最大{{count}}個のアイテムを添付できます",
       "camera_permission_required": "写真を撮るにはカメラの許可が必要です",
       "camera_open_failed": "カメラを開くことができませんでした",
@@ -1002,7 +1004,7 @@
     },
     "low_memory": {
       "title": "メモリ不足",
-      "advice": "メモリが不足すると、携帯電話がAnythingLLMを応答の途中で閉じてクラッシュして見えることがあります。他のアプリを閉じるか、より信頼性の高い応答のためにリモートモデル接続に切り替えてください。",
+      "advice": "メモリが不足すると、携帯電話がPrimeを応答の途中で閉じてクラッシュして見えることがあります。他のアプリを閉じるか、より信頼性の高い応答のためにリモートモデル接続に切り替えてください。",
       "free": "空き",
       "total": "合計",
       "model_loaded": "モデル (読み込み済み)",
@@ -1056,7 +1058,32 @@
       "searching_documents": "ドキュメントを検索",
       "reranking": "結果を再ランク付け",
       "reading_documents_other": "{{count}}個の添付ドキュメントを読み中"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "モデルを追加できませんでした。リンクを確認して再試行してください。"
+    },
+    "url_model_description": "直接リンクから追加しました ({{host}})。"
   },
   "providers": {
     "descriptions": {
@@ -1103,7 +1130,7 @@
       "plan_hint": "ChatGPT Plus または Pro プランが必要です。使用量はプランの上限にカウントされます。",
       "experimental_note": "試験運用: 他のアプリで ChatGPT プランを使用するための OpenAI のサポートはまだプレビュー段階のため、変更されたり動作しなくなったりする可能性があります。",
       "notice_title": "ChatGPT プランを使用",
-      "notice_body": "AnythingLLM の対象となる AI リクエストには ChatGPT プランが使用されます。使用量は ChatGPT の設定からいつでも管理できます。",
+      "notice_body": "Prime の対象となる AI リクエストには ChatGPT プランが使用されます。使用量は ChatGPT の設定からいつでも管理できます。",
       "notice_confirm": "OK",
       "signed_in_as": "{{email}} としてサインイン中",
       "your_account": "ChatGPT アカウント",
@@ -1115,7 +1142,7 @@
       "denied": "ChatGPT への接続が許可されませんでした。必要な権限が利用できないと ChatGPT に表示された場合、お使いのプランはここでは使用できません - ChatGPT でのサインインには Plus または Pro プランが必要です。",
       "errors": {
         "not_eligible": "お使いの ChatGPT アカウントはここでは使用できません。ChatGPT でのサインインには Plus または Pro プランが必要です。",
-        "usage_limit": "ChatGPT プランでの AnythingLLM の使用上限に達しました。{{url}} で使用量を管理してください",
+        "usage_limit": "ChatGPT プランでの Prime の使用上限に達しました。{{url}} で使用量を管理してください",
         "usage_unavailable": "ChatGPT プランの使用は一時的に利用できません。しばらくしてからもう一度お試しください。",
         "unsupported": "このリクエストは、お使いの ChatGPT プランでは利用できない機能を使用しています。"
       }
@@ -1148,6 +1175,8 @@
     "cancel_download_message": "{{model}} でダウンロードが停止され、部分的なダウンロードは削除されます。",
     "keep_downloading": "ダウンロードを続けます",
     "cancel_download": "ダウンロードを中止",
+    "pause_download": "ダウンロードを一時停止",
+    "resume_download": "ダウンロードを再開",
     "notification_complete_title": "ダウンロード完了",
     "notification_complete_body": "{{model}}をダウンロード",
     "download_failed_title": "ダウンロード失敗",
@@ -1157,7 +1186,9 @@
     "storage_low": "ストレージが少ない! モデル{{modelSize}} > {{freeSpace}}空き",
     "storage_check_failed": "ストレージのチェックに失敗しました",
     "setup_failed_title": "ダウンロードセットアップ失敗",
-    "setup_failed_message": "HFモデルダウンロードのセットアップに失敗しました：{{error}}"
+    "setup_failed_message": "HFモデルダウンロードのセットアップに失敗しました：{{error}}",
+    "data_usage_model_unknown_size": "モデルのサイズが不明なため、Wi-Fi接続を使用してダウンロードすることをお勧めします。",
+    "download_model_message_unknown_size": "これはモデルをデバイスにダウンロードします。正確なサイズは不明です。"
   },
   "onboarding": {
     "welcome": {
@@ -1186,7 +1217,7 @@
       "url_must_be_gguf": "URLは.ggufで終わる必要があります"
     },
     "survey": {
-      "title": "AnythingLLMは何であなたを手伝うことができますか？",
+      "title": "Primeは何であなたを手伝うことができますか？",
       "description": "あなたに最も適用されるものを選択してください。",
       "options": {
         "productivity": "生産性を向上させる",
@@ -1198,14 +1229,14 @@
     },
     "data_handling": {
       "title": "データ処理とプライバシー",
-      "description": "AnythingLLMを使用すると、すべてのチャット、ドキュメント、その他のデータはデバイスで処理および保存されます。",
+      "description": "Primeを使用すると、すべてのチャット、ドキュメント、その他のデータはデバイスで処理および保存されます。",
       "local_chats_title": "完全にローカルチャット",
       "local_chats_description": "すべてのチャットはデバイスに保存されます。",
       "embedding_title": "ドキュメント埋め込み",
       "embedding_description": "すべてのドキュメントと処理はデバイスで実行されます。",
       "agents_title": "AIエージェント",
       "agents_description": "すべてのエージェントはデバイスで実行され、必要な場合（例：ウェブ検索）のみインターネットを使用します",
-      "experience": "AnythingLLMを体験",
+      "experience": "Primeを体験",
       "setting_up": "最初のワークスペースをセットアップ",
       "default_workspace_name": "マイワークスペース"
     }
@@ -1273,8 +1304,8 @@
     }
   },
   "connect": {
-    "title": "AnythingLLMに接続",
-    "scan_description": "AnythingLLMインスタンスまたはクライアントのQRコードをスキャンして、このモバイルデバイスにデータを同期し、外出先でAIを使用します！",
+    "title": "Primeに接続",
+    "scan_description": "PrimeインスタンスまたはクライアントのQRコードをスキャンして、このモバイルデバイスにデータを同期し、外出先でAIを使用します！",
     "previous_connections": "前の接続",
     "verify": {
       "title": "接続を確認",
@@ -1282,14 +1313,14 @@
       "registering": "デバイスを登録中...",
       "few_seconds": "これは数秒かかる場合があります...",
       "awaiting_approval": "承認を待機中...",
-      "approve_in_app": "AnythingLLMアプリケーションでデバイスを承認してください...",
+      "approve_in_app": "Primeアプリケーションでデバイスを承認してください...",
       "collecting_data": "インスタンスデータを収集中...",
       "register_failed": "デバイスの登録に失敗しました。もう一度お試しください。",
       "register_failed_reason": "デバイスの登録に失敗しました：{{reason}}",
       "approval_failed": "デバイスの登録または承認に失敗しました。もう一度お試しください。"
     },
     "import": {
-      "connection_expired": "AnythingLLM Desktopへの既存の接続が期限切れになりました。",
+      "connection_expired": "Prime Desktopへの既存の接続が期限切れになりました。",
       "refresh_failed": "ワークスペースの更新に失敗しました",
       "go_home": "ホームに戻る",
       "thread_count_other": "{{formatted}}スレッド",
@@ -1300,10 +1331,10 @@
       "sync_workspace_failed": "ワークスペース{{name}}の同期に失敗しました",
       "sync_workspace_too_large": "ワークスペース {{name}} はチャットが多すぎるため、このデバイスに同期できません",
       "workspaces": "ワークスペース",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM サーバー",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime サーバー",
       "empty_title": "ワークスペースが見つかりませんでした",
-      "empty_body": "AnythingLLM でワークスペースを作成し、下にスクロールして更新する。",
+      "empty_body": "Prime でワークスペースを作成し、下にスクロールして更新する。",
       "sync_explainer": "同期：ワークスペースのトピックとチャットをこのデバイスにコピーします。再度同期すると、そのコピーが更新されます。デフォルトのトピック内のチャットは同期されません。"
     }
   },
@@ -1497,13 +1528,13 @@
     "channels": {
       "download_progress": "ダウンロード進行状況",
       "chat_replies": "チャット返信",
-      "chat_replies_description": "AnythingLLMがバックグラウンドにある場合、返信が完了したときにアラート",
+      "chat_replies_description": "Primeがバックグラウンドにある場合、返信が完了したときにアラート",
       "scheduled_jobs": "スケジュール済みジョブ",
       "scheduled_jobs_description": "スケジュール済みジョブが実行を終了したときにアラート"
     },
     "blocked_nudge": {
       "title": "返信が完了したときに通知を受け取ります",
-      "message": "AnythingLLMの通知が無効になっています。電話がロックされている間に返信が完了したときにバズを取得するためにそれらをオンにします。",
+      "message": "Primeの通知が無効になっています。電話がロックされている間に返信が完了したときにバズを取得するためにそれらをオンにします。",
       "not_now": "今すぐではなく",
       "open_settings": "設定を開く"
     },
@@ -1521,18 +1552,18 @@
     }
   },
   "home": {
-    "welcome_title": "AnythingLLMへようこそ",
+    "welcome_title": "Primeへようこそ",
     "get_started": "新しいワークスペースを作成して開始してください。",
     "create_workspace": "ワークスペースを作成",
     "default_workspace_name": "マイワークスペース"
   },
   "share": {
-    "unsupported_content": "ファイル、画像、リンクのみがAnythingLLMに共有できます",
-    "finish_onboarding": "共有する前にAnythingLLMのセットアップを完了",
+    "unsupported_content": "ファイル、画像、リンクのみがPrimeに共有できます",
+    "finish_onboarding": "共有する前にPrimeのセットアップを完了",
     "open_failed": "共有コンテンツを開くことができませんでした"
   },
   "deep_links": {
-    "finish_onboarding": "リンクを開く前にAnythingLLMのセットアップを完了",
+    "finish_onboarding": "リンクを開く前にPrimeのセットアップを完了",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "Alat Khusus",
-      "ask_with_anythingllm": "\"Tanya dengan AnythingLLM\"",
+      "ask_with_prime": "\"Tanya dengan Prime\"",
       "page_title": "Alat khusus",
-      "added_toast": "Tanya dengan AnythingLLM ditambahkan ke menu pemilihan teks",
-      "removed_toast": "Tanya dengan AnythingLLM dihapus dari menu pemilihan teks",
+      "added_toast": "Tanya dengan Prime ditambahkan ke menu pemilihan teks",
+      "removed_toast": "Tanya dengan Prime dihapus dari menu pemilihan teks",
       "context_awareness": "Kesadaran konteks",
-      "ask_with_anythingllm_toggle": "Tanya dengan AnythingLLM",
+      "ask_with_prime_toggle": "Tanya dengan Prime",
       "android_only": "Hanya Android",
-      "description_available": "Menambahkan \"Tanya dengan AnythingLLM\" ke menu yang muncul saat Anda memilih teks di aplikasi apa pun. Gunakan untuk menyempurnakan, memendekkan, atau memperbaiki apa yang Anda tulis, atau untuk merangkum, menjelaskan, dan meneliti apa yang Anda baca - dengan model apa pun yang Anda pilih di sini.",
-      "description_unavailable": "Di Android, AnythingLLM dapat muncul di menu yang ditampilkan saat Anda memilih teks di aplikasi apa pun, untuk mengedit atau merangkumnya dengan model pilihan Anda. iOS tidak menawarkan aplikasi hook ini.",
+      "description_available": "Menambahkan \"Tanya dengan Prime\" ke menu yang muncul saat Anda memilih teks di aplikasi apa pun. Gunakan untuk menyempurnakan, memendekkan, atau memperbaiki apa yang Anda tulis, atau untuk merangkum, menjelaskan, dan meneliti apa yang Anda baca - dengan model apa pun yang Anda pilih di sini.",
+      "description_unavailable": "Di Android, Prime dapat muncul di menu yang ditampilkan saat Anda memilih teks di aplikasi apa pun, untuk mengedit atau merangkumnya dengan model pilihan Anda. iOS tidak menawarkan aplikasi hook ini.",
       "assistant": "Bantuan Perangkat"
     },
     "assistant": {
       "page_title": "Bantuan Perangkat",
       "status_title": "Asisten bawaan",
-      "status_on": "AnythingLLM adalah asisten Anda secara default",
-      "status_off": "AnythingLLM bukanlah asisten utama Anda",
+      "status_on": "Prime adalah asisten Anda secara default",
+      "status_off": "Prime bukanlah asisten utama Anda",
       "set_up": "Konfigurasi",
       "change": "Ubah",
-      "setup_steps": "Di pengaturan Android yang terbuka, ketuk \"Aplikasi asisten digital default\" dan pilih AnythingLLM. Halaman ini terkadang berada di > Aplikasi > Aplikasi default. Kembali ke sini setelah selesai.",
-      "description": "Buka AnythingLLM melalui aplikasi apa pun dengan gerakan asisten di ponsel Anda – biasanya dengan menekan lama tombol beranda atau bilah navigasi – dan tanyakan dengan model yang Anda pilih, baik di perangkat atau di server Anda sendiri. Ini menggantikan Gemini; Anda dapat kembali ke pengaturan yang sama di Android kapan saja.",
-      "description_unavailable": "Pada Android, AnythingLLM dapat menjadi asisten ponsel Anda, menggantikan Gemini, yang dapat diakses melalui gestur apa pun di dalam aplikasi. iOS tidak memungkinkan aplikasi menggantikan Siri.",
-      "description_no_role": "Perangkat ini mempertahankan asisten bawaannya sendiri dan tidak mengizinkan aplikasi lain menggantikannya, sehingga AnythingLLM tidak dapat dibuka dengan gestur asisten di sini.",
+      "setup_steps": "Di pengaturan Android yang terbuka, ketuk \"Aplikasi asisten digital default\" dan pilih Prime. Halaman ini terkadang berada di > Aplikasi > Aplikasi default. Kembali ke sini setelah selesai.",
+      "description": "Buka Prime melalui aplikasi apa pun dengan gerakan asisten di ponsel Anda – biasanya dengan menekan lama tombol beranda atau bilah navigasi – dan tanyakan dengan model yang Anda pilih, baik di perangkat atau di server Anda sendiri. Ini menggantikan Gemini; Anda dapat kembali ke pengaturan yang sama di Android kapan saja.",
+      "description_unavailable": "Pada Android, Prime dapat menjadi asisten ponsel Anda, menggantikan Gemini, yang dapat diakses melalui gestur apa pun di dalam aplikasi. iOS tidak memungkinkan aplikasi menggantikan Siri.",
+      "description_no_role": "Perangkat ini mempertahankan asisten bawaannya sendiri dan tidak mengizinkan aplikasi lain menggantikannya, sehingga Prime tidak dapat dibuka dengan gestur asisten di sini.",
       "not_supported": "Tidak didukung di perangkat ini",
       "need_help": "Butuh bantuan untuk memulai?",
       "circle_to_search_note": "Jika menekan lama tombol beranda malah membuka Circle to Search, nonaktifkan Circle to Search di Setelan Android > Tampilan > Menu navigasi. Selama fitur ini aktif, Android selalu memberikan gerakan tersebut ke Google, apa pun asisten yang Anda pilih.",
@@ -186,13 +186,13 @@
       "privacy": "Kebijakan Privasi"
     },
     "reset": {
-      "title": "Atur Ulang AnythingLLM",
-      "confirm_message": "Apakah Anda yakin ingin mengatur ulang AnythingLLM? Ini akan menghapus semua ruang kerja, obrolan, model terpasang, dan preferensi Anda.",
+      "title": "Atur Ulang Prime",
+      "confirm_message": "Apakah Anda yakin ingin mengatur ulang Prime? Ini akan menghapus semua ruang kerja, obrolan, model terpasang, dan preferensi Anda.",
       "confirm_button": "Ya, Atur Ulang Semuanya"
     },
     "update_failed": "Tidak dapat memperbarui pengaturan",
     "version": {
-      "about": "Tentang AnythingLLM",
+      "about": "Tentang Prime",
       "update_available_title": "Pembaruan Tersedia",
       "update_available_message": "Versi {{version}} tersedia. Silakan perbarui ke versi terbaru.",
       "go_to_app_store": "Buka toko aplikasi"
@@ -202,7 +202,7 @@
       "disabled_toast": "Telemetri anonim dinonaktifkan",
       "usage_data": "Data penggunaan",
       "share_toggle": "Bagikan telemetri anonim",
-      "description_events": "AnythingLLM mengirim sejumlah kecil acara anonim, seperti \"obrolan selesai\" atau \"alat digunakan\", sehingga kami dapat melihat fitur mana yang penting dan di mana hal-hal rusak.",
+      "description_events": "Prime mengirim sejumlah kecil acara anonim, seperti \"obrolan selesai\" atau \"alat digunakan\", sehingga kami dapat melihat fitur mana yang penting dan di mana hal-hal rusak.",
       "description_privacy": "Ini tidak pernah mencakup obrolan, dokumen, prompt, atau apa pun yang spesifik tentang cara Anda menggunakan aplikasi. Tidak ada akun dan tidak ada yang mengidentifikasi Anda.",
       "description_opt_out": "Membiarkan ini tetap aktif membantu kami membangun aplikasi yang lebih baik. Anda dapat mematikannya kapan saja dan tidak ada yang akan dikirim lagi."
     },
@@ -364,7 +364,7 @@
       "all_day": "Sepanjang hari",
       "open_failed": "Tidak dapat membuka aplikasi kalender",
       "saved": "Ditambahkan ke kalender Anda",
-      "permission_denied": "Izinkan akses kalender untuk AnythingLLM di Pengaturan untuk menambahkan acara.",
+      "permission_denied": "Izinkan akses kalender untuk Prime di Pengaturan untuk menambahkan acara.",
       "add_with": "Tambahkan",
       "save_ics": "Simpan file .ics",
       "save_failed": "Gagal menyimpan file acara",
@@ -452,7 +452,9 @@
       "model_busy": "Model sedang membalas pesan di obrolan lain. Coba lagi setelah selesai.",
       "timed_out": "Permintaan habis waktu sebelum respons diterima. Koneksi mungkin terputus.",
       "show_more": "Tampilkan lebih banyak",
-      "show_less": "Tampilkan lebih sedikit"
+      "show_less": "Tampilkan lebih sedikit",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "Mengingat catatan ruang kerja"
@@ -501,8 +503,8 @@
     },
     "could_not_start": "Tidak dapat memulai Tindakan Cepat",
     "dismiss": "Tutup",
-    "setup_needed": "Selesaikan pengaturan AnythingLLM untuk menggunakannya dari menu pemilihan.",
-    "open_anythingllm": "Buka AnythingLLM",
+    "setup_needed": "Selesaikan pengaturan Prime untuk menggunakannya dari menu pemilihan.",
+    "open_prime": "Buka Prime",
     "select_model": "Pilih model di atas untuk memulai.",
     "copied_paste": "Tersalin - tempel di atas pilihan Anda",
     "copy_and_close": "Salin & tutup",
@@ -517,10 +519,10 @@
   "assistant": {
     "could_not_start": "Tidak dapat memulai asisten",
     "dismiss": "Tutup",
-    "setup_needed": "Selesaikan pengaturan AnythingLLM agar dapat menggunakannya sebagai asisten Anda.",
-    "open_anythingllm": "Buka AnythingLLM",
+    "setup_needed": "Selesaikan pengaturan Prime agar dapat menggunakannya sebagai asisten Anda.",
+    "open_prime": "Buka Prime",
     "select_model": "Pilih model di atas untuk memulai.",
-    "placeholder": "Ajukan pertanyaan AnythingLLM",
+    "placeholder": "Ajukan pertanyaan Prime",
     "placeholder_followup": "Ajukan pertanyaan lanjutan…",
     "listening": "Sedang mendengarkan…",
     "share_screen": "Bagikan layar",
@@ -547,8 +549,8 @@
       "details_copied": "Detail error disalin",
       "report_github": "Laporkan di GitHub",
       "something_went_wrong": "Ada yang salah",
-      "reported_automatically": "Error ini dilaporkan ke Mintplex Labs secara otomatis.",
-      "telemetry_disabled": "Anda telah menonaktifkan telemetri, jadi kami tidak melaporkan error ini secara otomatis ke Mintplex Labs, Anda sebaiknya membuka masalah GitHub.",
+      "reported_automatically": "Error ini dilaporkan ke Prime secara otomatis.",
+      "telemetry_disabled": "Anda telah menonaktifkan telemetri, jadi kami tidak melaporkan error ini secara otomatis ke Prime, Anda sebaiknya membuka masalah GitHub.",
       "go_home": "Pergi ke Beranda",
       "message_failed": "Pesan ini tidak dapat ditampilkan karena error.",
       "hide_details": "Sembunyikan detail error",
@@ -559,19 +561,19 @@
     "play_video": "Putar video",
     "pause_video": "Jeda video",
     "whats_new": "Apa yang baru",
-    "tour_title": "Apa yang dapat dilakukan AnythingLLM",
+    "tour_title": "Apa yang dapat dilakukan Prime",
     "device_assistant": {
       "title": "Ganti Gemini dengan AI Anda sendiri",
-      "body": "Jadikan AnythingLLM sebagai asisten ponsel Anda dan buka dari aplikasi apa pun dengan gerakan yang sama seperti yang Anda gunakan untuk Gemini. Tanyakan tentang apa yang ada di layar – dijawab oleh model yang Anda pilih.",
+      "body": "Jadikan Prime sebagai asisten ponsel Anda dan buka dari aplikasi apa pun dengan gerakan yang sama seperti yang Anda gunakan untuk Gemini. Tanyakan tentang apa yang ada di layar – dijawab oleh model yang Anda pilih.",
       "cta": "Siapkan Asisten Perangkat"
     },
     "quick_actions": {
-      "title": "Tanya dengan AnythingLLM di mana saja",
-      "body": "Pilih teks di aplikasi apa pun dan ketuk \"Tanya dengan AnythingLLM\" untuk menyempurnakan, memendekkan, merangkum, atau menjelaskannya dengan model Anda. Matikan kapan saja di Pengaturan > Alat Khusus."
+      "title": "Tanya dengan Prime di mana saja",
+      "body": "Pilih teks di aplikasi apa pun dan ketuk \"Tanya dengan Prime\" untuk menyempurnakan, memendekkan, merangkum, atau menjelaskannya dengan model Anda. Matikan kapan saja di Pengaturan > Alat Khusus."
     },
     "share_sheet": {
       "title": "Bagikan apa pun ke obrolan",
-      "body": "Kirim foto, dokumen, dan tautan dari aplikasi apa pun langsung ke AnythingLLM. Mereka mendarat di thread baru, terlampir dan siap untuk ditanyakan."
+      "body": "Kirim foto, dokumen, dan tautan dari aplikasi apa pun langsung ke Prime. Mereka mendarat di thread baru, terlampir dan siap untuk ditanyakan."
     },
     "scheduled_jobs": {
       "title": "Pekerjaan terjadwal",
@@ -594,13 +596,13 @@
     },
     "location": {
       "downloads": "Unduhan",
-      "ios_exports": "File > Di iPhone Saya > AnythingLLM > Ekspor",
+      "ios_exports": "File > Di iPhone Saya > Prime > Ekspor",
       "open_downloads": "Buka di Unduhan",
       "open_files": "Buka di File"
     },
     "storage_permission": {
       "title": "Simpan ke Unduhan",
-      "message": "AnythingLLM memerlukan akses penyimpanan untuk menyimpan file ke folder Unduhan Anda."
+      "message": "Prime memerlukan akses penyimpanan untuk menyimpan file ke folder Unduhan Anda."
     },
     "export": {
       "text_label": "Teks",
@@ -672,7 +674,7 @@
     "calendar_event_reading": {
       "name": "Baca Kalender",
       "description": "Gunakan asisten untuk membaca acara kalender Anda.",
-      "permission_denied": "Akses kalender tidak diizinkan. Aktifkan untuk AnythingLLM di pengaturan ponsel Anda untuk membaca kalender Anda.",
+      "permission_denied": "Akses kalender tidak diizinkan. Aktifkan untuk Prime di pengaturan ponsel Anda untuk membaca kalender Anda.",
       "status_date": "Membaca kalender Anda untuk {{date}}",
       "status_today": "Membaca kalender Anda untuk hari ini",
       "status_tomorrow": "Membaca kalender Anda untuk besok",
@@ -725,7 +727,7 @@
       "name": "Pengingat & Alarm",
       "description": "Atur alarm dan timer di aplikasi jam Anda setelah Anda menyetujuinya. Pengingat yang lebih dari satu hari di masa mendatang akan ditambahkan ke kalender Anda.",
       "default_label": "Pengingat",
-      "calendar_notes": "Pengingat diatur dari AnythingLLM",
+      "calendar_notes": "Pengingat diatur dari Prime",
       "status_asking": "Meminta untuk mengatur pengingat {{label}}",
       "approval_alarm": "Atur alarm pada {{label}} untuk {{when}}?",
       "approval_timer": "Mulai timer {{duration}} \"{{label}}\"? Timer ini berakhir pada {{when}}.",
@@ -855,7 +857,7 @@
       "delete_title": "Hapus memori?",
       "enable": "Aktifkan memori",
       "enable_description": "Izinkan injeksi fakta tentang Anda atau ruang kerja ini.",
-      "remote_notice": "Ruang kerja ini dijawab oleh server AnythingLLM Anda, jadi memori tidak digunakan dalam obralannya. Memori global tetap berlaku untuk ruang kerja on-device dan cloud Anda.",
+      "remote_notice": "Ruang kerja ini dijawab oleh server Prime Anda, jadi memori tidak digunakan dalam obralannya. Memori global tetap berlaku untuk ruang kerja on-device dan cloud Anda.",
       "edit_memory": "Edit memori",
       "new_memory": "Memori baru",
       "delete_memory": "Hapus memori"
@@ -947,7 +949,7 @@
     },
     "sections": {
       "found_on_device": "Ditemukan di perangkat ini",
-      "added_from_hf": "Ditambahkan dari Hugging Face",
+      "added_from_hf": "Added by you",
       "other": "Lainnya"
     },
     "vector_storage": {
@@ -963,7 +965,7 @@
     },
     "speech_to_text": {
       "permission_title": "Akses mikrofon",
-      "permission_message": "AnythingLLM memerlukan akses mikrofon untuk mentranskripsikan ucapan Anda menjadi prompt.",
+      "permission_message": "Prime memerlukan akses mikrofon untuk mentranskripsikan ucapan Anda menjadi prompt.",
       "permission_required_title": "Akses mikrofon diperlukan",
       "permission_required_message": "Aktifkan akses mikrofon di pengaturan perangkat Anda untuk menggunakan speech-to-text.",
       "language_unavailable": "Input suara tidak tersedia di {{language}} pada perangkat ini. Pilih bahasa lain di Pengaturan > Bahasa input suara.",
@@ -981,7 +983,7 @@
       "attach": "Lampirkan",
       "create_failed": "Gagal membuat dokumen untuk lampiran",
       "camera_permission_title": "Akses kamera",
-      "camera_permission_message": "AnythingLLM memerlukan kamera untuk mengambil foto untuk prompt Anda.",
+      "camera_permission_message": "Prime memerlukan kamera untuk mengambil foto untuk prompt Anda.",
       "max_reached_other": "Anda dapat melampirkan hingga {{count}} item per prompt",
       "camera_permission_required": "Izin kamera diperlukan untuk mengambil foto",
       "camera_open_failed": "Tidak dapat membuka kamera",
@@ -1002,7 +1004,7 @@
     },
     "low_memory": {
       "title": "Kapasitas memori terbatas",
-      "advice": "Jika memori habis, ponsel Anda mungkin menutup AnythingLLM di tengah-tengah balasan untuk menghemat memori, yang terlihat seperti terjadi kesalahan. Tutup aplikasi lain, atau gunakan koneksi model jarak jauh untuk respons yang lebih stabil.",
+      "advice": "Jika memori habis, ponsel Anda mungkin menutup Prime di tengah-tengah balasan untuk menghemat memori, yang terlihat seperti terjadi kesalahan. Tutup aplikasi lain, atau gunakan koneksi model jarak jauh untuk respons yang lebih stabil.",
       "free": "Tersedia",
       "total": "Total",
       "model_loaded": "Model (dimuat)",
@@ -1056,7 +1058,32 @@
       "searching_documents": "Mencari dokumen Anda",
       "reranking": "Mengubah urutan hasil",
       "reading_documents_other": "Membaca {{count}} dokumen terlampir"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "Model tidak dapat ditambahkan. Periksa tautan dan coba lagi."
+    },
+    "url_model_description": "Ditambahkan dari tautan langsung ({{host}})."
   },
   "providers": {
     "descriptions": {
@@ -1103,7 +1130,7 @@
       "plan_hint": "Memerlukan paket ChatGPT Plus atau Pro. Penggunaan dihitung dalam batas paket Anda.",
       "experimental_note": "Eksperimental: dukungan OpenAI untuk menggunakan paket ChatGPT Anda di aplikasi lain masih dalam pratinjau dan dapat berubah atau berhenti berfungsi.",
       "notice_title": "Gunakan paket ChatGPT Anda",
-      "notice_body": "Permintaan AI yang memenuhi syarat di AnythingLLM akan menggunakan paket ChatGPT Anda. Anda dapat mengelola penggunaan kapan saja di pengaturan ChatGPT.",
+      "notice_body": "Permintaan AI yang memenuhi syarat di Prime akan menggunakan paket ChatGPT Anda. Anda dapat mengelola penggunaan kapan saja di pengaturan ChatGPT.",
       "notice_confirm": "Mengerti",
       "signed_in_as": "Masuk sebagai {{email}}",
       "your_account": "akun ChatGPT Anda",
@@ -1115,7 +1142,7 @@
       "denied": "Koneksi ke ChatGPT tidak diizinkan. Jika ChatGPT menyatakan izin yang diperlukan tidak tersedia, paket Anda tidak dapat digunakan di sini - masuk dengan ChatGPT memerlukan paket Plus atau Pro.",
       "errors": {
         "not_eligible": "Akun ChatGPT Anda tidak dapat digunakan di sini. Masuk dengan ChatGPT memerlukan paket Plus atau Pro.",
-        "usage_limit": "Anda telah mencapai batas penggunaan AnythingLLM pada paket ChatGPT Anda. Kelola penggunaan di {{url}}",
+        "usage_limit": "Anda telah mencapai batas penggunaan Prime pada paket ChatGPT Anda. Kelola penggunaan di {{url}}",
         "usage_unavailable": "Penggunaan paket ChatGPT untuk sementara tidak tersedia. Silakan coba lagi sebentar lagi.",
         "unsupported": "Permintaan ini menggunakan fitur yang tidak tersedia dengan paket ChatGPT Anda."
       }
@@ -1148,6 +1175,8 @@
     "cancel_download_message": "{{model}} akan menghentikan proses unduhan dan unduhan parsial akan dihapus.",
     "keep_downloading": "Terus unduh",
     "cancel_download": "Batalkan unduhan",
+    "pause_download": "Jeda unduhan",
+    "resume_download": "Lanjutkan unduhan",
     "notification_complete_title": "Unduhan selesai",
     "notification_complete_body": "Mengunduh {{model}}",
     "download_failed_title": "Unduhan gagal",
@@ -1157,7 +1186,9 @@
     "storage_low": "Penyimpanan rendah! Model {{modelSize}} > {{freeSpace}} gratis",
     "storage_check_failed": "Gagal memeriksa penyimpanan",
     "setup_failed_title": "Pengaturan unduhan gagal",
-    "setup_failed_message": "Gagal mengatur unduhan model HF: {{error}}"
+    "setup_failed_message": "Gagal mengatur unduhan model HF: {{error}}",
+    "data_usage_model_unknown_size": "Kami merekomendasikan menggunakan koneksi Wi-Fi untuk mengunduh model karena ukurannya tidak diketahui.",
+    "download_model_message_unknown_size": "Ini akan mengunduh model ke perangkat Anda. Ukuran pastinya tidak diketahui."
   },
   "onboarding": {
     "welcome": {
@@ -1186,7 +1217,7 @@
       "url_must_be_gguf": "URL harus diakhiri dengan .gguf"
     },
     "survey": {
-      "title": "Apa yang dapat dibantu AnythingLLM?",
+      "title": "Apa yang dapat dibantu Prime?",
       "description": "Pilih yang paling berlaku untuk Anda.",
       "options": {
         "productivity": "Tingkatkan Produktivitas",
@@ -1198,14 +1229,14 @@
     },
     "data_handling": {
       "title": "Penanganan Data & Privasi",
-      "description": "Dengan AnythingLLM, semua obrolan, dokumen, dan data lainnya diproses dan disimpan di perangkat Anda.",
+      "description": "Dengan Prime, semua obrolan, dokumen, dan data lainnya diproses dan disimpan di perangkat Anda.",
       "local_chats_title": "Obrolan Sepenuhnya Lokal",
       "local_chats_description": "Semua obrolan disimpan di perangkat Anda.",
       "embedding_title": "Penyematan Dokumen",
       "embedding_description": "Semua dokumen dan pemrosesan dilakukan di perangkat Anda.",
       "agents_title": "Agen AI",
       "agents_description": "Semua agen berjalan di perangkat Anda dan hanya menggunakan internet jika diperlukan (misalnya: Pencarian web)",
-      "experience": "Alami AnythingLLM",
+      "experience": "Alami Prime",
       "setting_up": "Menyiapkan ruang kerja pertama Anda",
       "default_workspace_name": "Ruang Kerja Saya"
     }
@@ -1273,8 +1304,8 @@
     }
   },
   "connect": {
-    "title": "Terhubung ke AnythingLLM",
-    "scan_description": "Pindai kode QR untuk instans atau klien AnythingLLM Anda untuk menyinkronkan datanya ke perangkat mobile ini untuk AI saat bepergian!",
+    "title": "Terhubung ke Prime",
+    "scan_description": "Pindai kode QR untuk instans atau klien Prime Anda untuk menyinkronkan datanya ke perangkat mobile ini untuk AI saat bepergian!",
     "previous_connections": "Koneksi Sebelumnya",
     "verify": {
       "title": "Verifikasi Koneksi",
@@ -1282,14 +1313,14 @@
       "registering": "Mendaftarkan perangkat Anda...",
       "few_seconds": "Ini mungkin memakan waktu beberapa detik...",
       "awaiting_approval": "Menunggu persetujuan...",
-      "approve_in_app": "Silakan setujui perangkat di aplikasi AnythingLLM...",
+      "approve_in_app": "Silakan setujui perangkat di aplikasi Prime...",
       "collecting_data": "Mengumpulkan data instans...",
       "register_failed": "Gagal mendaftarkan perangkat. Silakan coba lagi.",
       "register_failed_reason": "Gagal mendaftarkan perangkat: {{reason}}",
       "approval_failed": "Gagal mendaftarkan atau menyetujui perangkat. Silakan coba lagi."
     },
     "import": {
-      "connection_expired": "Koneksi Anda yang ada ke AnythingLLM Desktop telah kadaluarsa.",
+      "connection_expired": "Koneksi Anda yang ada ke Prime Desktop telah kadaluarsa.",
       "refresh_failed": "Gagal menyegarkan ruang kerja",
       "go_home": "Kembali ke beranda",
       "thread_count_other": "{{formatted}} Thread",
@@ -1300,10 +1331,10 @@
       "sync_workspace_failed": "Gagal menyinkronkan ruang kerja {{name}}",
       "sync_workspace_too_large": "Ruang kerja {{name}} memiliki terlalu banyak obrolan untuk disinkronkan ke perangkat ini.",
       "workspaces": "Ruang Kerja",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Server",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime Server",
       "empty_title": "Tidak ada ruang kerja yang ditemukan",
-      "empty_body": "Buat ruang kerja di AnythingLLM, lalu tarik ke bawah untuk memperbarui.",
+      "empty_body": "Buat ruang kerja di Prime, lalu tarik ke bawah untuk memperbarui.",
       "sync_explainer": "Sinkronisasi menyalin semua percakapan dan obrolan dari ruang kerja ke perangkat ini. Sinkronisasi ulang akan mengganti salinan tersebut. Percakapan di thread default tidak disinkronkan."
     }
   },
@@ -1497,13 +1528,13 @@
     "channels": {
       "download_progress": "Kemajuan Unduhan",
       "chat_replies": "Balasan Obrolan",
-      "chat_replies_description": "Pemberitahuan saat balasan selesai saat AnythingLLM di latar belakang",
+      "chat_replies_description": "Pemberitahuan saat balasan selesai saat Prime di latar belakang",
       "scheduled_jobs": "Pekerjaan Terjadwal",
       "scheduled_jobs_description": "Pemberitahuan saat pekerjaan terjadwal selesai berjalan"
     },
     "blocked_nudge": {
       "title": "Dapatkan notifikasi saat balasan selesai",
-      "message": "Notifikasi dimatikan untuk AnythingLLM. Nyalakan untuk mendapatkan buzz saat balasan selesai saat ponsel Anda terkunci.",
+      "message": "Notifikasi dimatikan untuk Prime. Nyalakan untuk mendapatkan buzz saat balasan selesai saat ponsel Anda terkunci.",
       "not_now": "Tidak sekarang",
       "open_settings": "Buka pengaturan"
     },
@@ -1521,18 +1552,18 @@
     }
   },
   "home": {
-    "welcome_title": "Selamat Datang di AnythingLLM",
+    "welcome_title": "Selamat Datang di Prime",
     "get_started": "Mulai dengan membuat ruang kerja baru.",
     "create_workspace": "Buat Ruang Kerja",
     "default_workspace_name": "Ruang Kerja Saya"
   },
   "share": {
-    "unsupported_content": "Hanya file, gambar, dan tautan yang dapat dibagikan ke AnythingLLM",
-    "finish_onboarding": "Selesaikan pengaturan AnythingLLM sebelum berbagi ke dalamnya",
+    "unsupported_content": "Hanya file, gambar, dan tautan yang dapat dibagikan ke Prime",
+    "finish_onboarding": "Selesaikan pengaturan Prime sebelum berbagi ke dalamnya",
     "open_failed": "Tidak dapat membuka konten yang dibagikan"
   },
   "deep_links": {
-    "finish_onboarding": "Selesaikan pengaturan AnythingLLM sebelum membuka tautan ke dalamnya",
+    "finish_onboarding": "Selesaikan pengaturan Prime sebelum membuka tautan ke dalamnya",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

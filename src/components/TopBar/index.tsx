@@ -84,12 +84,10 @@ export default function TopBar({
           onPress={registerPress}
           className="flex flex-col items-center gap-y-0">
           <Image
-            source={require('@/assets/logo/anything-llm.png')}
+            source={isLight ? require('@/assets/logo/prime-logo-dark.png') : require('@/assets/logo/prime-logo.png')}
             style={{
               width: 150,
               height: 50,
-              // The wordmark is white artwork
-              tintColor: isLight ? palette.text : undefined,
             }}
             resizeMode="center"
           />

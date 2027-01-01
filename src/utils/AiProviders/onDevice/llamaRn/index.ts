@@ -14,6 +14,7 @@ import { ICompleteResponse } from '@/utils/AiProviders/baseOpenAILikeProvider';
 import type OnDeviceProvider from '@/utils/AiProviders/onDevice/index';
 import { getDefaultContextLength } from '@/utils/contextLength';
 import ContextCompactor, { type CompactionChatMessage, truncateMiddle } from '@/utils/chat/contextCompaction';
+import { ContextWindowError, MIN_ON_DEVICE_CONTEXT, isContextLimitError, sanitizeToolMessageSequence } from '@/utils/chat/contextBudget';
 import { throwIfAborted } from '@/utils/chat/abort';
 import { ChatMemoryEstimate, enableAllocationLogging, estimateChatMemory, readGgufShape } from '@/utils/models/memoryEstimate';
 import { isDraftModel } from '@/utils/models/draftModel';
@@ -62,7 +63,8 @@ export default class LlamaRnWrapper {
    *  1. `OnDeviceProvider.shapePrompt` swaps the oldest chats for a rolling summary (`compactor`) and caps RAG chunks.
    *  2. `fitMessagesToContext` drops the oldest remaining turns, then shrinks the latest message if it alone overflows.
    *  3. `runCompletion` sizes `n_predict` to the room actually left so the reply ends cleanly instead of shifting.
-   *  4. llama.cpp context shifting stays on as a last line of defence.
+   *  4. Context shifting is disabled so an overlong prompt is rejected/compacted instead of silently
+   *     evicting the start of the conversation.
    */
   /** Scales with device RAM up to a max of 2048 - see src/utils/contextLength.ts */
   static get DEFAULT_CONTEXT_LENGTH(): number {
@@ -87,10 +89,10 @@ export default class LlamaRnWrapper {
 
   /** Tokens left unused between prompt and reply for template/BOS slack when sizing `n_predict`. */
   static CONTEXT_SAFETY_MARGIN = 16;
-  /** Smallest reply we ask for once the prompt has crowded the window. Below this, context shifting takes over. */
+  /** Smallest reply we aim to keep when fitting the prompt. The native call never uses more than the room left. */
   static MIN_N_PREDICT = 64;
-  /** A message is never truncated below this many characters by `fitMessagesToContext`. */
-  static MIN_TRUNCATED_MESSAGE_CHARS = 200;
+  /** Kept for compatibility with code/tests that reference it; fitting may shrink below this when required. */
+  static MIN_TRUNCATED_MESSAGE_CHARS = 32;
   /** Share of the prompt budget RAG chunks may occupy - they are prepended to the latest user message, which pruning only shrinks as a last resort. */
   static CONTEXT_TEXTS_BUDGET_RATIO = 0.35;
   /** Share of the prompt budget a single tool result may occupy. */
@@ -199,7 +201,8 @@ export default class LlamaRnWrapper {
   }
 
   get contextLength() {
-    return this.parent.workspace?.contextLength ?? LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
+    const requested = this.parent.workspace?.contextLength ?? LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
+    return Number.isFinite(requested) ? Math.max(MIN_ON_DEVICE_CONTEXT, Math.floor(requested)) : LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
   }
 
   /** Tokens kept free for the reply when fitting the prompt. */
@@ -207,9 +210,14 @@ export default class LlamaRnWrapper {
     return Math.min(this.nPredict, Math.max(128, Math.floor(this.contextLength * LlamaRnWrapper.RESPONSE_RESERVE_RATIO)));
   }
 
-  /** Tokens the rendered prompt (system + summary + RAG + history + user message) may occupy. */
+  /** Tokens the rendered prompt (system + summary + RAG + history + user message + tools) may occupy. */
   get promptBudget(): number {
-    return Math.max(64, this.contextLength - this.responseReserve);
+    return Math.max(64, this.contextLength - this.responseReserve - LlamaRnWrapper.CONTEXT_SAFETY_MARGIN);
+  }
+
+  /** Tokens an image may occupy in this model's window. Scaled down on small 512/1024 windows. */
+  get imageMaxTokens(): number {
+    return Math.max(64, Math.min(LlamaRnWrapper.IMAGE_MAX_TOKENS, Math.floor(this.contextLength * 0.25)));
   }
 
   /** Character cap applied to each tool result before it is fed back to the model. */
@@ -356,7 +364,7 @@ export default class LlamaRnWrapper {
         if (mmprojPath) {
           this.visionEnabled = await this.attachMultimodal(this.context, mmprojPath);
           if (!this.visionEnabled) {
-            // A text-only context must keep ctx_shift on (see createContext) - rebuild it without the projector.
+            // Rebuild without the projector so media token positions stay consistent.
             this.log('Vision projector could not be loaded - falling back to a text-only context');
             await this.context.release();
             this.context = await this.createContext({ multimodal: false });
@@ -399,7 +407,7 @@ export default class LlamaRnWrapper {
         path: mmprojPath,
         // CPU only, same as the text model - see createContext.
         use_gpu: false,
-        image_max_tokens: LlamaRnWrapper.IMAGE_MAX_TOKENS,
+        image_max_tokens: this.imageMaxTokens,
       });
       if (!ok) return false;
       const support = await context.getMultimodalSupport();
@@ -430,10 +438,10 @@ export default class LlamaRnWrapper {
       // Gemma 4's per-layer embeddings are only looked up by token, so read them from the file as needed instead of
       // loading them. Other models have no such tensor. llama.cpp's default only does this above 4 GiB.
       lazy_mode: 'on',
-      // Shift the KV cache instead of failing if a long answer runs past the window.
-      // llama.rn requires shifting OFF for multimodal contexts so media token positions stay put;
-      // `runCompletion` already sizes n_predict to the room left so this rarely matters in practice.
-      ctx_shift: !multimodal,
+      // Never shift the KV cache to make room: silently forgetting the start of a conversation is
+      // worse than a preflight/retry. `runCompletion` sizes n_predict to the room left, and any
+      // unexpected native rejection is retried once with a compact prompt or mapped to ContextWindowError.
+      ctx_shift: false,
       // CPU only. The Hexagon NPU / OpenCL backends in llama.cpp are experimental and slower
       // than the CPU path on the phones we target, so we never offload layers.
       n_gpu_layers: 0,
@@ -488,7 +496,7 @@ export default class LlamaRnWrapper {
     // one at the cap handed to the projector instead. Over-estimating only shrinks n_predict a little;
     // under-estimating would overflow a multimodal context, which cannot shift (see createContext).
     const mediaCount = (formatted as { media_paths?: string[] }).media_paths?.length ?? 0;
-    return tokens.length + mediaCount * LlamaRnWrapper.IMAGE_MAX_TOKENS;
+    return tokens.length + mediaCount * this.imageMaxTokens;
   }
 
   /** Tokens `messages` render to through the model's chat template. Loads the model if needed. */
@@ -545,48 +553,189 @@ export default class LlamaRnWrapper {
   }
 
   /**
-   * Drops the oldest chat turns until the rendered prompt leaves room for a response.
-   * The system prompt (index 0) and the latest user message are always kept.
-   * Returns the (possibly trimmed) messages and how many tokens they render to.
+   * Fits the complete prompt — including the actual tool schemas — into the window with room left
+   * for a reply. Optional content is removed/shrunk in this order:
+   *  1. oldest history
+   *  2. lower-priority tool definitions
+   *  3. image attachments
+   *  4. the latest message text
+   *  5. the system prompt text
+   *
+   * It never relies on llama.cpp context shifting. If even an empty-ish prompt cannot fit, it throws
+   * a typed ContextWindowError before the native completion path can emit its raw "Context is full".
    */
-  async fitMessagesToContext(messages: NativeLlamaChatMessage[], tools?: any[]): Promise<{ messages: NativeLlamaChatMessage[]; promptTokens: number; dropped: number }> {
+  async fitMessagesToContext(
+    messages: NativeLlamaChatMessage[],
+    tools: any[] = [],
+    options: { promptBudgetOverride?: number } = {},
+  ): Promise<{ messages: NativeLlamaChatMessage[]; tools: any[]; promptTokens: number; dropped: number; trimmed: boolean }> {
     const nCtx = this.contextLength;
-    const budget = this.promptBudget;
+    const budget = Math.max(
+      LlamaRnWrapper.MIN_N_PREDICT,
+      Math.min(options.promptBudgetOverride ?? this.promptBudget, this.promptBudget),
+    );
 
-    let working = [...messages];
+    let working = sanitizeToolMessageSequence(messages.map(message => ({ ...message })) as any[]) as NativeLlamaChatMessage[];
+    let currentTools = [...(tools ?? [])];
     let dropped = 0;
-    let promptTokens = await this.countPromptTokens(working, tools);
+    let trimmed = working.length !== messages.length;
+    let promptTokens = await this.countPromptTokens(working, currentTools);
 
+    // 1. Remove oldest history groups, always keeping the system prompt and the newest exchange.
+    // Assistant tool-call messages and their `tool` results are removed as one unit so trimming can
+    // never leave orphan tool results (which chat templates/providers reject).
     while (promptTokens > budget) {
-      // [system, ...history, lastUser] -> remove the oldest history entry.
-      const droppable = working.length - (working[0]?.role === 'system' ? 1 : 0) - 1;
-      if (droppable <= 0) break;
-      const removeAt = working[0]?.role === 'system' ? 1 : 0;
-      working.splice(removeAt, 1);
-      dropped++;
-      promptTokens = await this.countPromptTokens(working, tools);
+      const start = working[0]?.role === 'system' ? 1 : 0;
+      if (start >= working.length - 1) break;
+      // Find the end of the oldest group at `start`.
+      let end = start + 1;
+      const first = working[start] as any;
+      if (first?.role === 'assistant' && Array.isArray(first.tool_calls) && first.tool_calls.length > 0) {
+        while (end < working.length && working[end]?.role === 'tool') end++;
+      }
+      // Never remove the last remaining exchange.
+      if (end >= working.length) break;
+      const removed = end - start;
+      working.splice(start, removed);
+      dropped += removed;
+      trimmed = true;
+      working = sanitizeToolMessageSequence(working as any[]) as NativeLlamaChatMessage[];
+      promptTokens = await this.countPromptTokens(working, currentTools);
+    }
+    if (dropped) this.log(`Dropped ${dropped} oldest message(s) to fit ${nCtx} token context (prompt now ${promptTokens} tokens, budget ${budget})`);
+
+    // 2. Keep the largest relevance-ordered prefix of tool schemas that still fits.
+    if (promptTokens > budget && currentTools.length) {
+      const noToolsTokens = await this.countPromptTokens(working, []);
+      if (noToolsTokens > budget) {
+        currentTools = [];
+        promptTokens = noToolsTokens;
+      } else {
+        let lo = 1;
+        let hi = currentTools.length - 1;
+        let bestCount = 0;
+        let bestTokens = noToolsTokens;
+        while (lo <= hi) {
+          const mid = Math.floor((lo + hi) / 2);
+          const candidateTokens = await this.countPromptTokens(working, currentTools.slice(0, mid));
+          if (candidateTokens <= budget) {
+            bestCount = mid;
+            bestTokens = candidateTokens;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        const offered = currentTools.length;
+        currentTools = currentTools.slice(0, bestCount);
+        promptTokens = bestTokens;
+        this.log(`Kept ${currentTools.length}/${offered} tool definition(s) to fit the ${budget} token prompt budget`);
+      }
+      trimmed = true;
     }
 
-    if (dropped) this.log(`Dropped ${dropped} oldest message(s) to fit ${nCtx} token context (prompt now ${promptTokens} tokens, budget ${budget})`);
-    // Nothing left to drop but still over budget: the latest message itself (a long prompt, or a
-    // user message with tool results merged in) is the culprit. Shrink it rather than let
-    // llama.cpp's context shift evict the system prompt mid-generation.
+    // 3. Remove image parts from newest to oldest until the text-only prompt fits.
     if (promptTokens > budget) {
-      const lastIndex = working.length - 1;
-      const original = working[lastIndex];
-      const content = typeof original?.content === 'string' ? original.content : null;
-      if (content && content.length > LlamaRnWrapper.MIN_TRUNCATED_MESSAGE_CHARS) {
-        let maxChars = Math.floor(content.length * 0.75);
-        while (promptTokens > budget && maxChars >= LlamaRnWrapper.MIN_TRUNCATED_MESSAGE_CHARS) {
-          working[lastIndex] = { ...original, content: truncateMiddle(content, maxChars) } as NativeLlamaChatMessage;
-          promptTokens = await this.countPromptTokens(working, tools);
-          maxChars = Math.floor(maxChars * 0.75);
+      for (let i = working.length - 1; i >= 0 && promptTokens > budget; i--) {
+        const original = working[i];
+        if (!Array.isArray(original.content)) continue;
+        const parts = [...original.content];
+        while (promptTokens > budget) {
+          let imageIndex = -1;
+          for (let j = parts.length - 1; j >= 0; j--) {
+            if ((parts[j] as any)?.type === 'image_url') { imageIndex = j; break; }
+          }
+          if (imageIndex === -1) break;
+          parts.splice(imageIndex, 1);
+          const content = parts.length === 1 && (parts[0] as any)?.type === 'text'
+            ? String((parts[0] as any).text ?? '')
+            : parts;
+          working[i] = { ...original, content } as NativeLlamaChatMessage;
+          trimmed = true;
+          promptTokens = await this.countPromptTokens(working, currentTools);
         }
-        this.log(`Truncated the latest message from ${content.length} to ${String(working[lastIndex].content).length} chars to fit the ${budget} token budget (prompt now ${promptTokens} tokens)`);
       }
-      if (promptTokens > budget) this.log(`Prompt is ${promptTokens} tokens which exceeds the ${budget} token budget even after trimming - relying on context shifting.`);
+      if (trimmed) this.log(`Dropped image attachment(s) to fit the ${budget} token prompt budget`);
     }
-    return { messages: working, promptTokens, dropped };
+
+    // 4. Shrink the latest message to whatever room remains.
+    if (promptTokens > budget) {
+      promptTokens = await this.shrinkMessageToBudget(working, working.length - 1, currentTools, budget, promptTokens);
+      trimmed = true;
+    }
+
+    // 5. Shrink the system prompt only if the core exchange still does not fit.
+    if (promptTokens > budget && working[0]?.role === 'system') {
+      promptTokens = await this.shrinkMessageToBudget(working, 0, currentTools, budget, promptTokens);
+      trimmed = true;
+    }
+
+    // Last resort: drop any remaining non-newest messages.
+    while (promptTokens > budget && working.length > 1) {
+      working.splice(0, 1);
+      dropped++;
+      promptTokens = await this.countPromptTokens(working, currentTools);
+    }
+
+    if (promptTokens > budget) {
+      this.log(`Prompt is ${promptTokens} tokens which cannot fit the ${budget} token budget for a ${nCtx} token context`);
+      throw new ContextWindowError();
+    }
+
+    return { messages: working, tools: currentTools, promptTokens, dropped, trimmed };
+  }
+
+  /**
+   * Binary-searches the visible length of one message's string content until the rendered prompt
+   * fits the budget. Returns the resulting token count.
+   */
+  private async shrinkMessageToBudget(
+    working: NativeLlamaChatMessage[],
+    index: number,
+    tools: any[],
+    budget: number,
+    currentTokens: number,
+  ): Promise<number> {
+    if (index < 0 || index >= working.length) return currentTokens;
+    const original = working[index];
+    if (typeof original?.content !== 'string' || !original.content.length) return currentTokens;
+
+    const content = original.content;
+    const candidateFor = (chars: number) => (chars <= 0 ? '' : truncateMiddle(content, chars));
+    let lo = 0;
+    let hi = content.length - 1;
+    let best = 0;
+    let bestTokens = currentTokens;
+
+    // First check the empty-content edge case (template overhead alone may exceed the budget).
+    working[index] = { ...original, content: '' } as NativeLlamaChatMessage;
+    const emptyTokens = await this.countPromptTokens(working, tools);
+    if (emptyTokens > budget) {
+      // Even empty content does not fit - leave it empty so the caller's next step (shrinking the
+      // system prompt) can run, and report the truthful token count.
+      this.log(`${index === 0 ? 'System prompt' : 'Latest message'} cannot fit even when empty (${emptyTokens} > ${budget})`);
+      return emptyTokens;
+    }
+
+    best = 0;
+    bestTokens = emptyTokens;
+    lo = 1;
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      working[index] = { ...original, content: candidateFor(mid) } as NativeLlamaChatMessage;
+      const tokens = await this.countPromptTokens(working, tools);
+      if (tokens <= budget) {
+        best = mid;
+        bestTokens = tokens;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+
+    working[index] = { ...original, content: candidateFor(best) } as NativeLlamaChatMessage;
+    this.log(`Trimmed ${index === 0 ? 'system prompt' : 'latest message'} from ${content.length} to ${String(working[index].content).length} chars to fit the ${budget} token budget`);
+    return bestTokens;
   }
 
   private toCompleteResponse(result: RoundResult): ICompleteResponse {
@@ -651,16 +800,8 @@ export default class LlamaRnWrapper {
     const useTools = this.supportsNativeToolCalling && availableTools.length > 0;
     if (availableTools.length && !useTools) this.log(`Model template has no tool support - ${availableTools.length} tool(s) will not be offered.`);
 
-    const tools = useTools ? availableTools : undefined;
-    const { messages: fitted, promptTokens } = await this.fitMessagesToContext(this.dropUnsupportedMedia(messages), tools);
-
-    // Ask for no more tokens than the window has left so the reply ends cleanly (stopped_limit)
-    // instead of llama.cpp shifting the KV cache and evicting the start of the prompt.
     const requestedPredict = options.nPredict ?? this.nPredict;
-    const room = this.contextLength - promptTokens - LlamaRnWrapper.CONTEXT_SAFETY_MARGIN;
-    const nPredict = Math.max(LlamaRnWrapper.MIN_N_PREDICT, Math.min(requestedPredict, room));
-    const cappedByContext = nPredict < requestedPredict;
-    if (cappedByContext) this.log(`Reply capped at ${nPredict} tokens - prompt uses ${promptTokens} of the ${this.contextLength} token window`);
+    const sourceMessages = this.dropUnsupportedMedia(messages);
 
     // The user may have stopped while the model was loading or the prompt was being fitted -
     // never start generating in that case. Once generating, an abort interrupts the native loop.
@@ -678,20 +819,67 @@ export default class LlamaRnWrapper {
 
     this.isGenerating = true;
     try {
-      const result = await this.context.completion(
-        {
-          messages: fitted as any,
-          n_predict: nPredict,
-          stop: [...stops],
-          jinja: this.context.isJinjaSupported(),
-          // Keep <think> blocks inline - the chat UI already extracts them into the thought chain.
-          reasoning_format: 'none',
-          ...(useTools ? { tools, tool_choice: 'auto' } : {}),
-          ...this.completionParams,
-        },
-        onToken,
-      );
-      return { ...result, cappedByContext, promptTokens };
+      // A native context rejection despite our own token count is retried once with a much smaller
+      // budget and no optional tools. Never surface the native string as a chat reply.
+      let budgetOverride: number | undefined;
+      let allowTools = useTools;
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const fitted = await this.fitMessagesToContext(
+          sourceMessages,
+          allowTools ? availableTools : [],
+          { promptBudgetOverride: budgetOverride },
+        );
+        const { messages: fittedMessages, promptTokens } = fitted;
+        const tools = fitted.tools;
+
+        // Ask for no more tokens than the window has left so the reply ends cleanly (stopped_limit)
+        // instead of llama.cpp shifting the KV cache and evicting the start of the prompt.
+        const room = this.contextLength - promptTokens - LlamaRnWrapper.CONTEXT_SAFETY_MARGIN;
+        if (room <= 0) throw new ContextWindowError();
+        const nPredict = Math.max(1, Math.min(requestedPredict, room));
+        const cappedByContext = nPredict < requestedPredict;
+        if (cappedByContext) this.log(`Reply capped at ${nPredict} tokens - prompt uses ${promptTokens} of the ${this.contextLength} token window`);
+
+        let emittedToken = false;
+        const guardedOnToken = onToken
+          ? (data: TokenData) => {
+              emittedToken = true;
+              onToken(data);
+            }
+          : undefined;
+
+        try {
+          const result = await this.context.completion(
+            {
+              messages: fittedMessages as any,
+              n_predict: nPredict,
+              stop: [...stops],
+              jinja: this.context.isJinjaSupported(),
+              // Keep thinking blocks inline - the chat UI already extracts them into the thought chain.
+              reasoning_format: 'none',
+              ...(tools.length ? { tools, tool_choice: 'auto' } : {}),
+              ...this.completionParams,
+            },
+            guardedOnToken,
+          );
+          return { ...result, cappedByContext, promptTokens };
+        } catch (error) {
+          if (attempt === 0 && !emittedToken && isContextLimitError(error)) {
+            this.log('Native completion rejected the prompt as too large - retrying once with a compact prompt');
+            budgetOverride = Math.max(
+              LlamaRnWrapper.MIN_N_PREDICT,
+              Math.floor(Math.min(promptTokens, this.promptBudget) * 0.7),
+            );
+            allowTools = false;
+            continue;
+          }
+          if (isContextLimitError(error)) throw new ContextWindowError();
+          throw error;
+        }
+      }
+
+      throw new ContextWindowError();
     } finally {
       if (stopTimer) clearInterval(stopTimer);
       this.isGenerating = false;

@@ -139,13 +139,15 @@
         </intent-filter>
 
         <!--
-          anythingllm:// deep links (eg. Hugging Face "Use this model" -> anythingllm://pull-hf?repo=...&file=...).
-          Same scheme as AnythingLLM Desktop. Handled in JS by src/utils/DeepLinks.
+          prime:// deep links (eg. Hugging Face "Use this model" -> prime://pull-hf?repo=...&file=...).
+          The legacy anythingllm:// scheme remains as an alias so existing QR codes and links keep working.
+          Handled in JS by src/utils/DeepLinks.
         -->
         <intent-filter>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="prime" />
             <data android:scheme="anythingllm" />
         </intent-filter>
 
@@ -174,7 +176,7 @@
       </activity>
 
       <!--
-        Quick Actions: "Ask with AnythingLLM" in the text-selection toolbar of other apps - edit or
+        Quick Actions: "Ask with Prime" in the text-selection toolbar of other apps - edit or
         summarize the selected text; a result is copied for the user to paste over the selection.
         A translucent card over the calling app, in its own task so the main app is not brought forward.
         See quickcontext/QuickContextActivity.kt and src/quickContext.
@@ -197,7 +199,7 @@
       </activity>
 
       <!--
-        Digital assistant: AnythingLLM as the device's default assistant app (the slot Gemini holds), opened
+        Digital assistant: Prime as the device's default assistant app (the slot Gemini holds), opened
         with the assist gesture over any app. The system binds the service while the user has picked us in
         Settings > Default apps > Digital assistant app; the session launches the overlay activity and hands
         it the screenshot of the app underneath. Every assistant must also provide a speech recognizer, which

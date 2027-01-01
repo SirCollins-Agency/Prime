@@ -4,7 +4,7 @@ import slugify from 'slugify';
 import { Q, Model, Relation } from '@nozbe/watermelondb';
 import { generateUUID } from '@/utils/constants';
 import Workspace, { type WorkspaceType } from './Workspace';
-import AnythingLLMExternal from '@/utils/AnythingLLMExternal';
+import PrimeExternal from '@/utils/PrimeExternal';
 import { showToast } from '@/utils/Notification';
 import uiStore from '@/store/UIStore';
 import truncate from 'truncate';
@@ -104,7 +104,7 @@ export default class WorkspaceThread extends Model {
       remoteServerReachable: async (): Promise<boolean> => {
         if (!isRemote || !remoteConfig) return false;
         try {
-          const external = new AnythingLLMExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
+          const external = new PrimeExternal(remoteConfig.connectionUrl, remoteConfig.deviceToken);
           const response = await external.tokenIsApproved();
           return response;
         } catch (error) {
@@ -164,7 +164,7 @@ export default class WorkspaceThread extends Model {
     // If the parent workspace is remote, create the thread in the remote workspace as well
     // If the remote instance is not reachable then we will throw an error to keep the threads from being out of sync
     if (parentWorkspace?.isRemote) {
-      const externalModule = new AnythingLLMExternal(parentWorkspace.remoteConfig.connectionUrl, parentWorkspace.remoteConfig.deviceToken);
+      const externalModule = new PrimeExternal(parentWorkspace.remoteConfig.connectionUrl, parentWorkspace.remoteConfig.deviceToken);
       const parentWorkspaceSlug = parentWorkspace.remoteConfig.slug;
       const { thread: fkThread } = await externalModule.sendCommand('new-thread', { workspaceSlug: parentWorkspaceSlug });
       this.log('Created thread in remote workspace', { fkThread });
@@ -209,7 +209,7 @@ export default class WorkspaceThread extends Model {
   static async linkRemote(thread: WorkspaceThreadType): Promise<string> {
     if (thread.remoteConfig.slug) return thread.remoteConfig.slug;
 
-    const external = new AnythingLLMExternal(thread.remoteConfig.connectionUrl, thread.remoteConfig.deviceToken);
+    const external = new PrimeExternal(thread.remoteConfig.connectionUrl, thread.remoteConfig.deviceToken);
     const { thread: fkThread } = await external.sendCommand('new-thread', { workspaceSlug: thread.remoteConfig.wsSlug });
     if (!fkThread?.slug) throw new Error(i18n.t('misc.remote_thread_create_failed'));
 

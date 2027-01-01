@@ -102,28 +102,28 @@
     },
     "special_tools": {
       "title": "Speciale hulpmiddelen",
-      "ask_with_anythingllm": "\"Vragen aan AnythingLLM\"",
+      "ask_with_prime": "\"Vragen aan Prime\"",
       "page_title": "Speciale hulpmiddelen",
-      "added_toast": "Vragen aan AnythingLLM toegevoegd aan tekstselectiemenu's",
-      "removed_toast": "Vragen aan AnythingLLM verwijderd uit tekstselectiemenu's",
+      "added_toast": "Vragen aan Prime toegevoegd aan tekstselectiemenu's",
+      "removed_toast": "Vragen aan Prime verwijderd uit tekstselectiemenu's",
       "context_awareness": "Contextbewustzijn",
-      "ask_with_anythingllm_toggle": "Vragen aan AnythingLLM",
+      "ask_with_prime_toggle": "Vragen aan Prime",
       "android_only": "Alleen Android",
-      "description_available": "Voegt \"Vragen aan AnythingLLM\" toe aan het menu dat verschijnt wanneer je tekst selecteert in een app. Gebruik het om wat je schrijft op te polijsten, in te korten of te corrigeren, of om wat je leest samen te vatten, uit te leggen en te onderzoeken - met welk model je hier hebt geselecteerd.",
-      "description_unavailable": "Op Android kan AnythingLLM verschijnen in het menu dat wordt weergegeven wanneer je tekst selecteert in een app, om het met je gekozen model te bewerken of samen te vatten. iOS biedt apps deze hook niet.",
+      "description_available": "Voegt \"Vragen aan Prime\" toe aan het menu dat verschijnt wanneer je tekst selecteert in een app. Gebruik het om wat je schrijft op te polijsten, in te korten of te corrigeren, of om wat je leest samen te vatten, uit te leggen en te onderzoeken - met welk model je hier hebt geselecteerd.",
+      "description_unavailable": "Op Android kan Prime verschijnen in het menu dat wordt weergegeven wanneer je tekst selecteert in een app, om het met je gekozen model te bewerken of samen te vatten. iOS biedt apps deze hook niet.",
       "assistant": "Apparaatassistent"
     },
     "assistant": {
       "page_title": "Assistent",
       "status_title": "Standaardassistent",
-      "status_on": "AnythingLLM is uw standaard assistent",
-      "status_off": "AnythingLLM is geen standaardassistent",
+      "status_on": "Prime is uw standaard assistent",
+      "status_off": "Prime is geen standaardassistent",
       "set_up": "Instellen",
       "change": "Wijzigen",
-      "setup_steps": "In de Android instellingen, tik op \"Standaard digitale assistent app\" en kies AnythingLLM. De pagina bevindt zich soms onder Apps > Standaard apps. Ga terug wanneer je klaar bent.",
-      "description": "Open AnythingLLM met de assistentfunctie van je telefoon (meestal door lang op de startknop of de navigatiebalk te drukken) en vraag met het model dat je hebt geselecteerd, of het op je apparaat of op je eigen server draait. Dit vervangt Gemini. Je kunt op elk moment terugkeren naar dezelfde instelling in Android.",
-      "description_unavailable": "Op Android kan AnythingLLM je telefoonassistent zijn, in plaats van Gemini, die via elke app geopend kan worden met een specifieke handeling. iOS zorgt ervoor dat apps Siri niet kunnen vervangen.",
-      "description_no_role": "Dit apparaat houdt zijn eigen ingebouwde assistent en laat niet toe dat andere apps die vervangen, dus AnythingLLM kan hier niet worden geopend met het assistentgebaar.",
+      "setup_steps": "In de Android instellingen, tik op \"Standaard digitale assistent app\" en kies Prime. De pagina bevindt zich soms onder Apps > Standaard apps. Ga terug wanneer je klaar bent.",
+      "description": "Open Prime met de assistentfunctie van je telefoon (meestal door lang op de startknop of de navigatiebalk te drukken) en vraag met het model dat je hebt geselecteerd, of het op je apparaat of op je eigen server draait. Dit vervangt Gemini. Je kunt op elk moment terugkeren naar dezelfde instelling in Android.",
+      "description_unavailable": "Op Android kan Prime je telefoonassistent zijn, in plaats van Gemini, die via elke app geopend kan worden met een specifieke handeling. iOS zorgt ervoor dat apps Siri niet kunnen vervangen.",
+      "description_no_role": "Dit apparaat houdt zijn eigen ingebouwde assistent en laat niet toe dat andere apps die vervangen, dus Prime kan hier niet worden geopend met het assistentgebaar.",
       "not_supported": "Niet ondersteund op dit apparaat",
       "need_help": "Heb je hulp nodig bij de installatie?",
       "circle_to_search_note": "Als lang drukken op de startknop in plaats daarvan Circle to Search opent, zet Circle to Search dan uit via Android-instellingen > Display > Navigatiebalk. Zolang het aan staat, geeft Android dat gebaar altijd aan Google, welke assistent je ook kiest.",
@@ -186,13 +186,13 @@
       "privacy": "Privacybeleid"
     },
     "reset": {
-      "title": "AnythingLLM opnieuw instellen",
-      "confirm_message": "Weet je zeker dat je AnythingLLM opnieuw wilt instellen? Dit zal al je werkruimten, chats, geïnstalleerde modellen en voorkeuren verwijderen.",
+      "title": "Prime opnieuw instellen",
+      "confirm_message": "Weet je zeker dat je Prime opnieuw wilt instellen? Dit zal al je werkruimten, chats, geïnstalleerde modellen en voorkeuren verwijderen.",
       "confirm_button": "Ja, alles opnieuw instellen"
     },
     "update_failed": "Kon de instelling niet bijwerken",
     "version": {
-      "about": "Over AnythingLLM",
+      "about": "Over Prime",
       "update_available_title": "Update beschikbaar",
       "update_available_message": "Versie {{version}} is beschikbaar. Werk alstublieft bij naar de nieuwste versie.",
       "go_to_app_store": "Ga naar app store"
@@ -202,7 +202,7 @@
       "disabled_toast": "Anonieme telemetrie uitgeschakeld",
       "usage_data": "Gebruiksgegevens",
       "share_toggle": "Anonieme telemetrie delen",
-      "description_events": "AnythingLLM verzendt een klein aantal anonieme gebeurtenissen, zoals \"een chat werd voltooid\" of \"een hulpmiddel werd gebruikt\", zodat we kunnen zien welke functies belangrijk zijn en waar dingen kapot gaan.",
+      "description_events": "Prime verzendt een klein aantal anonieme gebeurtenissen, zoals \"een chat werd voltooid\" of \"een hulpmiddel werd gebruikt\", zodat we kunnen zien welke functies belangrijk zijn en waar dingen kapot gaan.",
       "description_privacy": "Dit omvat nooit je chats, documenten, prompts of iets specifieks over hoe je de app gebruikt. Er is geen account en niets wat jou identificeert.",
       "description_opt_out": "Als je dit aanzet, help je ons een betere applicatie te bouwen. Je kunt het op elk moment uitschakelen en er zal niets meer worden verzonden."
     },
@@ -370,7 +370,7 @@
       "all_day": "Hele dag",
       "open_failed": "Kon de kalender-app niet openen",
       "saved": "Toegevoegd aan uw agenda",
-      "permission_denied": "Geef toegang tot de agenda voor AnythingLLM in de instellingen om evenementen toe te voegen.",
+      "permission_denied": "Geef toegang tot de agenda voor Prime in de instellingen om evenementen toe te voegen.",
       "add_with": "Toevoegen",
       "save_ics": "Opslaan als .ics bestand",
       "save_failed": "Kon het evenementbestand niet opslaan.",
@@ -465,7 +465,9 @@
       "model_busy": "Het model is momenteel bezig met een andere chat. Probeer het opnieuw als het klaar is.",
       "timed_out": "Het verzoek is verlopen voordat een respons werd ontvangen. De verbinding kan verloren zijn.",
       "show_more": "Meer zien",
-      "show_less": "Minder weergeven"
+      "show_less": "Minder weergeven",
+      "context_limit_title": "Message does not fit the context window",
+      "context_limit": "This message could not fit inside the model's context window. Try a shorter message, lower the attachments or enabled tools, increase the context length in Settings > Model preferences, or switch to a model/setup with a larger context window."
     },
     "status": {
       "recalling_notes": "Werkruimteopmerkingen oproepen"
@@ -514,8 +516,8 @@
     },
     "could_not_start": "Kon Snelle acties niet starten",
     "dismiss": "Sluiten",
-    "setup_needed": "Maak AnythingLLM af om het in het selectiemenu te gebruiken.",
-    "open_anythingllm": "Open AnythingLLM",
+    "setup_needed": "Maak Prime af om het in het selectiemenu te gebruiken.",
+    "open_prime": "Open Prime",
     "select_model": "Selecteer hierboven een model om aan de slag te gaan.",
     "copied_paste": "Gekopieerd - plak het over je selectie",
     "copy_and_close": "Kopiëren en sluiten",
@@ -530,10 +532,10 @@
   "assistant": {
     "could_not_start": "Kon de assistent niet starten",
     "dismiss": "Sluiten",
-    "setup_needed": "Voltooi het instellen van AnythingLLM zodat je het kunt gebruiken als assistent.",
-    "open_anythingllm": "Open AnythingLLM",
+    "setup_needed": "Voltooi het instellen van Prime zodat je het kunt gebruiken als assistent.",
+    "open_prime": "Open Prime",
     "select_model": "Kies een model hierboven om te beginnen.",
-    "placeholder": "Vraag AnythingLLM",
+    "placeholder": "Vraag Prime",
     "placeholder_followup": "Stel een vervolgvraag…",
     "listening": "Luisteren…",
     "share_screen": "Scherm delen",
@@ -561,8 +563,8 @@
       "details_copied": "Foutgegevens gekopieerd",
       "report_github": "Rapporteer op GitHub",
       "something_went_wrong": "Er is iets misgegaan",
-      "reported_automatically": "Deze fout werd automatisch gerapporteerd aan Mintplex Labs.",
-      "telemetry_disabled": "Je hebt telemetrie uitgeschakeld, dus we hebben deze fout niet automatisch gerapporteerd aan Mintplex Labs. Je moet in plaats daarvan een GitHub-probleem openen.",
+      "reported_automatically": "Deze fout werd automatisch gerapporteerd aan Prime.",
+      "telemetry_disabled": "Je hebt telemetrie uitgeschakeld, dus we hebben deze fout niet automatisch gerapporteerd aan Prime. Je moet in plaats daarvan een GitHub-probleem openen.",
       "go_home": "Ga naar startpagina",
       "message_failed": "Dit bericht kon niet worden weergegeven vanwege een fout.",
       "hide_details": "Verberg foutgegevens",
@@ -573,19 +575,19 @@
     "play_video": "Video afspelen",
     "pause_video": "Video onderbreken",
     "whats_new": "Wat is nieuw",
-    "tour_title": "Wat AnythingLLM kan doen",
+    "tour_title": "Wat Prime kan doen",
     "device_assistant": {
       "title": "Vervang Gemini met jouw eigen AI",
-      "body": "Maak AnythingLLM je persoonlijke assistent en open het vanuit elke app met dezelfde beweging als je gebruikt voor Gemini. Stel vragen over wat er op het scherm staat – het antwoord komt van het model dat je hebt gekozen.",
+      "body": "Maak Prime je persoonlijke assistent en open het vanuit elke app met dezelfde beweging als je gebruikt voor Gemini. Stel vragen over wat er op het scherm staat – het antwoord komt van het model dat je hebt gekozen.",
       "cta": "Apparaatassistent instellen"
     },
     "quick_actions": {
-      "title": "Vragen aan AnythingLLM overal",
-      "body": "Selecteer tekst in een app en tik op \"Vragen aan AnythingLLM\" om het met je model op te polijsten, in te korten, samen te vatten of uit te leggen. Zet het op elk moment uit onder Instellingen > Speciale hulpmiddelen."
+      "title": "Vragen aan Prime overal",
+      "body": "Selecteer tekst in een app en tik op \"Vragen aan Prime\" om het met je model op te polijsten, in te korten, samen te vatten of uit te leggen. Zet het op elk moment uit onder Instellingen > Speciale hulpmiddelen."
     },
     "share_sheet": {
       "title": "Deel alles in een chat",
-      "body": "Stuur foto's, documenten en links van elke app rechtstreeks naar AnythingLLM. Ze belanden in een nieuw draadje, bijgevoegd en klaar om over te vragen."
+      "body": "Stuur foto's, documenten en links van elke app rechtstreeks naar Prime. Ze belanden in een nieuw draadje, bijgevoegd en klaar om over te vragen."
     },
     "scheduled_jobs": {
       "title": "Geplande taken",
@@ -608,13 +610,13 @@
     },
     "location": {
       "downloads": "Downloads",
-      "ios_exports": "Bestanden > Op mijn iPhone > AnythingLLM > Exports",
+      "ios_exports": "Bestanden > Op mijn iPhone > Prime > Exports",
       "open_downloads": "Openen in Downloads",
       "open_files": "Openen in Bestanden"
     },
     "storage_permission": {
       "title": "Opslaan naar Downloads",
-      "message": "AnythingLLM heeft opslagtoegang nodig om het bestand naar je Downloads-map op te slaan."
+      "message": "Prime heeft opslagtoegang nodig om het bestand naar je Downloads-map op te slaan."
     },
     "export": {
       "text_label": "Tekst",
@@ -693,7 +695,7 @@
     "calendar_event_reading": {
       "name": "Agenda lezen",
       "description": "Gebruik de assistent om je agendagebeurtenissen te lezen.",
-      "permission_denied": "Toegang tot de agenda is niet mogelijk. Schakel dit in voor AnythingLLM in de instellingen van je telefoon om je agenda te bekijken.",
+      "permission_denied": "Toegang tot de agenda is niet mogelijk. Schakel dit in voor Prime in de instellingen van je telefoon om je agenda te bekijken.",
       "status_date": "Je agenda lezen voor {{date}}",
       "status_today": "Je agenda lezen voor vandaag",
       "status_tomorrow": "Je agenda lezen voor morgen",
@@ -753,7 +755,7 @@
       "name": "Waarschuwingen en herinneringen",
       "description": "Stel alarmen en timers in je klok-app in, nadat je ze hebt goedgekeurd. Herinneringen die meer dan een dag vooruit liggen, worden aan je agenda toegevoegd.",
       "default_label": "Herinnering",
-      "calendar_notes": "Herinnering ingesteld vanaf AnythingLLM",
+      "calendar_notes": "Herinnering ingesteld vanaf Prime",
       "status_asking": "Vraag om een herinnering \"{{label}}\"",
       "approval_alarm": "Stel een herinnering in op {{label}} voor {{when}}?",
       "approval_timer": "Start een {{duration}} timer {{label}}? Het eindt op {{when}}.",
@@ -887,7 +889,7 @@
       "delete_title": "Herinnering verwijderen?",
       "enable": "Herinneringen inschakelen",
       "enable_description": "Sta het injecteren van feiten over je of deze werkruimte toe.",
-      "remote_notice": "Deze werkruimte wordt beantwoord door je AnythingLLM-server, dus herinneringen worden niet in zijn chats gebruikt. Globale herinneringen zijn nog steeds van toepassing op je apparaat- en cloudwerkruimten.",
+      "remote_notice": "Deze werkruimte wordt beantwoord door je Prime-server, dus herinneringen worden niet in zijn chats gebruikt. Globale herinneringen zijn nog steeds van toepassing op je apparaat- en cloudwerkruimten.",
       "edit_memory": "Herinnering bewerken",
       "new_memory": "Nieuwe herinnering",
       "delete_memory": "Herinnering verwijderen"
@@ -982,7 +984,7 @@
     },
     "sections": {
       "found_on_device": "Op dit apparaat gevonden",
-      "added_from_hf": "Toegevoegd van Hugging Face",
+      "added_from_hf": "Added by you",
       "other": "Overige"
     },
     "vector_storage": {
@@ -998,7 +1000,7 @@
     },
     "speech_to_text": {
       "permission_title": "Microfontoegang",
-      "permission_message": "AnythingLLM heeft microfontoegang nodig om je spraak in een prompt om te zetten.",
+      "permission_message": "Prime heeft microfontoegang nodig om je spraak in een prompt om te zetten.",
       "permission_required_title": "Microfontoegang vereist",
       "permission_required_message": "Schakel microfontoegang in je apparaatinstellingen in om spraak-naar-tekst te gebruiken.",
       "language_unavailable": "Spraakherkenning is op dit apparaat niet beschikbaar in {{language}}. Kies een andere taal in Instellingen > Taal voor spraakherkenning.",
@@ -1016,7 +1018,7 @@
       "attach": "Bijvoegen",
       "create_failed": "Kon document voor bijlage niet maken",
       "camera_permission_title": "Cameratoegang",
-      "camera_permission_message": "AnythingLLM heeft cameratoegang nodig om een foto voor je prompt te maken.",
+      "camera_permission_message": "Prime heeft cameratoegang nodig om een foto voor je prompt te maken.",
       "max_reached_one": "Je kunt per prompt tot {{count}} item bijvoegen",
       "max_reached_other": "Je kunt per prompt tot {{count}} items bijvoegen",
       "camera_permission_required": "Cameramachtiging is vereist om een foto te maken",
@@ -1041,7 +1043,7 @@
     },
     "low_memory": {
       "title": "Weinig geheugen",
-      "advice": "Als het geheugen vol raakt, kan je telefoon AnythingLLM halverwege een antwoord sluiten om geheugen vrij te maken, wat op een crash lijkt. Sluit andere apps of schakel over op een externe modelverbinding voor betrouwbaardere antwoorden.",
+      "advice": "Als het geheugen vol raakt, kan je telefoon Prime halverwege een antwoord sluiten om geheugen vrij te maken, wat op een crash lijkt. Sluit andere apps of schakel over op een externe modelverbinding voor betrouwbaardere antwoorden.",
       "free": "Vrij",
       "total": "Totaal",
       "model_loaded": "Model (geladen)",
@@ -1098,7 +1100,32 @@
       "reranking": "Resultaten opnieuw rangschikken",
       "reading_documents_one": "{{count}} bijgevoegd document lezen",
       "reading_documents_other": "{{count}} bijgevoegde documenten lezen"
-    }
+    },
+    "local_model_description": "Stored on this device",
+    "local_provider": "This device",
+    "local_import": {
+      "title": "Import a model from this device",
+      "hint": "Pick any .gguf file from Files, Downloads, storage cards or cloud providers.",
+      "importing_title": "Importing model",
+      "importing_message": "Copying the selected GGUF into Prime's private model storage. Keep the app open until it finishes.",
+      "cancel": "Cancel import",
+      "failed_title": "Import failed",
+      "failed": "The model could not be imported. Check that the file is readable and there is enough free storage.",
+      "invalid_file": "The selected file is not a valid GGUF model.",
+      "unsupported": "Importing local models is not available on this device.",
+      "not_enough_space": "Not enough free storage to import this model.",
+      "cancelled": "Import cancelled."
+    },
+    "direct_url": {
+      "title": "Add a model from a URL",
+      "hint": "Paste a direct link to any .gguf file to download and install it.",
+      "description": "The link must point directly to a .gguf file. The download can be paused, resumed and cancelled from the model list.",
+      "placeholder": "https://example.com/model-Q4_K_M.gguf",
+      "invalid_url": "Enter a valid http or https link.",
+      "invalid_file": "The link must point to a .gguf file.",
+      "failed": "Het model kon niet worden toegevoegd. Controleer de link en probeer het opnieuw."
+    },
+    "url_model_description": "Toegevoegd via een directe link ({{host}})."
   },
   "providers": {
     "descriptions": {
@@ -1145,7 +1172,7 @@
       "plan_hint": "Vereist een ChatGPT Plus- of Pro-abonnement. Gebruik telt mee voor de limieten van je abonnement.",
       "experimental_note": "Experimenteel: de ondersteuning van OpenAI voor het gebruik van je ChatGPT-abonnement in andere apps is nog in preview en kan veranderen of stoppen met werken.",
       "notice_title": "Gebruik je ChatGPT-abonnement",
-      "notice_body": "In aanmerking komende AI-verzoeken in AnythingLLM gebruiken je ChatGPT-abonnement. Je kunt het gebruik altijd beheren in je ChatGPT-instellingen.",
+      "notice_body": "In aanmerking komende AI-verzoeken in Prime gebruiken je ChatGPT-abonnement. Je kunt het gebruik altijd beheren in je ChatGPT-instellingen.",
       "notice_confirm": "Begrepen",
       "signed_in_as": "Ingelogd als {{email}}",
       "your_account": "je ChatGPT-account",
@@ -1157,7 +1184,7 @@
       "denied": "De verbinding met ChatGPT werd niet toegestaan. Als ChatGPT aangaf dat een vereiste machtiging niet beschikbaar is, kan je abonnement hier niet worden gebruikt - inloggen met ChatGPT vereist een Plus- of Pro-abonnement.",
       "errors": {
         "not_eligible": "Je ChatGPT-account kan hier niet worden gebruikt. Inloggen met ChatGPT vereist een Plus- of Pro-abonnement.",
-        "usage_limit": "Je hebt de gebruikslimiet voor AnythingLLM op je ChatGPT-abonnement bereikt. Beheer het gebruik via {{url}}",
+        "usage_limit": "Je hebt de gebruikslimiet voor Prime op je ChatGPT-abonnement bereikt. Beheer het gebruik via {{url}}",
         "usage_unavailable": "Gebruik van het ChatGPT-abonnement is tijdelijk niet beschikbaar. Probeer het zo opnieuw.",
         "unsupported": "Dit verzoek gebruikt een functie die niet beschikbaar is met je ChatGPT-abonnement."
       }
@@ -1190,6 +1217,8 @@
     "cancel_download_message": "{{model}} stopt met het downloaden en het gedeeltelijk gedownloade bestand wordt verwijderd.",
     "keep_downloading": "Doorgaan met downloaden",
     "cancel_download": "Download annuleren",
+    "pause_download": "Download pauzeren",
+    "resume_download": "Download hervatten",
     "notification_complete_title": "Download voltooid",
     "notification_complete_body": "{{model}} gedownload",
     "download_failed_title": "Download mislukt",
@@ -1199,7 +1228,9 @@
     "storage_low": "Opslag laag! Model {{modelSize}} > {{freeSpace}} vrij",
     "storage_check_failed": "Opslagcontrole mislukt",
     "setup_failed_title": "Download-setup mislukt",
-    "setup_failed_message": "Kon HF-modeldownload niet instellen: {{error}}"
+    "setup_failed_message": "Kon HF-modeldownload niet instellen: {{error}}",
+    "data_usage_model_unknown_size": "We raden aan een Wi-Fi-verbinding te gebruiken om het model te downloaden omdat de grootte onbekend is.",
+    "download_model_message_unknown_size": "Dit zal het model naar je apparaat downloaden. De exacte grootte is onbekend."
   },
   "onboarding": {
     "welcome": {
@@ -1228,7 +1259,7 @@
       "url_must_be_gguf": "De url moet eindigen met .gguf"
     },
     "survey": {
-      "title": "Waarmee kan AnythingLLM je helpen?",
+      "title": "Waarmee kan Prime je helpen?",
       "description": "Selecteer degene die het meest op jou van toepassing is.",
       "options": {
         "productivity": "Productiviteit verhogen",
@@ -1240,14 +1271,14 @@
     },
     "data_handling": {
       "title": "Gegevensverwerking & Privacy",
-      "description": "Met AnythingLLM wordt alle chat, documenten en andere gegevens op je apparaat verwerkt en opgeslagen.",
+      "description": "Met Prime wordt alle chat, documenten en andere gegevens op je apparaat verwerkt en opgeslagen.",
       "local_chats_title": "Volledig lokale chats",
       "local_chats_description": "Alle chats worden op je apparaat opgeslagen.",
       "embedding_title": "Document inbedding",
       "embedding_description": "Alle documenten en verwerking worden op je apparaat gedaan.",
       "agents_title": "AI-agenten",
       "agents_description": "Alle agenten worden op je apparaat uitgevoerd en gebruiken het internet alleen wanneer nodig (bijv. webzoeken)",
-      "experience": "Ervaar AnythingLLM",
+      "experience": "Ervaar Prime",
       "setting_up": "Je eerste werkruimte instellen",
       "default_workspace_name": "Mijn werkruimte"
     }
@@ -1315,8 +1346,8 @@
     }
   },
   "connect": {
-    "title": "Verbind met AnythingLLM",
-    "scan_description": "Scan de QR-code voor je AnythingLLM-instantie of -client om de gegevens ervan met dit mobiele apparaat te synchroniseren voor AI onderweg!",
+    "title": "Verbind met Prime",
+    "scan_description": "Scan de QR-code voor je Prime-instantie of -client om de gegevens ervan met dit mobiele apparaat te synchroniseren voor AI onderweg!",
     "previous_connections": "Vorige verbindingen",
     "verify": {
       "title": "Verbinding verifiëren",
@@ -1324,14 +1355,14 @@
       "registering": "Je apparaat registreren...",
       "few_seconds": "Dit kan enkele seconden duren...",
       "awaiting_approval": "Wachten op goedkeuring...",
-      "approve_in_app": "Keur het apparaat alstublieft goed in de AnythingLLM-applicatie...",
+      "approve_in_app": "Keur het apparaat alstublieft goed in de Prime-applicatie...",
       "collecting_data": "Instantiegegevens verzamelen...",
       "register_failed": "Kon apparaat niet registreren. Probeer het opnieuw.",
       "register_failed_reason": "Kon apparaat niet registreren: {{reason}}",
       "approval_failed": "Kon apparaat niet registreren of goedkeuren. Probeer het opnieuw."
     },
     "import": {
-      "connection_expired": "Je bestaande verbinding met AnythingLLM Desktop is verlopen.",
+      "connection_expired": "Je bestaande verbinding met Prime Desktop is verlopen.",
       "refresh_failed": "Kon werkruimten niet vernieuwen",
       "go_home": "Ga terug naar startpagina",
       "thread_count_one": "{{formatted}} draadje",
@@ -1344,10 +1375,10 @@
       "sync_workspace_failed": "Kon werkruimte {{name}} niet synchroniseren",
       "sync_workspace_too_large": "De werkruimte {{name}} heeft te veel chats om naar dit apparaat te synchroniseren.",
       "workspaces": "Werkruimtes",
-      "platform_desktop": "AnythingLLM Desktop",
-      "platform_server": "AnythingLLM Server",
+      "platform_desktop": "Prime Desktop",
+      "platform_server": "Prime Server",
       "empty_title": "Geen werkruimtes gevonden",
-      "empty_body": "Maak een werkruimte aan in AnythingLLM, en veeg omlaag om te vernieuwen.",
+      "empty_body": "Maak een werkruimte aan in Prime, en veeg omlaag om te vernieuwen.",
       "sync_explainer": "Synchroniseren kopieert de threads en chats van een werkruimte naar dit apparaat. Het opnieuw synchroniseren vervangt die kopie. Chats in de standaard thread worden niet gesynchroniseerd."
     }
   },
@@ -1544,13 +1575,13 @@
     "channels": {
       "download_progress": "Download voortgang",
       "chat_replies": "Chat-antwoorden",
-      "chat_replies_description": "Waarschuwingen wanneer een antwoord wordt voltooid terwijl AnythingLLM op de achtergrond staat",
+      "chat_replies_description": "Waarschuwingen wanneer een antwoord wordt voltooid terwijl Prime op de achtergrond staat",
       "scheduled_jobs": "Geplande taken",
       "scheduled_jobs_description": "Waarschuwingen wanneer een geplande taak klaar is met draaien"
     },
     "blocked_nudge": {
       "title": "Ontvang berichten wanneer antwoorden klaar zijn",
-      "message": "Meldingen zijn uitgeschakeld voor AnythingLLM. Zet ze aan om een zoem te krijgen wanneer een antwoord wordt voltooid terwijl je telefoon vergrendeld is.",
+      "message": "Meldingen zijn uitgeschakeld voor Prime. Zet ze aan om een zoem te krijgen wanneer een antwoord wordt voltooid terwijl je telefoon vergrendeld is.",
       "not_now": "Nu niet",
       "open_settings": "Open instellingen"
     },
@@ -1568,18 +1599,18 @@
     }
   },
   "home": {
-    "welcome_title": "Welkom bij AnythingLLM",
+    "welcome_title": "Welkom bij Prime",
     "get_started": "Begin met het maken van een nieuwe werkruimte.",
     "create_workspace": "Werkruimte maken",
     "default_workspace_name": "Mijn werkruimte"
   },
   "share": {
-    "unsupported_content": "Alleen bestanden, afbeeldingen en links kunnen naar AnythingLLM worden gedeeld",
-    "finish_onboarding": "Maak AnythingLLM klaar voordat je er iets naar deelt",
+    "unsupported_content": "Alleen bestanden, afbeeldingen en links kunnen naar Prime worden gedeeld",
+    "finish_onboarding": "Maak Prime klaar voordat je er iets naar deelt",
     "open_failed": "Kon de gedeelde inhoud niet openen"
   },
   "deep_links": {
-    "finish_onboarding": "Maak AnythingLLM klaar voordat je links ernaartoe opent",
+    "finish_onboarding": "Maak Prime klaar voordat je links ernaartoe opent",
     "connect_title": null,
     "connect_message": null,
     "connect_confirm": null,

@@ -1,11 +1,12 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, Image, StyleProp, ViewStyle } from 'react-native';
-import { Cube } from 'phosphor-react-native';
+import { Cube, Pause, Play } from 'phosphor-react-native';
 import MODEL_CARDS from '@/utils/models/defaults';
 import { DownloadSurface, DownloadStatus } from '@/components/DownloadSurface';
 import { MemoryFitBadge, RecommendedBadge, recommendedColors } from '@/components/ModelCard/FitBadges';
 import type { MemoryFit } from '@/utils/models/memoryFit';
 import usePalette, { useIsLightMode } from '@/hooks/usePalette';
+import { useTranslation } from 'react-i18next';
 
 interface ModelCardProps {
   model: any;
@@ -16,6 +17,11 @@ interface ModelCardProps {
   onSelect: () => void;
   /** Tapping a card that is downloading cancels it (the handler confirms first). */
   onCancelDownload?: () => void;
+  /** True while the in-flight download is paused (Android WorkManager). */
+  isPaused?: boolean;
+  /** Pause/resume callbacks are only supplied where resumable downloads are supported. */
+  onPauseDownload?: () => void;
+  onResumeDownload?: () => void;
   containerStyle?: StyleProp<ViewStyle>;
   /** Device-memory verdict for this preset, see `useModelFit`. null/undefined shows no badge. */
   memoryFit?: MemoryFit | null;
@@ -31,12 +37,16 @@ export default function ModelCard({
   downloadProgress,
   onSelect,
   onCancelDownload,
+  isPaused = false,
+  onPauseDownload,
+  onResumeDownload,
   containerStyle = {},
   memoryFit = null,
   isRecommended = false,
 }: ModelCardProps) {
   const palette = usePalette();
   const recommendedBorder = recommendedColors(useIsLightMode()).color;
+  const { t } = useTranslation();
   const getModelIcon = () => {
     if (model.imageUrl) {
       return (
@@ -78,7 +88,7 @@ export default function ModelCard({
       disabled={!!modelDownloadUrl && modelDownloadUrl !== model.downloadUrl}
       onPress={isDownloading && onCancelDownload ? onCancelDownload : onSelect}
     >
-      <DownloadSurface active={isDownloading} progress={downloadProgress} borderRadius={8} />
+      <DownloadSurface active={isDownloading && !isPaused} progress={downloadProgress} borderRadius={8} />
       <View className="flex flex-row gap-x-4 items-center flex-1">
         {getModelIcon()}
         <View className="flex flex-col gap-y-1 flex-1">
@@ -91,7 +101,26 @@ export default function ModelCard({
               </View>
             )}
             {isDownloading ? (
-              <View className="flex-row items-center ml-4">
+              <View className="flex-row items-center ml-4" style={{ gap: 8 }}>
+                {isPaused && onResumeDownload ? (
+                  <TouchableOpacity
+                    onPress={onResumeDownload}
+                    hitSlop={10}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('downloads.resume_download')}
+                    className="w-[32px] h-[32px] justify-center items-center">
+                    <Play size={22} color={palette.success} weight="fill" />
+                  </TouchableOpacity>
+                ) : !isPaused && onPauseDownload ? (
+                  <TouchableOpacity
+                    onPress={onPauseDownload}
+                    hitSlop={10}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('downloads.pause_download')}
+                    className="w-[32px] h-[32px] justify-center items-center">
+                    <Pause size={22} color={palette.icon} weight="fill" />
+                  </TouchableOpacity>
+                ) : null}
                 <DownloadStatus progress={downloadProgress} size="lg" />
               </View>
             ) : null}

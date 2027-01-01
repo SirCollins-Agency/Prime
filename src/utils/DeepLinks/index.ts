@@ -10,28 +10,31 @@ import { parseHfRepoId } from '@/utils/api/hfGguf';
 import { ConnectionLink, isConnectDeepLink, parseConnectionLink } from '@/utils/connectionLink';
 
 /**
- * `anythingllm://` deep links. The scheme is registered in AndroidManifest.xml (VIEW intent filter on
+ * `prime://` deep links (with `anythingllm://` accepted as a legacy alias). The scheme is registered in AndroidManifest.xml (VIEW intent filter on
  * MainActivity) and Info.plist (CFBundleURLTypes); iOS forwards non-file URLs to RCTLinkingManager in
  * AppDelegate. Desktop registers the same scheme, so one link works wherever the user is browsing from.
  *
  * Supported links:
  *
- *   anythingllm://pull-hf?repo=<org/name>&file=<quant.gguf>
+ *   prime://pull-hf?repo=<org/name>&file=<quant.gguf>
  *     Hugging Face "Use this model" -> switch to the on-device provider, open the Hugging Face picker on
  *     that repo and highlight the requested GGUF file. The user still confirms the download themselves.
  *     `repo` may also be a full huggingface.co url. `model` is accepted as an alias of `repo` (what the
  *     Hugging Face local-apps deeplink hands us) and `file` is optional.
  *
- *   anythingllm://connect?url=<url-encoded http(s)://<host>:<port>/api/mobile?t=<token>>
- *     Pairing QR code from AnythingLLM Desktop or a server, scanned with the phone camera. After the user
+ *   prime://connect?url=<url-encoded http(s)://<host>:<port>/api/mobile?t=<token>>
+ *     Pairing QR code from Prime Desktop or a server, scanned with the phone camera. After the user
  *     confirms the host, opens the connect flow on the verify step, as if the in-app scanner had read it.
  *     See utils/connectionLink, which the in-app scanner shares.
  *
- *   anythingllm://dev/seed-demo-threads | anythingllm://dev/remove-demo-threads
+ *   prime://dev/seed-demo-threads | prime://dev/remove-demo-threads
  *     Debug builds only (`__DEV__`): seed the "Demo Workspace" workspace and open it, or remove it.
  */
 
-export const DEEP_LINK_SCHEME = 'anythingllm';
+export const DEEP_LINK_SCHEME = 'prime';
+/** Retained so links and QR codes handed out before the rebrand keep resolving. */
+export const LEGACY_DEEP_LINK_SCHEME = 'anythingllm';
+const DEEP_LINK_SCHEMES = [DEEP_LINK_SCHEME, LEGACY_DEEP_LINK_SCHEME];
 export const DEEP_LINK_ACTIONS = { PULL_HF: 'pull-hf', CONNECT: 'connect' } as const;
 export const DEV_DEEP_LINK_COMMANDS = { SEED_DEMO_THREADS: 'seed-demo-threads', REMOVE_DEMO_THREADS: 'remove-demo-threads' } as const;
 export type DevDeepLinkCommand = (typeof DEV_DEEP_LINK_COMMANDS)[keyof typeof DEV_DEEP_LINK_COMMANDS];
@@ -72,7 +75,7 @@ function safeDecode(value: string): string {
 }
 
 /**
- * Break an `anythingllm://<action>?<query>` url into something we can act on, or null when the url is
+ * Break a `prime://<action>?<query>` url into something we can act on, or null when the url is
  * not ours or not something we know how to handle.
  */
 export function parseDeepLink(url: string | null | undefined): ParsedDeepLink {
@@ -81,9 +84,9 @@ export function parseDeepLink(url: string | null | undefined): ParsedDeepLink {
     const match = url.trim().match(/^([a-z][a-z0-9+.-]*):\/\/([^/?#]*)([^?#]*)(?:\?([^#]*))?/i);
     if (!match) return null;
     const [, scheme, host, path, query = ''] = match;
-    if (scheme.toLowerCase() !== DEEP_LINK_SCHEME) return null;
+    if (!DEEP_LINK_SCHEMES.includes(scheme.toLowerCase())) return null;
 
-    // Accept both `anythingllm://pull-hf?...` and `anythingllm:///pull-hf?...`.
+    // Canonical `prime://pull-hf?...` and legacy `anythingllm:///pull-hf?...` both work.
     const action = (host || path.replace(/^\/+/, '').split('/')[0] || '').toLowerCase();
     const params = parseQuery(query);
 
@@ -97,9 +100,9 @@ export function parseDeepLink(url: string | null | undefined): ParsedDeepLink {
     return null;
 }
 
-/** The command of an `anythingllm://dev/<command>` link, or null when the url is not one. */
+/** The command of an `prime://dev/<command>` link, or null when the url is not one. */
 export function parseDevDeepLink(url: string | null | undefined): DevDeepLinkCommand | null {
-    const match = url?.trim().match(/^anythingllm:\/\/\/?dev\/([^/?#]+)/i);
+    const match = url?.trim().match(/^(?:prime|anythingllm):\/\/\/?dev\/([^/?#]+)/i);
     const command = match?.[1].toLowerCase() as DevDeepLinkCommand | undefined;
     return command && Object.values(DEV_DEEP_LINK_COMMANDS).includes(command) ? command : null;
 }
@@ -196,7 +199,7 @@ export async function handleDeepLink(url: string | null | undefined): Promise<vo
 }
 
 /**
- * Listens for `anythingllm://` links for the lifetime of the root component: the url the app was cold
+ * Listens for `prime://` links (and the legacy alias) for the lifetime of the root component: the url the app was cold
  * started with and any that arrive while it is running.
  */
 export function useDeepLinkNavigation() {

@@ -7,7 +7,7 @@ import uiStore from "@/store/UIStore";
 import WorkspaceChat from "@/database/models/WorkspaceChat";
 import { IAttachment, IStreamEvent, IStreamResponse } from "@/utils/AiProviders/baseOpenAILikeProvider";
 import { activateKeepAwake, deactivateKeepAwake } from "@/utils/keepAwake";
-import { AppState, Keyboard } from "react-native";
+import { Alert, AppState, Keyboard } from "react-native";
 import DelegatedProvider from "@/utils/AiProviders/delegatedProvider";
 import AwaitableAlert from "@/components/AwaitableAlert";
 import Telemetry from "@/utils/Telemetry";
@@ -25,6 +25,7 @@ import WorkspaceChatSummary, { type ChatSummaryType } from "@/database/models/Wo
 import ActiveCompactions from "@/utils/chat/compaction/registry";
 import { compactThread, isCompactCommand, isCompactionMarker, pendingCompactionMarker, withSummaryMarkers, type ChatListItem, type CompactionOutcome } from "@/utils/chat/compaction";
 import { showToast } from "@/utils/Notification";
+import { isContextLimitError } from "@/utils/chat/contextBudget";
 
 type LowMemoryWarning = { status: LowMemoryStatus; resolve: (proceed: boolean) => void };
 
@@ -148,6 +149,20 @@ export const CHAT_HANDLER_EVENTS = {
 
 function debug(text: string, ...args: any[]) {
     if (SHOW_DEBUG_LOGS) console.log(`\x1b[33m[ChatHandler]\x1b[0m ${text}`, ...args);
+}
+
+/** Provider/native limits must never be shown as an opaque assistant reply. */
+function chatErrorMessage(error: unknown): string {
+    if (isContextLimitError(error)) return i18n.t('chat.errors.context_limit');
+    return (error as Error)?.message || i18n.t('chat.errors.processing');
+}
+
+function showContextLimitAlert() {
+    Alert.alert(
+        i18n.t('chat.errors.context_limit_title'),
+        i18n.t('chat.errors.context_limit'),
+        [{ text: i18n.t('common.ok'), style: 'default' }],
+    );
 }
 
 function useChatHandler({ workspace, thread, llmProvider, ephemeral = false }: IChatHandlerInterfaceProps): { handler: ChatHandlerInterface, history: ChatHistoryInterface, lowMemoryWarning: LowMemoryWarning | null } {
@@ -581,15 +596,31 @@ function useChatHandler({ workspace, thread, llmProvider, ephemeral = false }: I
             if (signal.aborted || isAbortError(callerError)) return discardAbortedChat();
 
             if (callerError) {
+                if (isContextLimitError(callerError)) {
+                    // A context-window rejection is a setup/preflight issue, not an assistant reply:
+                    // drop the unsaved turn and show the actionable message outside the transcript.
+                    debug('Prompt did not fit the context window', callerError);
+                    discardAbortedChat();
+                    if (!ephemeral) _setPrompt(prompt);
+                    showContextLimitAlert();
+                    return;
+                }
                 debug('Error processing chat', callerError);
-                turn.fail((callerError as Error)?.message || i18n.t('chat.errors.processing'));
+                turn.fail(chatErrorMessage(callerError));
             }
             endedWith = await concludeChat(turn, publish);
         } catch (err) {
             clearFlushTimer();
             if (signal.aborted || isAbortError(err)) return discardAbortedChat();
+            if (isContextLimitError(err)) {
+                debug('Prompt did not fit the context window', err);
+                discardAbortedChat();
+                if (!ephemeral) _setPrompt(prompt);
+                showContextLimitAlert();
+                return;
+            }
             debug('Error processing chat', err);
-            turn.fail((err as Error).message || i18n.t('chat.errors.processing'));
+            turn.fail(chatErrorMessage(err));
             if (declinedToSend) {
                 const failedChat = turn.snapshot();
                 publish(failedChat);

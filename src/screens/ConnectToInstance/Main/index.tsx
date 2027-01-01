@@ -30,7 +30,7 @@ export function MainView() {
         return true;
     }
 
-    /** Accepts the plain `http(s)://<host>/api/mobile?t=` address and the `anythingllm://connect?url=` deep link. */
+    /** Accepts the plain `http(s)://<host>/api/mobile?t=` address and the `prime://connect?url=` deep link. */
     function onQRCodeScanned(scanned: string) {
         const link = parseConnectionLink(scanned);
         if (!link) return false;
@@ -43,7 +43,7 @@ export function MainView() {
     }
     useEffect(() => {
         uiStore
-            .getFromStorage('anythingllm_external_connections', [])
+            .getFromStorage('prime_external_connections', [])
             .then((connections) => setExistingConnections(connections));
     }, []);
     useHighjackBackButtonPress(goHome);
@@ -89,7 +89,7 @@ export function MainView() {
                                     .catch((error) => console.error(error))
                                 }
                                 onPress={() => {
-                                    uiStore.setToStorage('current_anythingllm_external_connection', connection);
+                                    uiStore.setToStorage('current_prime_external_connection', connection);
                                     navigation.reset({
                                         index: 0,
                                         // @ts-ignore

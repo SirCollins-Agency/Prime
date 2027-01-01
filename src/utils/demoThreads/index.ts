@@ -11,7 +11,9 @@ import { buildDemoThreads, DEMO_DOCUMENTS, DEMO_FILES, type DemoFileKey, type De
 
 /** Developer-only workspace whose threads hold every kind of object the chat history renders. */
 export const DEMO_WORKSPACE_NAME = 'Demo Workspace';
-export const DEMO_WORKSPACE_SLUG = 'anythingllm-demo-threads';
+export const DEMO_WORKSPACE_SLUG = 'prime-demo-threads';
+/** Removed alongside the new slug so an older dev demo workspace can still be cleared. */
+const LEGACY_DEMO_WORKSPACE_SLUG = 'anythingllm-demo-threads';
 
 function log(message: string, ...args: any[]) {
   console.log(`\x1b[35m[DemoThreads]\x1b[0m ${message}`, ...args);
@@ -19,14 +21,18 @@ function log(message: string, ...args: any[]) {
 
 /** Deletes the demo workspace and everything in it. Resolves false when there was none. */
 export async function removeDemoThreads(): Promise<boolean> {
-  const existing = await Workspace.first([{ field: 'slug', value: DEMO_WORKSPACE_SLUG }]);
-  if (!existing) return false;
-  const removed = await Workspace.delete([{ field: 'slug', value: DEMO_WORKSPACE_SLUG }]);
-  if (removed) {
-    uiStore.emitter.emit('workspaceUpdate', { type: 'remove-workspace', details: { workspaceSlug: DEMO_WORKSPACE_SLUG } });
-    log('Removed demo workspace');
+  let removedAny = false;
+  for (const slug of [DEMO_WORKSPACE_SLUG, LEGACY_DEMO_WORKSPACE_SLUG]) {
+    const existing = await Workspace.first([{ field: 'slug', value: slug }]);
+    if (!existing) continue;
+    const removed = await Workspace.delete([{ field: 'slug', value: slug }]);
+    if (removed) {
+      removedAny = true;
+      uiStore.emitter.emit('workspaceUpdate', { type: 'remove-workspace', details: { workspaceSlug: slug } });
+      log('Removed demo workspace');
+    }
   }
-  return !!removed;
+  return removedAny;
 }
 
 /** Creates (or recreates) the demo workspace. Resolves to the route of its first thread. */

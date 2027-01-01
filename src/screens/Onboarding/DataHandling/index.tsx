@@ -73,7 +73,7 @@ export default function DataHandling() {
         <SafeView scrollable={false} safeAreaClassNames="bg-transparent" containerClassNames="h-full z-[1]" containerStyle={{ paddingTop: insets.top + 20 }}>
           <View className="flex flex-col gap-y-1 items-center my-auto">
             {/* A fixed width on wide windows, where 70vw would blow the logo up to several times its phone size */}
-            <Image source={require('@/assets/logo/anything-llm.png')} resizeMode="contain" className={isWide ? "w-[280px]" : "w-[70vw]"} style={{ tintColor: isLight ? palette.icon : undefined }} />
+            <Image source={isLight ? require('@/assets/logo/prime-logo-dark.png') : require('@/assets/logo/prime-logo.png')} resizeMode="contain" style={isWide ? { width: 280, height: 73 } : { width: '70%', aspectRatio: 1001 / 260 }} />
             <View className="flex flex-row gap-x-2 items-center -mt-8">
               <ActivityIndicator size="small" animating={true} color={palette.icon} />
               <Text className="text-white light:text-[#0E0F0F] text-xl text-center animate-pulse">{t('onboarding.data_handling.setting_up')}</Text>
@@ -107,7 +107,7 @@ export default function DataHandling() {
               <PrivacyItem
                 name={t('onboarding.data_handling.local_chats_title')}
                 description={t('onboarding.data_handling.local_chats_description')}
-                image={<Image source={require('@/assets/logo/anything-llm-infinity.png')} className="w-[34px] h-[34px]" style={{ tintColor: isLight ? palette.icon : undefined }} resizeMode="contain" />}
+                image={<Image source={require('@/assets/logo/prime-mark.png')} className="w-[34px] h-[34px]" resizeMode="contain" />}
               />
               <PrivacyItem
                 name={t('onboarding.data_handling.embedding_title')}

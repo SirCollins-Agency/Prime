@@ -1,6 +1,6 @@
 /**
- * Pairing links from an AnythingLLM desktop or server instance, as drawn in its "connect mobile" QR code.
- * Shared by the in-app QR scanner and the `anythingllm://connect` deep link so both reach the same
+ * Pairing links from a Prime desktop or server instance, as drawn in its "connect mobile" QR code.
+ * Shared by the in-app QR scanner and the `prime://connect` deep link so both reach the same
  * verify step with the same validation.
  *
  * Two formats are accepted:
@@ -8,7 +8,7 @@
  *   http(s)://<host>:<port>/api/mobile?t=<registration token>
  *     The original format. Only the in-app scanner can read it; the phone camera opens it in a browser.
  *
- *   anythingllm://connect?url=<url-encoded original format>
+ *   prime://connect?url=<url-encoded original format>
  *     The deep link format. The phone camera hands it to the app, and the in-app scanner reads it too.
  */
 
@@ -21,7 +21,8 @@ export type ConnectionLink = {
     host: string;
 };
 
-const CONNECT_DEEP_LINK = /^anythingllm:\/\/\/?connect\/?(?:\?([^#]*))?/i;
+// `prime://` is canonical; `anythingllm://` stays accepted so existing QR codes keep working.
+const CONNECT_DEEP_LINK = /^(?:prime|anythingllm):\/\/\/?connect\/?(?:\?([^#]*))?/i;
 
 /** Parse the original `http(s)://<host>/api/mobile?t=<token>` address. */
 function parseConnectionUrl(raw: string): ConnectionLink | null {
@@ -40,7 +41,7 @@ function parseConnectionUrl(raw: string): ConnectionLink | null {
     return { connectionUrl: url.toString(), registrationToken, host: url.host };
 }
 
-/** The `url` parameter of an `anythingllm://connect?url=...` link, decoded. Null when the link is not one. */
+/** The `url` parameter of a `prime://connect?url=...` link, decoded. Null when the link is not one. */
 function connectDeepLinkTarget(raw: string): string | null {
     const match = raw.trim().match(CONNECT_DEEP_LINK);
     if (!match) return null;
@@ -56,7 +57,7 @@ function connectDeepLinkTarget(raw: string): string | null {
     return '';
 }
 
-/** True when the text is an `anythingllm://connect` link, valid or not. */
+/** True when the text is a `prime://connect` link, valid or not. */
 export function isConnectDeepLink(raw: string | null | undefined): boolean {
     return !!raw && CONNECT_DEEP_LINK.test(raw.trim());
 }

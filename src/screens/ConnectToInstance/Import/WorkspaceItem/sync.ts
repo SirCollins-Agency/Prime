@@ -5,7 +5,7 @@ import { safeJsonParse } from "@/utils/formatters";
 import { parseThinkingParts } from "@/utils/chat";
 import { showToast } from "@/utils/Notification";
 import * as RNFS from "@dr.pogodin/react-native-fs";
-import AnythingLLMExternal, { CommandResponses, ResponseTooLargeError, WORKSPACE_SYNC_ATTACHMENTS_FOLDER } from "@/utils/AnythingLLMExternal";
+import PrimeExternal, { CommandResponses, ResponseTooLargeError, WORKSPACE_SYNC_ATTACHMENTS_FOLDER } from "@/utils/PrimeExternal";
 import { prepareSharedImage } from "@/utils/SharedContent";
 import { IMAGE_MAX_DIMENSION, IMAGE_QUALITY } from "@/hooks/useAttachments";
 import WorkspaceChat, { WorkspaceChatType } from "@/database/models/WorkspaceChat";
@@ -54,7 +54,7 @@ export async function syncFromRemote({
     setStatus,
     setProgress,
 }: {
-    module: AnythingLLMExternal;
+    module: PrimeExternal;
     workspace: CommandResponses['workspaces']['workspaces'][number];
     setStatus: (status: 'syncing' | 'synced' | 'error') => void;
     setProgress: (progress: SyncProgress | null) => void;

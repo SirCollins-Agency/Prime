@@ -44,7 +44,7 @@ export default function MemoriesPage({ workspace, onBack }: { workspace: Workspa
   const palette = usePalette();
   const { rowIconBackground, mutedText, danger } = useSheetColors();
 
-  // Remote workspaces are answered by the user's AnythingLLM server, which has no access to these
+  // Remote workspaces are answered by the user's remote Prime server, which has no access to these
   // memories - so only the global list (used by every local workspace) is offered there.
   useEffect(() => {
     if (isRemote && scope === 'workspace') setScope('global');

@@ -6,7 +6,9 @@ import * as RNFS from '@dr.pogodin/react-native-fs';
 import { isDebugMode } from '@/utils/constants';
 
 /** AsyncStorage key holding "false" once the user opts out under Settings > Utility > Anonymous telemetry */
-const TELEMETRY_ENABLED_KEY = 'anythingllm_telemetry_enabled';
+const TELEMETRY_ENABLED_KEY = 'prime_telemetry_enabled';
+/** Legacy key read once so an existing telemetry opt-out is preserved. */
+const LEGACY_TELEMETRY_ENABLED_KEY = 'anythingllm_telemetry_enabled';
 
 /**
  * Telemetry class for logging events to Firebase Analytics
@@ -43,9 +45,9 @@ class Telemetry {
             DOCUMENT_IMPORTED: 'document_added',
             /** An image was attached to a prompt from the gallery, the camera or the share sheet (payload: source) */
             IMAGE_ATTACHED: 'image_attached',
-            /** Another app shared files/images to AnythingLLM through the share sheet (payload: files, images) */
+            /** Another app shared files/images to Prime through the share sheet (payload: files, images) */
             CONTENT_SHARED: 'content_shared',
-            /** An anythingllm://pull-hf link (Hugging Face "Use this model") opened the on-device picker (payload: repo, hasFile) */
+            /** A prime://pull-hf link (Hugging Face "Use this model") opened the on-device picker (payload: repo, hasFile) */
             HF_PULL_LINK_OPENED: 'hf_pull_link_opened',
             /** Text highlighted in another app was sent to the Quick Actions card (payload: mode, action) */
             QUICK_CONTEXT_USED: 'quick_context_used',
@@ -89,9 +91,9 @@ class Telemetry {
             /** The feature highlights carousel was dismissed (payload: audience new_user|upgrade, cards) */
             HIGHLIGHTS_VIEWED: 'highlights_viewed',
 
-            /** The user use the QR code to connect to an AnythingLLM intance */
+            /** The user use the QR code to connect to a Prime instance */
             EXTERNAL_CONNECTION_ESTABLISHED: 'external_connection_established',
-            /** External workspace imported from the AnythingLLM Desktop */
+            /** External workspace imported from Prime Desktop */
             EXTERNAL_WORKSPACE_IMPORTED: 'external_workspace_imported',
         },
         /** The user switched anonymous telemetry off - the final event we send before going quiet */
@@ -107,6 +109,14 @@ class Telemetry {
         this.crashlytics = getCrashlytics();
         this.ready = AsyncStorage.getItem(TELEMETRY_ENABLED_KEY)
             .then(async (value) => {
+                if (value === null) {
+                    const legacy = await AsyncStorage.getItem(LEGACY_TELEMETRY_ENABLED_KEY);
+                    if (legacy !== null) {
+                        value = legacy;
+                        await AsyncStorage.setItem(TELEMETRY_ENABLED_KEY, legacy).catch(() => {});
+                        await AsyncStorage.removeItem(LEGACY_TELEMETRY_ENABLED_KEY).catch(() => {});
+                    }
+                }
                 this.enabled = value !== 'false';
                 if (!this.enabled)
                     await Promise.all([

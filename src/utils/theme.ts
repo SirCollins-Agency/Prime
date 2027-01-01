@@ -3,7 +3,7 @@ import {
   DefaultTheme as PaperLightTheme,
   configureFonts,
 } from 'react-native-paper';
-import { MD3BaseColors, SemanticColors, Theme, AnythingLLMColorways } from './types';
+import { MD3BaseColors, SemanticColors, Theme, PrimeColorways } from './types';
 import { withOpacity, stateLayerOpacity } from './colorUtils';
 import { StyleSheet } from 'react-native';
 
@@ -20,7 +20,7 @@ export const CTA_BLUE = '#84CAFF';
 /** Accent for something stopped until the user steps in, like a reply waiting on a tool approval */
 export const ATTENTION_YELLOW = '#FACC15';
 
-const AnythingLLMColors = (isDark: boolean = false) => {
+const PrimeColors = (isDark: boolean = false) => {
   if (!isDark)
     return {
       text: {
@@ -53,14 +53,14 @@ const AnythingLLMColors = (isDark: boolean = false) => {
   return darkThemeColors;
 };
 
-type ApplicationColors = MD3BaseColors & { anythingllm: AnythingLLMColorways };
+type ApplicationColors = MD3BaseColors & { prime: PrimeColorways };
 const createBaseColors = (isDark: boolean): ApplicationColors => {
   const baseTheme = isDark ? MD3DarkTheme : PaperLightTheme;
 
   if (isDark) {
     return {
       ...baseTheme.colors,
-      anythingllm: AnythingLLMColors(isDark),
+      prime: PrimeColors(isDark),
       primary: '#DADDE6',
       onPrimary: '#44464C',
       primaryContainer: '#5B5E66',
@@ -100,7 +100,7 @@ const createBaseColors = (isDark: boolean): ApplicationColors => {
 
   return {
     ...baseTheme.colors,
-    anythingllm: AnythingLLMColors(isDark),
+    prime: PrimeColors(isDark),
     primary: md3BaseColors.primary!,
     onPrimary: '#FFFFFF',
     primaryContainer: '#DEE0E6',
