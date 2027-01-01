@@ -20,7 +20,7 @@ import java.nio.ByteOrder
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
  * Persistent, resumable GGUF download worker.
@@ -43,11 +43,6 @@ class DownloadWorker(
     private var lastProgressUpdate = 0L
     @Volatile
     private var currentCall: Call? = null
-
-    override fun onStopped() {
-        super.onStopped()
-        currentCall?.cancel()
-    }
 
     private fun validateGgufHeader(file: File): Boolean {
         if (!file.exists() || file.length() < 24) return false
@@ -369,7 +364,8 @@ class DownloadWorker(
                 setProgress(workDataOf(KEY_PROGRESS to startOffset, KEY_TOTAL to totalBytes))
 
                 var bytesWritten = startOffset
-                FileOutputStream(part, append).buffered().use { output ->
+                FileOutputStream(part, append).use { fileOutput ->
+                    val output = fileOutput.buffered()
                     body.byteStream().buffered().use { input ->
                         val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                         while (true) {
@@ -412,7 +408,7 @@ class DownloadWorker(
                             }
                         }
                         output.flush()
-                        output.fd.sync()
+                        fileOutput.fd.sync()
                     }
                 }
 
@@ -482,18 +478,26 @@ class DownloadWorker(
         }
     }
 
-    private suspend fun executeRequest(request: Request): Response = suspendCoroutine { continuation ->
+    private suspend fun executeRequest(request: Request): Response = suspendCancellableCoroutine { continuation ->
         val call = client.newCall(request)
         currentCall = call
+        continuation.invokeOnCancellation {
+            call.cancel()
+            if (currentCall === call) currentCall = null
+        }
         call.enqueue(object : okhttp3.Callback {
             override fun onFailure(call: Call, e: IOException) {
-                currentCall = null
-                continuation.resumeWithException(e)
+                if (currentCall === call) currentCall = null
+                if (continuation.isActive) continuation.resumeWithException(e)
             }
 
             override fun onResponse(call: Call, response: Response) {
-                currentCall = null
-                continuation.resume(response)
+                if (currentCall === call) currentCall = null
+                if (continuation.isActive) {
+                    continuation.resume(response)
+                } else {
+                    response.close()
+                }
             }
         })
     }
