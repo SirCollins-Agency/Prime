@@ -282,9 +282,25 @@ export default class OnDeviceProvider extends BaseOpenAILikeProvider {
     return this.submodule!.getChatCompletion(messages);
   }
 
-  /** The workspace context length the model is loaded with. */
+  /** The workspace context length the model is loaded with (Auto resolves from metadata/device). */
   override async contextWindow(): Promise<number | null> {
-    return this.submodule?.contextLength ?? this.workspace?.contextLength ?? LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
+    if (this.submodule) {
+      try {
+        await this.submodule.generationProfile();
+      } catch {
+        // Metadata is best-effort; the resolved getter still returns a safe fallback.
+      }
+      return this.submodule.contextLength;
+    }
+    const stored = Number(this.workspace?.contextLength);
+    if (this.workspace?.contextLengthAuto === false && Number.isFinite(stored) && stored > 0) return stored;
+    if (this.workspace?.contextLengthAuto !== true && Number.isFinite(stored) && stored > 0 && !(stored <= 2048)) return stored;
+    return LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
+  }
+
+  /** Resolved generation profile for the selected model (profile is cached by the submodule). */
+  async generationProfile() {
+    return this.submodule?.generationProfile() ?? null;
   }
 
   /**
@@ -305,8 +321,10 @@ export default class OnDeviceProvider extends BaseOpenAILikeProvider {
    */
   static MEMORY_BUDGET_RATIO = 0.1;
   protected override memoryTokenBudget(): number {
+    const contextLength = this.submodule?.contextLength
+      ?? (Number(this.workspace?.contextLength) > 0 ? Number(this.workspace?.contextLength) : LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH);
     const promptBudget = this.submodule?.promptBudget
-      ?? Math.floor((this.workspace?.contextLength ?? LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH) * (1 - LlamaRnWrapper.RESPONSE_RESERVE_RATIO));
+      ?? Math.floor(contextLength * (1 - LlamaRnWrapper.RESPONSE_RESERVE_RATIO));
     return Math.max(48, Math.floor(promptBudget * OnDeviceProvider.MEMORY_BUDGET_RATIO));
   }
 
@@ -430,7 +448,7 @@ export default class OnDeviceProvider extends BaseOpenAILikeProvider {
       // The prompt of the last round holds every earlier round too, so it is what fills the window.
       context_tokens: finalResult.metrics?.context_tokens ?? fullResult.metrics.context_tokens,
       // Tools are only rendered into the prompt when the model's template takes them.
-      tool_tokens: this.submodule.supportsNativeToolCalling && availableTools.length
+      tool_tokens: availableTools.length
         ? new TokenManager().countFromString(JSON.stringify(availableTools))
         : 0,
       ...(finalResult.truncatedByContext ? { truncated: true, context_full: true } : {}),

@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import useLLMProvider from "@/hooks/useLLMPreference";
 import { isOnDeviceProviderName } from "@/utils/ToolsManager/providerGuards";
 import usePalette from "@/hooks/usePalette";
+import { isAutoContextLength } from "@/utils/contextLength";
 
 interface MainViewProps {
     workspace: WorkspaceType;
@@ -171,7 +172,9 @@ export function MainView({ workspace, goToPage, initialThreadSlug }: MainViewPro
                         <View className="flex flex-1 flex-row gap-2 items-center justify-between">
                             <Text numberOfLines={1} ellipsizeMode="tail" style={{ color: palette.textSecondary }} className="text-lg flex-1 text-right">
                                 {contextLengthApplies
-                                    ? workspace?.contextLength || Workspace.defaultContextLength
+                                    ? (workspace?.contextLengthAuto || isAutoContextLength(workspace?.contextLength)
+                                        ? t('workspace_settings.context_length.auto')
+                                        : workspace.contextLength)
                                     : t('workspace_settings.context_length.provider_managed')}
                             </Text>
                             {contextLengthApplies && <CaretRight size={18} color={palette.icon} />}

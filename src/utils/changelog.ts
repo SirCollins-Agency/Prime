@@ -5,6 +5,16 @@ type ChangelogEntry = {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.5.0',
+    content: [
+      '- **Offline by design** — optional embedding and reranker models are never downloaded silently. Manage them under Settings > Utility > Offline readiness',
+      '- **Auto context length** — on-device models now use their GGUF metadata and your device memory to pick the largest safe context window instead of a fixed small default. You can still set a manual value in workspace settings',
+      '- **Model-specific generation profiles** — stop sequences, output limits and reasoning defaults come from the model metadata and a bundled template pack, with prompt-based tool calling for models without native tool support',
+      '- **Faster, offline tool selection** — deterministic local selection picks relevant tools in milliseconds, with the optional reranker reused only when already installed',
+      '- **Clearer context notices** — replies that reach the end of the context window explain what happened and offer to summarize',
+    ].join('\n'),
+  },
+  {
     version: '1.4.0',
     content: [
       '- **Tablets, Chromebooks and desktop windows** — wide screens get a sidebar that stays open and a centered chat, and larger screens can rotate',

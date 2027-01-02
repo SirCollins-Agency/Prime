@@ -11,6 +11,14 @@ type EmbedderPrefixType = 'query' | 'embed_document';
  * On-device text embedder backed by llama.rn (llama.cpp) running the
  * nomic-embed-text-v1.5 GGUF on the CPU.
  */
+export class EmbedderModelMissingError extends Error {
+    readonly code = 'EMBEDDER_MODEL_MISSING';
+    constructor() {
+        super('Embedding model is not downloaded');
+        this.name = 'EmbedderModelMissingError';
+    }
+}
+
 export default class OnDeviceEmbedderProvider {
     static instance: OnDeviceEmbedderProvider;
 
@@ -49,6 +57,10 @@ export default class OnDeviceEmbedderProvider {
     private modelPath = resolveDestinationPathFromGGUFUrl(EMBEDDING_MODEL.tag);
     private keepAliveTimer: ReturnType<typeof setTimeout> | null = null;
     private keepAliveInterval = 1000 * (60 * 3); // 3 minutes
+    /** Hard ceiling on how long one load stays resident, even with back-to-back jobs. */
+    private MAX_LOADED_LIFETIME_MS = 1000 * (60 * 15); // 15 minutes
+    private loadedAt = 0;
+    private unloadWhenIdle = false;
     private context: LlamaContext | null = null;
     private initializing: Promise<boolean> | null = null;
 
@@ -75,24 +87,27 @@ export default class OnDeviceEmbedderProvider {
         }
     }
 
-    private async downloadModel() {
+    /**
+     * Explicit, user-initiated download of the embedding model. Never called implicitly from
+     * `initialize`/`embed` - the app does not download optional packs behind the user's back.
+     */
+    async downloadModel(onProgress?: (percent: number) => void): Promise<boolean> {
         try {
-            this.log('Downloading embedding model now to save time later...');
+            this.log('Downloading embedding model...');
             const fileExists = await RNFS.exists(this.modelPath);
             if (fileExists) {
                 this.log('Model already exists!');
                 return true;
-            } else {
-                const directory = this.modelPath.split('/').slice(0, -1).join('/');
-                this.log('Creating directory', directory);
-                await RNFS.mkdir(directory);
             }
+            const directory = this.modelPath.split('/').slice(0, -1).join('/');
+            await RNFS.mkdir(directory);
 
             return downloadFileAtomic({
                 fromUrl: EMBEDDING_MODEL.tag,
                 toFile: this.modelPath,
                 progress: (res) => {
                     const progress = (res.bytesWritten / res.contentLength) * 100;
+                    onProgress?.(progress);
                     this.log('progress', progress);
                 }
             }).then(() => true).catch(() => false);
@@ -102,9 +117,22 @@ export default class OnDeviceEmbedderProvider {
         }
     }
 
+    /** Deletes the embedding model from disk and releases the context (user action). */
+    async deleteModel(): Promise<boolean> {
+        try {
+            await this.cleanup();
+            if (await RNFS.exists(this.modelPath)) await RNFS.unlink(this.modelPath);
+            return true;
+        } catch (error) {
+            this.log('Failed to delete embedding model', error);
+            return false;
+        }
+    }
+
     /**
      * Loads the embedding model. Concurrent callers share the same in-flight load
      * so a burst of chunks never creates more than one context.
+     * Never downloads: throws a typed error when the model file is missing.
      */
     private async initialize(): Promise<boolean> {
         if (this.context) return true;
@@ -112,7 +140,9 @@ export default class OnDeviceEmbedderProvider {
 
         this.initializing = (async () => {
             try {
-                if (!(await RNFS.exists(this.modelPath))) await this.downloadModel();
+                if (!(await RNFS.exists(this.modelPath))) {
+                    throw new EmbedderModelMissingError();
+                }
                 this.context = await Telemetry.trackNativeModelLoad('embedder', this.modelPath, { n_ctx: this.CONTEXT_LENGTH }, () => initLlama({
                     model: this.modelPath,
                     embedding: true,
@@ -124,10 +154,12 @@ export default class OnDeviceEmbedderProvider {
                     use_mmap: true,
                     n_gpu_layers: 0, // CPU only
                 }));
+                this.loadedAt = Date.now();
+                this.unloadWhenIdle = false;
                 this.log(`${this.model} loaded`);
                 return true;
             } catch (error) {
-                console.error('Failed to initialize model:', error);
+                console.error('Failed to initialize embedding model:', error);
                 throw error;
             } finally {
                 this.initializing = null;
@@ -139,18 +171,20 @@ export default class OnDeviceEmbedderProvider {
     private keepAlive() {
         if (this.keepAliveTimer) clearTimeout(this.keepAliveTimer);
         this.keepAliveTimer = setTimeout(() => {
-            if (!this.activeJobs) this.cleanup();
-            else {
-                /**
-                 * If we are still working we cannot unload the model
-                 * so we reset the keep alive timer. This is unbounded and will
-                 * keep the model loaded for as long as we are working (could be forever!)
-                 * TODO: implement a max iteration count to prevent infinite loops to force unload the model
-                 * in case the user is stuck in a loaded state to free up memory.
-                 */
-                this.log('Cannot cleanup, still working...');
-                this.keepAliveTimer = setTimeout(() => this.keepAlive(), this.keepAliveInterval);
+            this.keepAliveTimer = null;
+            if (!this.activeJobs) {
+                this.cleanup();
+                return;
             }
+            if (Date.now() - this.loadedAt >= this.MAX_LOADED_LIFETIME_MS) {
+                // The model has been resident long enough - unload as soon as the current jobs finish
+                // instead of extending the timer forever.
+                this.log('Embedder reached max loaded lifetime - will unload when idle');
+                this.unloadWhenIdle = true;
+                return;
+            }
+            this.log('Cannot cleanup, still working...');
+            this.keepAliveTimer = setTimeout(() => this.keepAlive(), this.keepAliveInterval);
         }, this.keepAliveInterval);
     }
 
@@ -188,8 +222,13 @@ export default class OnDeviceEmbedderProvider {
             return await func();
         } catch (error) {
             this.log('error running function', error);
+            throw error;
         } finally {
             this.activeJobs--;
+            if (this.activeJobs === 0 && this.unloadWhenIdle) {
+                this.unloadWhenIdle = false;
+                this.cleanup().catch(() => {});
+            }
         }
     }
 
@@ -207,6 +246,7 @@ export default class OnDeviceEmbedderProvider {
      * @returns The embedding.
      */
     async embed(text: string, as: 'query' | 'embed_document' = 'query') {
+        if (!(await OnDeviceEmbedderProvider.isModelDownloaded())) throw new EmbedderModelMissingError();
         return this.wrapInKeepAlive(() => this.runExclusive(async () => {
             await this.initialize();
             if (!this.context) throw new Error('OnDeviceEmbedderProvider::embed: could not initialize');

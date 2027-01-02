@@ -161,7 +161,8 @@
       "tool_limits": "Tool-Limits",
       "tool_auto_approvals": "Automatische Tool-Freigaben",
       "clear_temp_files": "Temporäre Dateien löschen",
-      "temp_files_cleared": "Temporäre Dateien gelöscht"
+      "temp_files_cleared": "Temporäre Dateien gelöscht",
+      "offline_readiness": "Offline-Bereitschaft"
     },
     "tool_limits": {
       "description": "Die maximale Anzahl an Tools, die dem Modell in einer Antwort angeboten werden. Haben Sie mehr Tools aktiviert als erlaubt, werden nur die für Ihre Nachricht relevantesten angeboten. Gilt für alle Workspaces.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Geben Sie Ihr Modell ein (z. B. {{example}})",
       "models_load_failed": "Modelle von diesem Anbieter konnten nicht geladen werden. Überprüfen Sie Ihre Anmeldedaten oder geben Sie den Modellnamen manuell ein.",
       "no_tool_calls": "Es wurde erkannt, dass dieses Modell <bold>keine Toolaufrufe unterstützt</bold>. Nur einfacher Chat + RAG wird unterstützt"
+    },
+    "offline_readiness": {
+      "page_title": "Offline-Bereitschaft",
+      "description": "Prime funktioniert offline mit dem, was auf diesem Gerät installiert ist. Optionale Pakete werden nur heruntergeladen, wenn Sie dies wählen.",
+      "chat_model": "Chat-Modell",
+      "chat_model_description": "Das Gerätemodell für Chats ohne Verbindung.",
+      "templates": "Chat-Vorlagen",
+      "templates_description": "Mitgeliefertes Vorlagen- und Modellfamilien-Paket für Stopps, Tools und Prompts. Immer offline verfügbar.",
+      "embedding": "Embedding-Modell",
+      "embedding_description": "Findet relevante Dokumentabschnitte und ermöglicht die Suche im Gedächtnis auf dem Gerät.",
+      "reranker": "Reranker (optional)",
+      "reranker_description": "Optionaler Cross-Encoder, der Dokument- und Tool-Auswahl verbessert.",
+      "status_ready": "Bereit",
+      "status_missing": "Nicht installiert",
+      "download": "Herunterladen",
+      "remove": "Entfernen",
+      "downloaded": "Download abgeschlossen",
+      "download_failed": "Download fehlgeschlagen",
+      "removed": "Entfernt",
+      "remove_failed": "Entfernen fehlgeschlagen"
     }
   },
   "chat": {
@@ -494,8 +515,8 @@
       "unavailable": "Keine App auf diesem Telefon kann das öffnen"
     },
     "limits": {
-      "reply_cut_context": "Die Antwort wurde abgebrochen, weil das Kontextfenster voll ist. Fassen Sie den Chat zusammen, um Platz zu schaffen, und bitten Sie das Modell dann, fortzufahren.",
-      "history_dropped": "Das Kontextfenster ist voll, daher wurden ältere Nachrichten in dieser Antwort weggelassen. Fassen Sie den Chat zusammen, um Platz zu schaffen.",
+      "reply_cut_context": "Diese Antwort hat den verbleibenden Platz im Kontextfenster des Modells erreicht. Fassen Sie den Chat zusammen, um Platz zu schaffen, und bitten Sie das Modell dann, fortzufahren.",
+      "history_dropped": "Ältere Nachrichten wurden in dieser Antwort weggelassen, damit sie in das Kontextfenster des Modells passt. Fassen Sie den Chat zusammen, um Platz zu schaffen.",
       "reply_cut_tokens": "Die Antwort wurde abgebrochen, weil das Token-Limit des Modells erreicht wurde.",
       "summarize": "Chat zusammenfassen"
     }
@@ -1035,7 +1056,8 @@
       "read_failed": "{{name}} konnte nicht gelesen werden",
       "remove_title": "Anlage entfernen",
       "remove_message": "Sind Sie sicher, dass Sie diese Anlage aus dem Chat entfernen möchten?",
-      "shared_content_failed": "Geteilte Inhalte konnten nicht angehängt werden"
+      "shared_content_failed": "Geteilte Inhalte konnten nicht angehängt werden",
+      "embedder_missing": "Das Embedding-Modell ist nicht installiert. Öffnen Sie Einstellungen → Offline-Bereitschaft, um es herunterzuladen, oder verwenden Sie einen externen Anbieter."
     },
     "memory_warning": {
       "short": "Speicherwarnung",
@@ -1093,7 +1115,7 @@
       "using_summary_one": "Verwendung einer Zusammenfassung von {{count}} früherer Nachricht",
       "using_summary_other": "Verwendung einer Zusammenfassung von {{count}} früheren Nachrichten",
       "loading_model": "Modell wird in den Speicher geladen",
-      "reply_truncated": "Antwort war abgeschnitten - das Kontextfenster ist voll",
+      "reply_truncated": "Die Antwort wurde gekürzt, um in das Kontextfenster des Modells zu passen",
       "tool_call_limit_reached_one": "Limit von {{count}} Tool-Aufruf erreicht - Antwort mit den verfügbaren Informationen",
       "tool_call_limit_reached_other": "Limit von {{count}} Tool-Aufrufen erreicht - Antwort mit den verfügbaren Informationen",
       "searching_documents": "Ihre Dokumente werden durchsucht",
@@ -1320,7 +1342,9 @@
       "hint": "Beachten Sie, dass die Kontextlänge auch vom verwendeten Modell abhängt und Speicherauswirkungen auf Ihrem Gerät hat.",
       "description": "Die Kontextlänge ist die maximale Anzahl von Tokens, die die KI beim Generieren einer Antwort verwenden kann.",
       "provider_managed": "Von dem Anbieter festgelegt",
-      "disabled_description": "Die Kontextlänge gilt nur für Modelle, die auf dem Gerät ausgeführt werden. Ihr aktueller Anbieter verwaltet sein eigenes Kontextfenster."
+      "disabled_description": "Die Kontextlänge gilt nur für Modelle, die auf dem Gerät ausgeführt werden. Ihr aktueller Anbieter verwaltet sein eigenes Kontextfenster.",
+      "auto": "Automatisch",
+      "auto_placeholder": "Automatisch (Modell und Gerät)"
     },
     "max_tool_calls": {
       "title": "Maximale Anzahl an Tool-Aufrufen",

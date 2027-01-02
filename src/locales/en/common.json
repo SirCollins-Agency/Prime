@@ -161,7 +161,8 @@
       "tool_limits": "Tool limits",
       "tool_auto_approvals": "Tool auto-approvals",
       "clear_temp_files": "Clear temporary files",
-      "temp_files_cleared": "Temporary files cleared"
+      "temp_files_cleared": "Temporary files cleared",
+      "offline_readiness": "Offline readiness"
     },
     "tool_limits": {
       "description": "The most tools the model is offered in a single reply. When you have more tools turned on than the limit, only the most relevant ones for your message are offered. Applies to every workspace.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Enter your model (e.g. {{example}})",
       "models_load_failed": "Could not load models from this provider. Check your credentials or enter the model name manually.",
       "no_tool_calls": "This model was detected to have <bold>no tool calling support</bold>. Only simple chat + RAG will be supported"
+    },
+    "offline_readiness": {
+      "page_title": "Offline readiness",
+      "description": "Prime works offline with what is installed on this device. Optional packs are only downloaded when you choose to download them.",
+      "chat_model": "Chat model",
+      "chat_model_description": "The on-device model used to chat without a connection.",
+      "templates": "Chat templates",
+      "templates_description": "Bundled template and model-family pack for stops, tools and prompting. Always available offline.",
+      "embedding": "Embedding model",
+      "embedding_description": "Finds relevant document chunks and powers memory search on-device.",
+      "reranker": "Reranker (optional)",
+      "reranker_description": "Optional cross-encoder that improves document and tool selection when installed.",
+      "status_ready": "Ready",
+      "status_missing": "Not installed",
+      "download": "Download",
+      "remove": "Remove",
+      "downloaded": "Download complete",
+      "download_failed": "Download failed",
+      "removed": "Removed",
+      "remove_failed": "Could not remove"
     }
   },
   "chat": {
@@ -494,8 +515,8 @@
       "unavailable": "No app on this device can open this"
     },
     "limits": {
-      "reply_cut_context": "The reply was cut off because the context window is full. Summarize the chat to free up space, then ask the model to continue.",
-      "history_dropped": "The context window is full, so older messages were left out of this reply. Summarize the chat to free up space.",
+      "reply_cut_context": "This reply reached the space left in the model's context window. Summarize the chat to free up room, then ask it to continue.",
+      "history_dropped": "Older messages were left out of this reply to fit the model's context window. Summarize the chat to free up room.",
       "reply_cut_tokens": "The reply was cut off because it reached the model's token limit.",
       "summarize": "Summarize chat"
     }
@@ -1035,7 +1056,8 @@
       "read_failed": "Could not read {{name}}",
       "remove_title": "Remove Attachment",
       "remove_message": "Are you sure you want to remove this attachment from chat?",
-      "shared_content_failed": "Could not attach the shared content"
+      "shared_content_failed": "Could not attach the shared content",
+      "embedder_missing": "The embedding model is not installed. Open Settings → Offline readiness to download it, or use an external provider."
     },
     "memory_warning": {
       "short": "Memory Warning",
@@ -1093,7 +1115,7 @@
       "using_summary_one": "Using a summary of {{count}} earlier message",
       "using_summary_other": "Using a summary of {{count}} earlier messages",
       "loading_model": "Loading model into memory",
-      "reply_truncated": "Reply was cut short - the context window is full",
+      "reply_truncated": "Reply was cut short to fit the model's context window",
       "tool_call_limit_reached_one": "Reached the limit of {{count}} tool call - answering with what it has",
       "tool_call_limit_reached_other": "Reached the limit of {{count}} tool calls - answering with what it has",
       "searching_documents": "Searching your documents",
@@ -1320,7 +1342,9 @@
       "hint": "Keep in mind that the context length is also dependent on the model you are using and has memory implications for your device.",
       "description": "The context length is the maximum number of tokens that the AI can use while generating a response.",
       "provider_managed": "Set by provider",
-      "disabled_description": "Context length only applies to on-device models. Your current provider manages its own context window."
+      "disabled_description": "Context length only applies to on-device models. Your current provider manages its own context window.",
+      "auto": "Auto",
+      "auto_placeholder": "Auto (model and device)"
     },
     "max_tool_calls": {
       "title": "Max Tool Calls",

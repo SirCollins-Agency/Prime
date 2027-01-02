@@ -161,7 +161,8 @@
       "tool_limits": "工具上限",
       "tool_auto_approvals": "工具自動核准",
       "clear_temp_files": "清除暫存檔案",
-      "temp_files_cleared": "暫存檔案已清除"
+      "temp_files_cleared": "暫存檔案已清除",
+      "offline_readiness": "離線就緒狀態"
     },
     "tool_limits": {
       "description": "每次回覆中向模型提供的工具數量上限。如果開啟的工具多於上限，只會提供與您的訊息最相關的工具。適用於所有工作區。",
@@ -233,6 +234,26 @@
       "model_placeholder": "輸入您的模型 (例如 {{example}})",
       "models_load_failed": "無法從此提供者載入模型。檢查您的認證或手動輸入模型名稱。",
       "no_tool_calls": "此模型的偵測結果為 <bold>不支援工具呼叫</bold>。僅支援簡單聊天 + RAG"
+    },
+    "offline_readiness": {
+      "page_title": "離線就緒狀態",
+      "description": "Prime 使用此裝置上已安裝的內容離線運作。選用套件僅在你選擇下載時才會下載。",
+      "chat_model": "聊天模型",
+      "chat_model_description": "用於無連線聊天的裝置端模型。",
+      "templates": "聊天範本",
+      "templates_description": "內建範本與模型系列套件，用於停止詞、工具與提示。始終可離線使用。",
+      "embedding": "嵌入模型",
+      "embedding_description": "在裝置上尋找相關文件片段並支援記憶搜尋。",
+      "reranker": "重新排序模型（選用）",
+      "reranker_description": "選用交叉編碼器，安裝後可改善文件與工具選擇。",
+      "status_ready": "已就緒",
+      "status_missing": "未安裝",
+      "download": "下載",
+      "remove": "移除",
+      "downloaded": "下載完成",
+      "download_failed": "下載失敗",
+      "removed": "已移除",
+      "remove_failed": "無法移除"
     }
   },
   "chat": {
@@ -481,8 +502,8 @@
       "unavailable": "此手機上沒有可以開啟它的應用程式"
     },
     "limits": {
-      "reply_cut_context": "上下文視窗已滿，回覆被截斷。請摘要對話以釋出空間，然後請模型繼續。",
-      "history_dropped": "上下文視窗已滿，因此這次回覆未包含較早的訊息。請摘要對話以釋出空間。",
+      "reply_cut_context": "此回覆已用完模型上下文視窗的剩餘空間。請摘要對話以釋出空間，然後請模型繼續。",
+      "history_dropped": "為配合模型的上下文視窗，此回覆省略了較早的訊息。請摘要對話以釋出空間。",
       "reply_cut_tokens": "回覆已達到模型的標記上限，因此被截斷。",
       "summarize": "摘要對話"
     }
@@ -996,7 +1017,8 @@
       "read_failed": "無法讀取 {{name}}",
       "remove_title": "移除附件",
       "remove_message": "您確定要從聊天中移除此附件嗎？",
-      "shared_content_failed": "無法附加共享內容"
+      "shared_content_failed": "無法附加共享內容",
+      "embedder_missing": "嵌入模型未安裝。請開啟 設定 → 離線就緒狀態 下載，或使用外部供應商。"
     },
     "memory_warning": {
       "short": "記憶體警告",
@@ -1053,7 +1075,7 @@
       "summarizing": "摘要較早的對話",
       "using_summary_other": "使用 {{count}} 條較早訊息的摘要",
       "loading_model": "正在將模型載入記憶",
-      "reply_truncated": "回覆被切短 - 內容視窗已滿",
+      "reply_truncated": "回覆已縮短以配合模型的上下文視窗",
       "tool_call_limit_reached_other": "已達到 {{count}} 呼叫限制 - 根據現有資訊回答",
       "searching_documents": "正在搜尋您的文件",
       "reranking": "重新排列結果",
@@ -1278,7 +1300,9 @@
       "hint": "請記住，內容長度也取決於您使用的模型，並對您的裝置有記憶體影響。",
       "description": "內容長度是 AI 在產生回應時可以使用的最大標記數。",
       "provider_managed": "由提供方設定",
-      "disabled_description": "「情境長度」僅適用於本地模型。您的目前供應商會管理其自身的「情境窗口」。"
+      "disabled_description": "「情境長度」僅適用於本地模型。您的目前供應商會管理其自身的「情境窗口」。",
+      "auto": "自動",
+      "auto_placeholder": "自動（模型與裝置）"
     },
     "max_tool_calls": {
       "title": "最大呼叫次數",

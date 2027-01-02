@@ -1,4 +1,4 @@
-import { addNativeLogListener, loadLlamaModelInfo, toggleNativeLog } from 'llama.rn';
+import { loadLlamaModelInfo } from 'llama.rn';
 
 /**
  * Estimates how much RAM an on-device chat needs, per model, before anything is loaded.
@@ -181,20 +181,4 @@ export function estimateChatMemory({
     total: subtotal + margin,
     fromMetadata: true,
   };
-}
-
-let allocationLoggingEnabled = false;
-
-/**
- * TODO: remove before release - temporary, for calibrating `estimateChatMemory`.
- * Forwards llama.cpp's own allocation lines (model / KV cache / compute buffer sizes) to the JS
- * console so they show up in logcat next to the `[LowMemory]` estimate. Dev builds only.
- */
-export function enableAllocationLogging() {
-  if (!__DEV__ || allocationLoggingEnabled) return;
-  allocationLoggingEnabled = true;
-  toggleNativeLog(true).catch(() => { });
-  addNativeLogListener((_level, text) => {
-    if (/buffer size|KV self size|kv_cache.*size|llama_kv_cache/i.test(text)) console.log(`[LowMemory:native] ${text.trim()}`);
-  });
 }

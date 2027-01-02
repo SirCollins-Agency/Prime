@@ -2,6 +2,16 @@ import { schemaMigrations, addColumns, createTable } from '@nozbe/watermelondb/S
 
 export default schemaMigrations({
   migrations: [
+    // v8 -> v9: Auto context length for on-device workspaces (null on legacy rows = infer from value)
+    {
+      toVersion: 9,
+      steps: [
+        addColumns({
+          table: 'workspaces',
+          columns: [{ name: 'context_length_auto', type: 'boolean', isOptional: true }],
+        }),
+      ],
+    },
     // v7 -> v8: thread summaries made by chat compaction (see utils/chat/compaction)
     {
       toVersion: 8,

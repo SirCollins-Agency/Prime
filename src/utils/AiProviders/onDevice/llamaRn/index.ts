@@ -12,11 +12,15 @@ import { resolveDestinationPathFromGGUFUrl } from '@/utils/models/defaults';
 import { stops } from '@/utils/chat';
 import { ICompleteResponse } from '@/utils/AiProviders/baseOpenAILikeProvider';
 import type OnDeviceProvider from '@/utils/AiProviders/onDevice/index';
-import { getDefaultContextLength } from '@/utils/contextLength';
+import { chooseAutoContextLength, getDefaultContextLength, getDeviceTotalRamBytes, isAutoContextLength } from '@/utils/contextLength';
 import ContextCompactor, { type CompactionChatMessage, truncateMiddle } from '@/utils/chat/contextCompaction';
 import { ContextWindowError, MIN_ON_DEVICE_CONTEXT, isContextLimitError, sanitizeToolMessageSequence } from '@/utils/chat/contextBudget';
 import { throwIfAborted } from '@/utils/chat/abort';
-import { ChatMemoryEstimate, enableAllocationLogging, estimateChatMemory, readGgufShape } from '@/utils/models/memoryEstimate';
+import { ChatMemoryEstimate, estimateChatMemory, readGgufShape } from '@/utils/models/memoryEstimate';
+import { readGgufMetadata, type GgufMetadata } from '@/utils/models/ggufMetadata';
+import { resolveGenerationProfile, type GenerationProfile } from '@/utils/chat/generationProfile';
+import { injectToolsIntoMessages, parsePromptToolCalls, stripPromptToolMarkup } from '@/utils/chat/promptTools';
+import { stripTrailingStopMarkers } from '@/utils/chat/templatePack';
 import { isDraftModel } from '@/utils/models/draftModel';
 import Telemetry from '@/utils/Telemetry';
 import i18n from '@/i18n';
@@ -66,7 +70,7 @@ export default class LlamaRnWrapper {
    *  4. Context shifting is disabled so an overlong prompt is rejected/compacted instead of silently
    *     evicting the start of the conversation.
    */
-  /** Scales with device RAM up to a max of 2048 - see src/utils/contextLength.ts */
+  /** Fallback RAM-tier window used only before model metadata is available - see src/utils/contextLength.ts */
   static get DEFAULT_CONTEXT_LENGTH(): number {
     return getDefaultContextLength();
   }
@@ -117,6 +121,9 @@ export default class LlamaRnWrapper {
    */
   private contextQueue: Promise<unknown> = Promise.resolve();
   private _compactor: { contextLength: number; instance: ContextCompactor } | null = null;
+  private metadata: GgufMetadata | null = null;
+  private _profile: GenerationProfile | null = null;
+  private _profileKey = '';
   private initializing: Promise<boolean> | null = null;
   private keepAliveTimer: ReturnType<typeof setTimeout> | null = null;
   private keepAliveInterval = 1000 * 60 * 5;
@@ -197,12 +204,119 @@ export default class LlamaRnWrapper {
   }
 
   get nPredict() {
-    return LlamaRnWrapper.DEFAULT_N_PREDICT;
+    return this._profile?.maxOutputTokens ?? LlamaRnWrapper.DEFAULT_N_PREDICT;
+  }
+
+  /** True when the workspace stores Auto context (model/device derived). */
+  private get autoContextEnabled(): boolean {
+    const ws = this.parent.workspace as any;
+    const stored = Number(ws?.contextLength);
+    if (ws?.contextLengthAuto === true) return true;
+    if (ws?.contextLengthAuto === false) return false;
+    // Rows created before the flag existed: 0 or legacy <=2048 values were the RAM default.
+    return isAutoContextLength(stored) || (Number.isFinite(stored) && stored > 0 && stored <= 2048);
   }
 
   get contextLength() {
-    const requested = this.parent.workspace?.contextLength ?? LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
-    return Number.isFinite(requested) ? Math.max(MIN_ON_DEVICE_CONTEXT, Math.floor(requested)) : LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH;
+    const ws = this.parent.workspace as any;
+    const stored = Number(ws?.contextLength);
+    if (!this.autoContextEnabled && Number.isFinite(stored) && stored > 0) {
+      return Math.max(MIN_ON_DEVICE_CONTEXT, Math.floor(stored));
+    }
+    if (this._profile) return Math.max(MIN_ON_DEVICE_CONTEXT, this._profile.contextWindow);
+    if (Number.isFinite(stored) && stored > 0) return Math.max(MIN_ON_DEVICE_CONTEXT, Math.floor(stored));
+    return Math.max(MIN_ON_DEVICE_CONTEXT, LlamaRnWrapper.DEFAULT_CONTEXT_LENGTH);
+  }
+
+  /**
+   * Resolves (and caches) the generation profile for this model: context window (adaptive Auto
+   * mode or manual override), output budget, stop sequences, BOS/EOS, tool protocol and
+   * reasoning defaults. Reads only local files - never touches the network.
+   */
+  async generationProfile(): Promise<GenerationProfile> {
+    const ws = this.parent.workspace as any;
+    const auto = this.autoContextEnabled;
+    const manualContext = auto ? null : Number(ws?.contextLength) || null;
+    let ggufPath = this.ggufFilePath;
+    if (!ggufPath) {
+      try {
+        ggufPath = await this.determineGgufFilePath();
+      } catch {
+        ggufPath = null;
+      }
+    }
+    const key = [
+      this.model,
+      ggufPath ?? '',
+      auto ? 'auto' : `manual:${manualContext}`,
+      this.context ? String(this.supportsNativeToolCalling) : 'unloaded',
+    ].join('|');
+    if (this._profile && this._profileKey === key) return this._profile;
+
+    let metadata: GgufMetadata | null = null;
+    if (ggufPath) metadata = await readGgufMetadata(ggufPath);
+    this.metadata = metadata;
+
+    let autoContext: number | null = null;
+    if (auto) {
+      try {
+        const mmprojPath = this.mmprojFilePath && (await RNFS.exists(this.mmprojFilePath)) ? this.mmprojFilePath : null;
+        const [weights, mmproj, shape] = ggufPath
+          ? await Promise.all([
+              RNFS.stat(ggufPath),
+              mmprojPath ? RNFS.stat(mmprojPath) : null,
+              readGgufShape(ggufPath),
+            ])
+          : [null, null, null];
+        const weightsBytes = Math.max(0, (Number(weights?.size) || 0) - (this.modelDefinition?.lazyBytes ?? 0));
+        const mmprojBytes = Number(mmproj?.size) || 0;
+        autoContext = chooseAutoContextLength({
+          modelContextLength: metadata?.contextLength ?? null,
+          totalRamBytes: getDeviceTotalRamBytes(),
+          estimateBytes: (nCtx) => estimateChatMemory({
+            weightsBytes,
+            mmprojBytes,
+            shape,
+            nCtx,
+            nUbatch: Math.min(LlamaRnWrapper.N_BATCH, nCtx),
+          }).total,
+        });
+      } catch {
+        autoContext = chooseAutoContextLength({
+          modelContextLength: metadata?.contextLength ?? null,
+          totalRamBytes: getDeviceTotalRamBytes(),
+        });
+      }
+    }
+
+    const modelDef = this.modelDefinition;
+    const profile = resolveGenerationProfile({
+      modelId: this.model,
+      modelName: modelDef?.name,
+      architecture: metadata?.architecture ?? modelDef?.type ?? null,
+      metadata,
+      nativeToolCalling: this.context ? this.supportsNativeToolCalling : undefined,
+      templateOverride: modelDef?.chatTemplateString
+        ? { chatTemplate: modelDef.chatTemplateString }
+        : null,
+      providerCapabilities: {
+        stopSequences: Array.isArray(modelDef?.stopWords)
+          ? modelDef!.stopWords
+          : modelDef?.stopWords
+            ? [String(modelDef.stopWords)]
+            : null,
+        ...(modelDef?.capabilities?.includes('tool-use') ? { supportsTools: true } : {}),
+      },
+      task: 'chat',
+      deviceMaxContext: auto ? autoContext : undefined,
+      userOverride: {
+        contextWindow: manualContext,
+      },
+    });
+
+    this._profile = profile;
+    this._profileKey = key;
+    return profile;
   }
 
   /** Tokens kept free for the reply when fitting the prompt. */
@@ -358,6 +472,8 @@ export default class LlamaRnWrapper {
         // Catalog models are known to load. Only files the user added can be a draft.
         if (!this.modelDefinition && (await isDraftModel(this.ggufFilePath))) throw new Error(i18n.t('models.draft_model'));
 
+        // Resolve metadata-driven Auto context/profile before creating the native context.
+        await this.generationProfile();
         this.log(`Loading ${this.model} @ ${this.contextLength} context length`);
         const mmprojPath = await this.availableMmprojPath();
         this.context = await this.createContext({ multimodal: !!mmprojPath });
@@ -370,11 +486,14 @@ export default class LlamaRnWrapper {
             this.context = await this.createContext({ multimodal: false });
           }
         }
+        await this.generationProfile();
         this.log(`${this.name} initialized`, {
           devices: this.context.devices,
           nativeToolCalling: this.supportsNativeToolCalling,
           jinja: this.context.isJinjaSupported(),
           vision: this.visionEnabled,
+          contextLength: this.contextLength,
+          toolProtocol: this._profile?.toolProtocol,
         });
         return true;
       } catch (error) {
@@ -426,7 +545,6 @@ export default class LlamaRnWrapper {
 
   private async createContext({ multimodal }: { multimodal: boolean }) {
     const nCtx = this.contextLength;
-    enableAllocationLogging(); // TODO: remove before release - see memoryEstimate.ts
     const details = { source: this.modelDefinition ? 'catalog' : 'imported', model_id: this.model, n_ctx: nCtx, multimodal };
     return Telemetry.trackNativeModelLoad('chat', this.ggufFilePath!, details, () => initLlama({
       model: this.ggufFilePath!,
@@ -743,9 +861,11 @@ export default class LlamaRnWrapper {
     const truncatedByContext = !!result.context_full || (!!result.cappedByContext && !!result.stopped_limit && !result.stopped_eos && !result.stopped_word);
     if (truncatedByContext) this.log('Reply hit the context window limit and was cut short. Consider raising the workspace context length.');
     if (result.truncated) this.log('Prompt was truncated by llama.cpp to fit the context window.');
+    const visibleContent = result.content ?? result.text ?? '';
+    const textResponse = stripTrailingStopMarkers(visibleContent, this._profile?.stopSequences ?? []);
     return {
       // `content` has reasoning/tool call markup already parsed out by chat.cpp; `text` is the raw output.
-      textResponse: result.content ?? result.text ?? '',
+      textResponse,
       truncatedByContext,
       toolCalls: result.tool_calls?.length ? result.tool_calls : undefined,
       metrics: {
@@ -797,9 +917,13 @@ export default class LlamaRnWrapper {
     if (!this.context) await this.initialize();
     if (!this.context) throw new Error('LlamaRnWrapper::runCompletion: Model not initialized');
 
-    const useTools = this.supportsNativeToolCalling && availableTools.length > 0;
-    if (availableTools.length && !useTools) this.log(`Model template has no tool support - ${availableTools.length} tool(s) will not be offered.`);
+    const nativeToolsSupported = this.supportsNativeToolCalling;
+    const offersNativeTools = nativeToolsSupported && availableTools.length > 0;
+    const offersPromptTools = !nativeToolsSupported && availableTools.length > 0;
+    if (offersPromptTools) this.log(`Model template has no native tool support - using prompt-based tool calling for ${availableTools.length} tool(s).`);
 
+    const profile = await this.generationProfile();
+    const stopSequences = profile.stopSequences.length ? profile.stopSequences : [...stops];
     const requestedPredict = options.nPredict ?? this.nPredict;
     const sourceMessages = this.dropUnsupportedMedia(messages);
 
@@ -822,12 +946,17 @@ export default class LlamaRnWrapper {
       // A native context rejection despite our own token count is retried once with a much smaller
       // budget and no optional tools. Never surface the native string as a chat reply.
       let budgetOverride: number | undefined;
-      let allowTools = useTools;
+      let allowTools = availableTools.length > 0;
+      let promptToolCall = false;
 
       for (let attempt = 0; attempt < 2; attempt++) {
+        promptToolCall = allowTools && offersPromptTools;
+        const preparedMessages = promptToolCall
+          ? injectToolsIntoMessages(sourceMessages, availableTools)
+          : sourceMessages;
         const fitted = await this.fitMessagesToContext(
-          sourceMessages,
-          allowTools ? availableTools : [],
+          preparedMessages,
+          allowTools && offersNativeTools ? availableTools : [],
           { promptBudgetOverride: budgetOverride },
         );
         const { messages: fittedMessages, promptTokens } = fitted;
@@ -854,7 +983,7 @@ export default class LlamaRnWrapper {
             {
               messages: fittedMessages as any,
               n_predict: nPredict,
-              stop: [...stops],
+              stop: stopSequences,
               jinja: this.context.isJinjaSupported(),
               // Keep thinking blocks inline - the chat UI already extracts them into the thought chain.
               reasoning_format: 'none',
@@ -863,6 +992,17 @@ export default class LlamaRnWrapper {
             },
             guardedOnToken,
           );
+          if (promptToolCall && !(result.tool_calls?.length)) {
+            const parsed = parsePromptToolCalls(result.content ?? result.text ?? '');
+            return {
+              ...result,
+              content: parsed.content,
+              text: parsed.content,
+              tool_calls: (parsed.toolCalls.length ? parsed.toolCalls : undefined) as any,
+              cappedByContext,
+              promptTokens,
+            };
+          }
           return { ...result, cappedByContext, promptTokens };
         } catch (error) {
           if (attempt === 0 && !emittedToken && isContextLimitError(error)) {
@@ -928,19 +1068,33 @@ export default class LlamaRnWrapper {
     signal: AbortSignal | null = null,
   ): Promise<ICompleteResponse> {
     let streamed = '';
+    let emitted = '';
+    // Prompt-based tool calls stream their `<tool_call>` markup through the raw token channel;
+    // hide it from the UI while the reply is still being generated.
+    const promptToolsActive = availableTools.length > 0 && !this.supportsNativeToolCalling;
+    const emitVisible = (raw: string) => {
+      const visible = promptToolsActive ? stripPromptToolMarkup(raw) : raw;
+      if (visible.length > emitted.length && visible.startsWith(emitted)) {
+        const delta = visible.slice(emitted.length);
+        emitted = visible;
+        if (delta) callback(delta);
+      } else if (visible.length && !visible.startsWith(emitted) && !promptToolsActive) {
+        callback(visible);
+        emitted = visible;
+      }
+    };
     const result = await this.runCompletion(messages, availableTools, (data: TokenData) => {
       // `content` is the accumulated, parsed assistant text (no tool call markup).
       // When chat.cpp cannot give us a parsed view we fall back to the raw token.
       if (typeof data.content === 'string') {
         if (data.content.length <= streamed.length) return;
-        const delta = data.content.startsWith(streamed) ? data.content.slice(streamed.length) : data.content;
         streamed = data.content;
-        if (delta) callback(delta);
+        emitVisible(streamed);
         return;
       }
       if (data.token) {
         streamed += data.token;
-        callback(data.token);
+        emitVisible(streamed);
       }
     }, signal);
     return this.toCompleteResponse(result);

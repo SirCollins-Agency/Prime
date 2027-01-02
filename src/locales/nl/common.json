@@ -161,7 +161,8 @@
       "tool_limits": "Limieten voor hulpmiddelen",
       "tool_auto_approvals": "Automatische toolgoedkeuringen",
       "clear_temp_files": "Tijdelijke bestanden wissen",
-      "temp_files_cleared": "Tijdelijke bestanden gewist"
+      "temp_files_cleared": "Tijdelijke bestanden gewist",
+      "offline_readiness": "Offline gereedheid"
     },
     "tool_limits": {
       "description": "Het maximale aantal hulpmiddelen dat het model in één antwoord krijgt. Heb je meer hulpmiddelen ingeschakeld dan de limiet, dan worden alleen de meest relevante voor je bericht aangeboden. Geldt voor alle werkruimten.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Voer je model in (bijv. {{example}})",
       "models_load_failed": "Kon modellen van deze provider niet laden. Controleer je referenties of voer de modelnaam handmatig in.",
       "no_tool_calls": "Dit model werd gedetecteerd als <bold>geen ondersteuning voor hulpmiddeloproepen</bold>. Alleen eenvoudige chat + RAG zal worden ondersteund"
+    },
+    "offline_readiness": {
+      "page_title": "Offline gereedheid",
+      "description": "Prime werkt offline met wat op dit apparaat is geïnstalleerd. Optionele pakketten worden alleen gedownload wanneer u ervoor kiest.",
+      "chat_model": "Chatmodel",
+      "chat_model_description": "Het model op het apparaat waarmee u zonder verbinding chat.",
+      "templates": "Chatsjablonen",
+      "templates_description": "Meegeleverd sjabloon- en modelfamiliepakket voor stops, tools en prompts. Altijd offline beschikbaar.",
+      "embedding": "Embeddingmodel",
+      "embedding_description": "Vindt relevante documentfragmenten en maakt zoeken in herinneringen op het apparaat mogelijk.",
+      "reranker": "Reranker (optioneel)",
+      "reranker_description": "Optionele cross-encoder die document- en toolselectie verbetert.",
+      "status_ready": "Gereed",
+      "status_missing": "Niet geïnstalleerd",
+      "download": "Downloaden",
+      "remove": "Verwijderen",
+      "downloaded": "Download voltooid",
+      "download_failed": "Download mislukt",
+      "removed": "Verwijderd",
+      "remove_failed": "Verwijderen mislukt"
     }
   },
   "chat": {
@@ -494,8 +515,8 @@
       "unavailable": "Geen enkele app op dit toestel kan dit openen"
     },
     "limits": {
-      "reply_cut_context": "Het antwoord is afgebroken omdat het contextvenster vol is. Vat de chat samen om ruimte vrij te maken en vraag het model daarna om door te gaan.",
-      "history_dropped": "Het contextvenster is vol, daarom zijn oudere berichten weggelaten uit dit antwoord. Vat de chat samen om ruimte vrij te maken.",
+      "reply_cut_context": "Dit antwoord bereikte de resterende ruimte in het contextvenster van het model. Vat de chat samen om ruimte vrij te maken en vraag het model daarna verder te gaan.",
+      "history_dropped": "Oudere berichten zijn weggelaten uit dit antwoord om binnen het contextvenster van het model te passen. Vat de chat samen om ruimte vrij te maken.",
       "reply_cut_tokens": "Het antwoord is afgebroken omdat de tokenlimiet van het model is bereikt.",
       "summarize": "Chat samenvatten"
     }
@@ -1035,7 +1056,8 @@
       "read_failed": "Kon {{name}} niet lezen",
       "remove_title": "Bijlage verwijderen",
       "remove_message": "Weet je zeker dat je deze bijlage uit de chat wilt verwijderen?",
-      "shared_content_failed": "Kon de gedeelde inhoud niet bijvoegen"
+      "shared_content_failed": "Kon de gedeelde inhoud niet bijvoegen",
+      "embedder_missing": "Het embeddingmodel is niet geïnstalleerd. Open Instellingen → Offline gereedheid om het te downloaden, of gebruik een externe provider."
     },
     "memory_warning": {
       "short": "Geheugen waarschuwing",
@@ -1093,7 +1115,7 @@
       "using_summary_one": "Een samenvatting van {{count}} eerder bericht gebruiken",
       "using_summary_other": "Een samenvatting van {{count}} eerdere berichten gebruiken",
       "loading_model": "Model in geheugen laden",
-      "reply_truncated": "Antwoord was afgekort - het contextvenster is vol",
+      "reply_truncated": "Het antwoord is ingekort om binnen het contextvenster van het model te passen",
       "tool_call_limit_reached_one": "Aantal vragen met {{count}} is bereikt - antwoord met de beschikbare informatie.",
       "tool_call_limit_reached_other": "Limiet van {{count}} toolaanroepen bereikt - antwoord met de beschikbare informatie",
       "searching_documents": "Je documenten doorzoeken",
@@ -1320,7 +1342,9 @@
       "hint": "Houd in gedachte dat de contextlengte ook afhankelijk is van het model dat je gebruikt en geheugenimplicaties voor je apparaat heeft.",
       "description": "Contextlengte is het maximale aantal tokens dat de AI kan gebruiken bij het genereren van een antwoord.",
       "provider_managed": "Gegeven door de aanbieder",
-      "disabled_description": "De contextlengte is alleen van toepassing op modellen die op het apparaat draaien. Uw huidige provider beheert zelf de context."
+      "disabled_description": "De contextlengte is alleen van toepassing op modellen die op het apparaat draaien. Uw huidige provider beheert zelf de context.",
+      "auto": "Automatisch",
+      "auto_placeholder": "Automatisch (model en apparaat)"
     },
     "max_tool_calls": {
       "title": "Maximaal aantal oproepen",

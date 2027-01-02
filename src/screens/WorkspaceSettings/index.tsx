@@ -4,6 +4,7 @@ import useWorkspace from "@/hooks/useWorkspace";
 import { useEffect, useState } from "react";
 import { NativeEventEmitter } from "react-native";
 import Workspace from "@/database/models/Workspace";
+import { AUTO_CONTEXT_LENGTH } from "@/utils/contextLength";
 import { useTranslation } from "react-i18next";
 import { tKey } from "@/i18n";
 
@@ -85,12 +86,13 @@ const PAGES = {
       title={tKey('workspace_settings.context_length.title')}
       currentLabel={tKey('workspace_settings.context_length.current')}
       suggestionsLabel={tKey('workspace_settings.context_length.suggested')}
-      placeholder={tKey('workspace_settings.context_length.placeholder')}
       saveErrorMessage={tKey('workspace_settings.context_length.save_error')}
-      resetValue={Workspace.defaultContextLength}
+      resetValue={AUTO_CONTEXT_LENGTH}
+      emptyValue={AUTO_CONTEXT_LENGTH}
+      placeholder={tKey('workspace_settings.context_length.auto_placeholder')}
       hint={tKey('workspace_settings.context_length.hint')}
       reattachProviderOnSave={true}
-      suggestions={[512, 1024, 2048, 4096, 8192]}
+      suggestions={[2048, 4096, 8192, 16384, 32768]}
     />
   ),
   max_tool_calls: (props: any) => <MaxToolCallsView {...props} />,

@@ -161,7 +161,8 @@
       "tool_limits": "Límites de herramientas",
       "tool_auto_approvals": "Aprobaciones automáticas de herramientas",
       "clear_temp_files": "Limpiar archivos temporales",
-      "temp_files_cleared": "Archivos temporales eliminados"
+      "temp_files_cleared": "Archivos temporales eliminados",
+      "offline_readiness": "Disponibilidad sin conexión"
     },
     "tool_limits": {
       "description": "El número máximo de herramientas que se ofrecen al modelo en una sola respuesta. Si tienes más herramientas activadas que el límite, solo se ofrecen las más relevantes para tu mensaje. Se aplica a todos los espacios de trabajo.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Ingrese su modelo (p. ej. {{example}})",
       "models_load_failed": "No se pudieron cargar los modelos de este proveedor. Verifique sus credenciales o ingrese el nombre del modelo manualmente.",
       "no_tool_calls": "Se detectó que este modelo no tiene <bold>compatibilidad con llamadas a herramientas</bold>. Solo se admitirán chat simple + RAG"
+    },
+    "offline_readiness": {
+      "page_title": "Disponibilidad sin conexión",
+      "description": "Prime funciona sin conexión con lo que está instalado en este dispositivo. Los paquetes opcionales solo se descargan cuando usted lo elige.",
+      "chat_model": "Modelo de chat",
+      "chat_model_description": "El modelo en el dispositivo que se usa para chatear sin conexión.",
+      "templates": "Plantillas de chat",
+      "templates_description": "Paquete incluido de plantillas y familias de modelos para paradas, herramientas y prompts. Siempre disponible sin conexión.",
+      "embedding": "Modelo de embeddings",
+      "embedding_description": "Encuentra fragmentos de documentos relevantes y permite la búsqueda en la memoria en el dispositivo.",
+      "reranker": "Reranker (opcional)",
+      "reranker_description": "Cross-encoder opcional que mejora la selección de documentos y herramientas.",
+      "status_ready": "Listo",
+      "status_missing": "No instalado",
+      "download": "Descargar",
+      "remove": "Quitar",
+      "downloaded": "Descarga completada",
+      "download_failed": "La descarga falló",
+      "removed": "Eliminado",
+      "remove_failed": "No se pudo eliminar"
     }
   },
   "chat": {
@@ -507,8 +528,8 @@
       "unavailable": "Ninguna aplicación de este teléfono puede abrir esto"
     },
     "limits": {
-      "reply_cut_context": "La respuesta se cortó porque la ventana de contexto está llena. Resuma el chat para liberar espacio y luego pida al modelo que continúe.",
-      "history_dropped": "La ventana de contexto está llena, por lo que se omitieron los mensajes más antiguos en esta respuesta. Resuma el chat para liberar espacio.",
+      "reply_cut_context": "Esta respuesta alcanzó el espacio restante en la ventana de contexto del modelo. Resume el chat para liberar espacio y luego pídele que continúe.",
+      "history_dropped": "Se omitieron mensajes anteriores de esta respuesta para que encajara en la ventana de contexto del modelo. Resume el chat para liberar espacio.",
       "reply_cut_tokens": "La respuesta se cortó porque alcanzó el límite de tokens del modelo.",
       "summarize": "Resumir chat"
     }
@@ -1074,7 +1095,8 @@
       "read_failed": "No se pudo leer {{name}}",
       "remove_title": "Quitar archivo adjunto",
       "remove_message": "¿Está seguro de que desea quitar este archivo adjunto del chat?",
-      "shared_content_failed": "No se pudo adjuntar el contenido compartido"
+      "shared_content_failed": "No se pudo adjuntar el contenido compartido",
+      "embedder_missing": "El modelo de embeddings no está instalado. Abra Ajustes → Disponibilidad sin conexión para descargarlo o use un proveedor externo."
     },
     "memory_warning": {
       "short": "Advertencia de memoria",
@@ -1133,7 +1155,7 @@
       "using_summary_one": "Usando un resumen de {{count}} mensaje anterior",
       "using_summary_other": "Usando un resumen de {{count}} mensajes anteriores",
       "loading_model": "Cargando modelo en memoria",
-      "reply_truncated": "La respuesta se cortó - la ventana de contexto está llena",
+      "reply_truncated": "La respuesta se acortó para ajustarse a la ventana de contexto del modelo",
       "tool_call_limit_reached_many": "Se ha alcanzado el límite de {{count}} llamadas a la herramienta - respondiendo con la información disponible.",
       "tool_call_limit_reached_one": "Se ha alcanzado el límite de {{count}}. Responderé con la información disponible.",
       "tool_call_limit_reached_other": "Se ha alcanzado el límite de {{count}} llamadas a la herramienta - respondiendo con la información disponible.",
@@ -1362,7 +1384,9 @@
       "hint": "Tenga en cuenta que la longitud del contexto también depende del modelo que está utilizando y tiene implicaciones de memoria para su dispositivo.",
       "description": "La longitud del contexto es el número máximo de tokens que la IA puede usar mientras genera una respuesta.",
       "provider_managed": "Configurado por el proveedor",
-      "disabled_description": "La longitud del contexto solo se aplica a los modelos que se ejecutan en el dispositivo. Tu proveedor actual gestiona su propia ventana de contexto."
+      "disabled_description": "La longitud del contexto solo se aplica a los modelos que se ejecutan en el dispositivo. Tu proveedor actual gestiona su propia ventana de contexto.",
+      "auto": "Automático",
+      "auto_placeholder": "Automático (modelo y dispositivo)"
     },
     "max_tool_calls": {
       "title": "Número máximo de llamadas",

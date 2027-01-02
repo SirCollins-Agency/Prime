@@ -161,7 +161,8 @@
       "tool_limits": "Giới hạn công cụ",
       "tool_auto_approvals": "Tự động phê duyệt công cụ",
       "clear_temp_files": "Xóa tệp tạm thời",
-      "temp_files_cleared": "Đã xóa tệp tạm thời"
+      "temp_files_cleared": "Đã xóa tệp tạm thời",
+      "offline_readiness": "Trạng thái sẵn sàng ngoại tuyến"
     },
     "tool_limits": {
       "description": "Số công cụ tối đa được cung cấp cho mô hình trong một câu trả lời. Khi bạn bật nhiều công cụ hơn giới hạn, chỉ những công cụ liên quan nhất đến tin nhắn của bạn mới được cung cấp. Áp dụng cho mọi không gian làm việc.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Nhập mô hình của bạn (ví dụ: {{example}})",
       "models_load_failed": "Không thể tải mô hình từ nhà cung cấp này. Kiểm tra thông tin đăng nhập của bạn hoặc nhập tên mô hình theo cách thủ công.",
       "no_tool_calls": "Mô hình này được phát hiện có <bold>không hỗ trợ gọi công cụ</bold>. Chỉ trò chuyện đơn giản + RAG sẽ được hỗ trợ"
+    },
+    "offline_readiness": {
+      "page_title": "Trạng thái sẵn sàng ngoại tuyến",
+      "description": "Prime hoạt động ngoại tuyến với những gì đã cài trên thiết bị này. Gói tùy chọn chỉ được tải xuống khi bạn chọn tải.",
+      "chat_model": "Mô hình trò chuyện",
+      "chat_model_description": "Mô hình trên thiết bị dùng để trò chuyện khi không có kết nối.",
+      "templates": "Mẫu trò chuyện",
+      "templates_description": "Gói mẫu và họ mô hình đi kèm cho điểm dừng, công cụ và lời nhắc. Luôn sẵn có ngoại tuyến.",
+      "embedding": "Mô hình nhúng",
+      "embedding_description": "Tìm các đoạn tài liệu liên quan và hỗ trợ tìm kiếm bộ nhớ trên thiết bị.",
+      "reranker": "Bộ xếp hạng lại (tùy chọn)",
+      "reranker_description": "Bộ mã hóa chéo tùy chọn giúp cải thiện việc chọn tài liệu và công cụ khi được cài đặt.",
+      "status_ready": "Sẵn sàng",
+      "status_missing": "Chưa cài đặt",
+      "download": "Tải xuống",
+      "remove": "Xóa",
+      "downloaded": "Tải xuống hoàn tất",
+      "download_failed": "Tải xuống thất bại",
+      "removed": "Đã xóa",
+      "remove_failed": "Không thể xóa"
     }
   },
   "chat": {
@@ -481,8 +502,8 @@
       "unavailable": "Không có ứng dụng nào trên điện thoại này mở được nội dung này"
     },
     "limits": {
-      "reply_cut_context": "Phản hồi bị cắt do cửa sổ ngữ cảnh đã đầy. Hãy tóm tắt cuộc trò chuyện để giải phóng dung lượng, rồi yêu cầu mô hình tiếp tục.",
-      "history_dropped": "Cửa sổ ngữ cảnh đã đầy nên các tin nhắn cũ hơn bị bỏ qua trong phản hồi này. Hãy tóm tắt cuộc trò chuyện để giải phóng dung lượng.",
+      "reply_cut_context": "Câu trả lời này đã chạm đến phần dung lượng còn lại trong cửa sổ ngữ cảnh của mô hình. Hãy tóm tắt cuộc trò chuyện để giải phóng chỗ trống, rồi yêu cầu mô hình tiếp tục.",
+      "history_dropped": "Các tin nhắn cũ hơn đã bị bỏ khỏi câu trả lời này để vừa với cửa sổ ngữ cảnh của mô hình. Hãy tóm tắt cuộc trò chuyện để giải phóng chỗ trống.",
       "reply_cut_tokens": "Phản hồi bị cắt do đã đạt giới hạn token của mô hình.",
       "summarize": "Tóm tắt cuộc trò chuyện"
     }
@@ -996,7 +1017,8 @@
       "read_failed": "Không thể đọc {{name}}",
       "remove_title": "Xóa đính kèm",
       "remove_message": "Bạn có chắc chắn muốn xóa đính kèm này khỏi trò chuyện không?",
-      "shared_content_failed": "Không thể đính kèm nội dung được chia sẻ"
+      "shared_content_failed": "Không thể đính kèm nội dung được chia sẻ",
+      "embedder_missing": "Mô hình nhúng chưa được cài đặt. Mở Cài đặt → Trạng thái sẵn sàng ngoại tuyến để tải xuống hoặc dùng nhà cung cấp bên ngoài."
     },
     "memory_warning": {
       "short": "Cảnh báo bộ nhớ",
@@ -1053,7 +1075,7 @@
       "summarizing": "Tóm tắt cuộc trò chuyện trước đó",
       "using_summary_other": "Sử dụng bản tóm tắt {{count}} tin nhắn trước đó",
       "loading_model": "Đang tải mô hình vào bộ nhớ",
-      "reply_truncated": "Câu trả lời bị cắt ngắn - cửa sổ bối cảnh đã đầy",
+      "reply_truncated": "Câu trả lời đã được rút ngắn để vừa với cửa sổ ngữ cảnh của mô hình",
       "tool_call_limit_reached_other": "Đã đạt giới hạn số lượng lệnh {{count}} - trả lời bằng những gì có",
       "searching_documents": "Đang tìm kiếm tài liệu của bạn",
       "reranking": "Đang xếp hạng lại kết quả",
@@ -1278,7 +1300,9 @@
       "hint": "Hãy nhớ rằng độ dài bối cảnh cũng phụ thuộc vào mô hình bạn đang sử dụng và có ý nghĩa bộ nhớ cho thiết bị của bạn.",
       "description": "Độ dài bối cảnh là số token tối đa mà AI có thể sử dụng khi tạo phản hồi.",
       "provider_managed": "Đã thiết lập bởi nhà cung cấp",
-      "disabled_description": "Độ dài ngữ cảnh chỉ áp dụng cho các mô hình trên thiết bị. Nhà cung cấp hiện tại của bạn quản lý cửa sổ ngữ cảnh của riêng mình."
+      "disabled_description": "Độ dài ngữ cảnh chỉ áp dụng cho các mô hình trên thiết bị. Nhà cung cấp hiện tại của bạn quản lý cửa sổ ngữ cảnh của riêng mình.",
+      "auto": "Tự động",
+      "auto_placeholder": "Tự động (mô hình và thiết bị)"
     },
     "max_tool_calls": {
       "title": "Số lượng lệnh gọi tối đa",

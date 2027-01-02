@@ -161,7 +161,8 @@
       "tool_limits": "Araç sınırları",
       "tool_auto_approvals": "Araç otomatik onayları",
       "clear_temp_files": "Geçici dosyaları temizle",
-      "temp_files_cleared": "Geçici dosyalar temizlendi"
+      "temp_files_cleared": "Geçici dosyalar temizlendi",
+      "offline_readiness": "Çevrimdışı hazırlık"
     },
     "tool_limits": {
       "description": "Modele tek bir yanıtta sunulan en fazla araç sayısı. Sınırdan daha fazla aracı açtıysanız yalnızca mesajınızla en ilgili olanlar sunulur. Tüm çalışma alanları için geçerlidir.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Modelinizi girin (örn. {{example}})",
       "models_load_failed": "Bu sağlayıcıdan modeller yüklenemedi. Kimlik bilgilerinizi kontrol edin veya model adını manuel olarak girin.",
       "no_tool_calls": "Bu modelin <bold>araç çağırma desteğinin olmadığı</bold> tespit edildi. Yalnızca basit sohbet + RAG desteklenecektir"
+    },
+    "offline_readiness": {
+      "page_title": "Çevrimdışı hazırlık",
+      "description": "Prime bu cihazda yüklü olanlarla çevrimdışı çalışır. İsteğe bağlı paketler yalnızca siz indirmeyi seçtiğinizde indirilir.",
+      "chat_model": "Sohbet modeli",
+      "chat_model_description": "Bağlantı olmadan sohbet için cihazdaki model.",
+      "templates": "Sohbet şablonları",
+      "templates_description": "Durdurma, araç ve istemler için paketlenmiş şablon ve model ailesi paketi. Her zaman çevrimdışı kullanılabilir.",
+      "embedding": "Gömme modeli",
+      "embedding_description": "İlgili belge parçalarını bulur ve cihazda bellek aramasını destekler.",
+      "reranker": "Yeniden sıralayıcı (isteğe bağlı)",
+      "reranker_description": "Yüklendiğinde belge ve araç seçimini iyileştiren isteğe bağlı çapraz kodlayıcı.",
+      "status_ready": "Hazır",
+      "status_missing": "Yüklü değil",
+      "download": "İndir",
+      "remove": "Kaldır",
+      "downloaded": "İndirme tamamlandı",
+      "download_failed": "İndirme başarısız",
+      "removed": "Kaldırıldı",
+      "remove_failed": "Kaldırılamadı"
     }
   },
   "chat": {
@@ -494,8 +515,8 @@
       "unavailable": "Bu telefondaki hiçbir uygulama bunu açamıyor"
     },
     "limits": {
-      "reply_cut_context": "Bağlam penceresi dolduğu için yanıt yarıda kesildi. Yer açmak için sohbeti özetleyin, ardından modelden devam etmesini isteyin.",
-      "history_dropped": "Bağlam penceresi dolu olduğundan eski mesajlar bu yanıta dahil edilmedi. Yer açmak için sohbeti özetleyin.",
+      "reply_cut_context": "Bu yanıt modelin bağlam penceresindeki kalan alana ulaştı. Yer açmak için sohbeti özetleyin, ardından modelden devam etmesini isteyin.",
+      "history_dropped": "Modelin bağlam penceresine sığması için bu yanıtta daha eski mesajlar atlandı. Yer açmak için sohbeti özetleyin.",
       "reply_cut_tokens": "Yanıt, modelin belirteç sınırına ulaştığı için yarıda kesildi.",
       "summarize": "Sohbeti özetle"
     }
@@ -1035,7 +1056,8 @@
       "read_failed": "{{name}} okunamadı",
       "remove_title": "Eklemeyi Kaldır",
       "remove_message": "Bu dosyayı sohbetten kaldırmak istediğinden emin misiniz?",
-      "shared_content_failed": "Paylaşılan içeriği eklenemedi"
+      "shared_content_failed": "Paylaşılan içeriği eklenemedi",
+      "embedder_missing": "Gömme modeli yüklü değil. İndirmek için Ayarlar → Çevrimdışı hazırlık bölümünü açın veya harici bir sağlayıcı kullanın."
     },
     "memory_warning": {
       "short": "Bellek Dolu Uyarı",
@@ -1093,7 +1115,7 @@
       "using_summary_one": "{{count}} önceki mesajın bir özeti kullanılıyor",
       "using_summary_other": "{{count}} önceki mesajın bir özeti kullanılıyor",
       "loading_model": "Model belleğe yükleniyor",
-      "reply_truncated": "Yanıt kısaldı – bağlam penceresi dolu",
+      "reply_truncated": "Modelin bağlam penceresine sığması için yanıt kısaltıldı",
       "tool_call_limit_reached_one": "{{count}} araç kullanım limiti aşıldı - mevcut bilgilerle yanıt veriliyor",
       "tool_call_limit_reached_other": "{{count}} araç çağrısı limiti aşıldı - mevcut bilgilerle yanıt veriliyor",
       "searching_documents": "Belge arama",
@@ -1320,7 +1342,9 @@
       "hint": "Açıklayın ki, bağlam uzunluğu kullandığınız modele ve cihazınızın belleği için de bir etkiye sahiptir.",
       "description": "Bağlam uzunluğu, yapay zekanın bir yanıt oluştururken kullanabileceği maksimum token sayısını ifade eder.",
       "provider_managed": "Sağlayıcı tarafından belirlenmiş",
-      "disabled_description": "Konum uzunluğu yalnızca cihaz üzerinde çalışan modeller için geçerlidir. Mevcut sağlayıcınız kendi konum penceresini yönetmektedir."
+      "disabled_description": "Konum uzunluğu yalnızca cihaz üzerinde çalışan modeller için geçerlidir. Mevcut sağlayıcınız kendi konum penceresini yönetmektedir.",
+      "auto": "Otomatik",
+      "auto_placeholder": "Otomatik (model ve cihaz)"
     },
     "max_tool_calls": {
       "title": "Maksimum Talep",

@@ -311,10 +311,12 @@ class ToolsManager {
     }
 
     /**
-     * Filters tools by relevance to the user prompt using a cross-encoder reranker.
+     * Filters tools by relevance to the user prompt.
      * Only runs when the tool count exceeds the tool limit for the given provider type - the
      * user's own from Settings > Tool calling > Tool limits, or the default.
-     * Falls back to the full tool set on any failure.
+     *
+     * Selection is fully offline: fast deterministic lexical scoring with an optional local
+     * reranker when its model is already downloaded. Never downloads a model on this path.
      */
     async rerankTools(
         tools: ToolManagerTool['definition'][],
@@ -323,17 +325,13 @@ class ToolsManager {
         onStatus?: (message: string) => void,
     ): Promise<ToolManagerTool['definition'][]> {
         const threshold = (await getToolLimits())[providerType];
-        const reranker = new ToolReranker();
-        await reranker.removeLegacyModel();
 
         if (tools.length <= threshold) {
-            this.log(`Tool count (${tools.length}) within the ${providerType} tool limit (${threshold}), skipping reranking`);
-            // Document and memory reranking share this model, so fetch it even when tools are not reranked
-            reranker.downloadModel({ silent: true }).catch(() => {});
+            this.log(`Tool count (${tools.length}) within the ${providerType} tool limit (${threshold}), skipping selection`);
             return tools;
         }
 
-        return reranker.rerank({
+        return new ToolReranker().rerank({
             prompt,
             tools,
             topN: threshold,

@@ -12,7 +12,7 @@ import { activateKeepAwake, deactivateKeepAwake } from '@/utils/keepAwake';
 import PushNotifications from '@/utils/PushNotifications';
 import Telemetry from '@/utils/Telemetry';
 import uiStore from '@/store/UIStore';
-import { getDefaultContextLength } from '@/utils/contextLength';
+import { AUTO_CONTEXT_LENGTH } from '@/utils/contextLength';
 import i18n from '@/i18n';
 
 /** A single run is stopped after this long (mirrors SCHEDULED_JOB_TIMEOUT_MS on the desktop server). */
@@ -50,7 +50,8 @@ function scheduledJobsWorkspace(): WorkspaceType {
         slug: SCHEDULED_JOBS_WORKSPACE_SLUG,
         systemPrompt: SCHEDULED_JOBS_SYSTEM_PROMPT,
         temperature: null,
-        contextLength: getDefaultContextLength(),
+        contextLength: AUTO_CONTEXT_LENGTH,
+        contextLengthAuto: true,
         maxToolCalls: null,
         isRemote: false,
         remoteConfig: null as any,

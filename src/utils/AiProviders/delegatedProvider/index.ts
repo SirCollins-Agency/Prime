@@ -156,7 +156,7 @@ class DelegatedProvider {
             });
 
             es.addEventListener("error", (event) => {
-                const message = event.message || 'The remote server connection failed.';
+                const message = (event as any).message || 'The remote server connection failed.';
                 signal?.removeEventListener("abort", onAbort);
                 es.close();
                 reject(new Error(message));

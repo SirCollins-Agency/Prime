@@ -10,7 +10,6 @@ import { FileDashed, Sparkle } from "phosphor-react-native";
 import Workspace from "@/database/models/Workspace";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Telemetry from "@/utils/Telemetry";
-import ToolReranker from "@/utils/ToolsManager/toolReranker";
 import { useTranslation } from "react-i18next";
 import usePalette, { useIsLightMode } from "@/hooks/usePalette";
 import useWideLayout from "@/hooks/useWideLayout";
@@ -36,9 +35,6 @@ export default function DataHandling() {
     async function waitAtLeast(ms: number) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
-
-    // Pre-download the reranker model in the background (fire-and-forget, ~37 MB on WiFi)
-    new ToolReranker().downloadModel({ silent: true }).catch(() => {});
 
     // Wait at least 3 seconds on this page just for the user to see the progress
     const [workspace] = await Promise.all([

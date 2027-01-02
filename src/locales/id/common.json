@@ -161,7 +161,8 @@
       "tool_limits": "Batas alat",
       "tool_auto_approvals": "Persetujuan otomatis alat",
       "clear_temp_files": "Bersihkan file sementara",
-      "temp_files_cleared": "File sementara dihapus"
+      "temp_files_cleared": "File sementara dihapus",
+      "offline_readiness": "Kesiapan offline"
     },
     "tool_limits": {
       "description": "Jumlah maksimum alat yang ditawarkan ke model dalam satu balasan. Jika alat yang Anda aktifkan melebihi batas, hanya alat yang paling relevan dengan pesan Anda yang ditawarkan. Berlaku untuk semua ruang kerja.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Masukkan model Anda (misalnya {{example}})",
       "models_load_failed": "Tidak dapat memuat model dari penyedia ini. Periksa kredensial Anda atau masukkan nama model secara manual.",
       "no_tool_calls": "Model ini terdeteksi memiliki <bold>tidak ada dukungan pemanggilan alat</bold>. Hanya obrolan sederhana + RAG yang akan didukung"
+    },
+    "offline_readiness": {
+      "page_title": "Kesiapan offline",
+      "description": "Prime bekerja offline dengan apa yang terpasang di perangkat ini. Paket opsional hanya diunduh saat Anda memilih untuk mengunduhnya.",
+      "chat_model": "Model obrolan",
+      "chat_model_description": "Model di perangkat yang digunakan untuk mengobrol tanpa koneksi.",
+      "templates": "Templat obrolan",
+      "templates_description": "Paket templat dan keluarga model bawaan untuk stop, alat, dan prompt. Selalu tersedia offline.",
+      "embedding": "Model embedding",
+      "embedding_description": "Menemukan bagian dokumen yang relevan dan mendukung pencarian memori di perangkat.",
+      "reranker": "Reranker (opsional)",
+      "reranker_description": "Cross-encoder opsional yang meningkatkan pemilihan dokumen dan alat.",
+      "status_ready": "Siap",
+      "status_missing": "Belum terpasang",
+      "download": "Unduh",
+      "remove": "Hapus",
+      "downloaded": "Unduhan selesai",
+      "download_failed": "Unduhan gagal",
+      "removed": "Dihapus",
+      "remove_failed": "Tidak dapat menghapus"
     }
   },
   "chat": {
@@ -481,8 +502,8 @@
       "unavailable": "Tidak ada aplikasi di ponsel ini yang dapat membuka ini"
     },
     "limits": {
-      "reply_cut_context": "Balasan terpotong karena jendela konteks penuh. Ringkas obrolan untuk mengosongkan ruang, lalu minta model melanjutkan.",
-      "history_dropped": "Jendela konteks penuh, sehingga pesan lama tidak disertakan dalam balasan ini. Ringkas obrolan untuk mengosongkan ruang.",
+      "reply_cut_context": "Balasan ini mencapai sisa ruang di jendela konteks model. Ringkas obrolan untuk mengosongkan ruang, lalu minta model melanjutkan.",
+      "history_dropped": "Pesan yang lebih lama tidak disertakan dalam balasan ini agar muat di jendela konteks model. Ringkas obrolan untuk mengosongkan ruang.",
       "reply_cut_tokens": "Balasan terpotong karena mencapai batas token model.",
       "summarize": "Ringkas obrolan"
     }
@@ -996,7 +1017,8 @@
       "read_failed": "Tidak dapat membaca {{name}}",
       "remove_title": "Hapus Lampiran",
       "remove_message": "Apakah Anda yakin ingin menghapus lampiran ini dari obrolan?",
-      "shared_content_failed": "Tidak dapat melampirkan konten yang dibagikan"
+      "shared_content_failed": "Tidak dapat melampirkan konten yang dibagikan",
+      "embedder_missing": "Model embedding belum terpasang. Buka Pengaturan → Kesiapan offline untuk mengunduhnya, atau gunakan penyedia eksternal."
     },
     "memory_warning": {
       "short": "Peringatan Memori",
@@ -1053,7 +1075,7 @@
       "summarizing": "Meringkas percakapan sebelumnya",
       "using_summary_other": "Menggunakan ringkasan {{count}} pesan sebelumnya",
       "loading_model": "Memuat model ke dalam memori",
-      "reply_truncated": "Balasan dipotong pendek - jendela konteks penuh",
+      "reply_truncated": "Balasan dipendekkan agar muat di jendela konteks model",
       "tool_call_limit_reached_other": "Mencapai batas panggilan alat {{count}} - menjawab dengan informasi yang tersedia",
       "searching_documents": "Mencari dokumen Anda",
       "reranking": "Mengubah urutan hasil",
@@ -1278,7 +1300,9 @@
       "hint": "Ingat bahwa panjang konteks juga tergantung pada model yang Anda gunakan dan memiliki implikasi memori untuk perangkat Anda.",
       "description": "Panjang konteks adalah jumlah maksimum token yang dapat digunakan AI saat membuat respons.",
       "provider_managed": "Ditetapkan oleh penyedia",
-      "disabled_description": "Panjang konteks hanya berlaku untuk model yang berjalan di perangkat. Penyedia Anda saat ini mengelola jendela konteksnya sendiri."
+      "disabled_description": "Panjang konteks hanya berlaku untuk model yang berjalan di perangkat. Penyedia Anda saat ini mengelola jendela konteksnya sendiri.",
+      "auto": "Otomatis",
+      "auto_placeholder": "Otomatis (model dan perangkat)"
     },
     "max_tool_calls": {
       "title": "Jumlah Panggilan Maksimal",

@@ -305,7 +305,12 @@ export default function useAttachments(wsSlug: string, threadSlug: string | null
             setAttachments(prev => prev.map(a => a.uuid === attachment.uuid ? newAttachment : a));
             Telemetry.logEvent(Telemetry.CUSTOM_EVENTS.ACTIONS.DOCUMENT_IMPORTED, { documentType: attachment.type, mode: mode === 'full' ? 'full' : 'embedded' });
         } catch (e) {
-            if (!(e instanceof AttachmentCancelled)) showToast((e as Error).message);
+            if (!(e instanceof AttachmentCancelled)) {
+                const code = (e as { code?: string })?.code;
+                showToast(code === 'EMBEDDER_MODEL_MISSING'
+                    ? i18n.t('models.attachments.embedder_missing')
+                    : (e as Error).message);
+            }
             removeAttachment(attachment);
         } finally {
             uiStore.emitter.emit(CHAT_HANDLER_EVENTS.ENABLE_PROMPT_INPUT);

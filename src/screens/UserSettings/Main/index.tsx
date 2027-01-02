@@ -424,6 +424,11 @@ export function MainView({ goToPage }: MainViewProps) {
                 onPress={() => goToPage('language')}
               />
               <SupportItem
+                title={t('settings.utility.offline_readiness')}
+                icon={<ShieldCheck size={18} color={palette.icon} />}
+                onPress={() => goToPage('offline_readiness')}
+              />
+              <SupportItem
                 title={t('settings.utility.anonymous_telemetry')}
                 icon={<ChartBar size={18} color={palette.icon} />}
                 onPress={() => goToPage('anonymous_telemetry')}

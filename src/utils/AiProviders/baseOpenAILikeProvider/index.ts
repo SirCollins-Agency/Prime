@@ -6,6 +6,7 @@ import { StreamMetrics } from "@/utils/chat/LLMPerformanceMonitor";
 import { MonitoredStream } from "@/utils/chat/LLMPerformanceMonitor";
 import LLMPerformanceMonitor from "@/utils/chat/LLMPerformanceMonitor";
 import getEmbedder from "@/utils/Embedder";
+import OnDeviceEmbedderProvider from "@/utils/Embedder/onDevice";
 import OpenAILite from "@/utils/openai";
 import VectorDB, { SemanticSearchResult } from "@/utils/VectorDB";
 import DocumentReranker from "@/utils/DocumentReranker";
@@ -306,7 +307,8 @@ export default abstract class BaseOpenAILikeProvider {
 
   private unloadModelOnWorkspaceChange(previousWorkspace: WorkspaceType | null, newWorkspace: WorkspaceType) {
     const trackableChanges = {
-      contextLength: previousWorkspace?.contextLength !== newWorkspace.contextLength,
+      contextLength: previousWorkspace?.contextLength !== newWorkspace.contextLength
+        || previousWorkspace?.contextLengthAuto !== newWorkspace.contextLengthAuto,
       temperature: previousWorkspace?.temperature !== newWorkspace.temperature,
     }
 
@@ -484,6 +486,13 @@ export default abstract class BaseOpenAILikeProvider {
       const totalEmbeddings = await VectorDB.getWorkspaceVectorCount(this.workspace.slug);
       if (totalEmbeddings === 0) throw new SilentError('No vectors in vector store');
       onStatus?.(i18n.t('models.status.searching_documents'));
+
+      // Embedding is an optional local pack. Never trigger a download from the chat hot path:
+      // without the embedder, retrieval is skipped and the reply continues offline.
+      if (!(await OnDeviceEmbedderProvider.isModelDownloaded())) {
+        this.log('Embedder model not downloaded - skipping document retrieval');
+        return [];
+      }
 
       const embedder = getEmbedder('native');
       const queryVector = await embedder.embed(userPrompt, 'query');
@@ -886,7 +895,8 @@ export default abstract class BaseOpenAILikeProvider {
     const compact: any[] = [];
     if (system) compact.push({ ...system, content: this.capRetryText(this.messageTextForBudget(system), 1_000) });
     if (anchor && anchor !== system) {
-      const { tool_calls: _dropped, ...plain } = anchor;
+      const plain = { ...anchor };
+      delete plain.tool_calls;
       compact.push({ ...plain, content: this.capRetryText(this.messageTextForBudget(plain), 3_000) });
     }
     return sanitizeToolMessageSequence(compact as any[]) as any[];

@@ -10,7 +10,7 @@ import Memory from './Memory';
 import WorkspaceChatSummary from './WorkspaceChatSummary';
 import PrimeExternal from '@/utils/PrimeExternal';
 import Telemetry from '@/utils/Telemetry';
-import { getDefaultContextLength } from '@/utils/contextLength';
+import { AUTO_CONTEXT_LENGTH, getDefaultContextLength, isAutoContextLength } from '@/utils/contextLength';
 import i18n from '@/i18n';
 
 export type WorkspaceType = {
@@ -21,6 +21,8 @@ export type WorkspaceType = {
   /** `null` means no override - the provider/model default is used and the param is omitted from requests. */
   temperature: number | null;
   contextLength: number;
+  /** True when contextLength is Auto (model/device derived). Existing low-context workspaces migrate to Auto. */
+  contextLengthAuto: boolean;
   /**
    * Max tool calls the agent may run for one reply. `null` = the provider type's default
    * (see `Workspace.defaultMaxToolCalls`), `0` = no limit.
@@ -59,8 +61,12 @@ export default class Workspace extends Model {
    * (or model's) own default applies, without us having to track model-specific temperature rules.
    */
   static defaultTemperature: number | null = null;
-  /** Scales with device RAM up to a max of 2048 - see src/utils/contextLength.ts */
+  /** Default context setting for new workspaces: Auto (derived from the model and device). */
   static get defaultContextLength(): number {
+    return AUTO_CONTEXT_LENGTH;
+  }
+  /** Legacy RAM-tier fallback, kept for migrations and callers without model metadata. */
+  static get fallbackContextLength(): number {
     return getDefaultContextLength();
   }
   static maxSystemPromptLength = 10_000;
@@ -122,8 +128,8 @@ export default class Workspace extends Model {
         let error = '';
         const numValue = Number(value);
         if (typeof value !== 'number' || isNaN(numValue)) error = i18n.t('misc.validation.context_length_not_number');
-        if (numValue <= 0) error = i18n.t('misc.validation.context_length_min', { min: 0 });
-        if (numValue <= 50) error = i18n.t('misc.validation.context_length_min', { min: 50 });
+        // 0 (or auto) means Auto - all other values must be a usable window.
+        if (numValue !== AUTO_CONTEXT_LENGTH && numValue <= 50) error = i18n.t('misc.validation.context_length_min', { min: 50 });
         return { valid: !error, error };
       },
     },
@@ -145,6 +151,7 @@ export default class Workspace extends Model {
   @text('system_prompt') systemPrompt!: string;
   @field('temperature') temperature!: number | null;
   @field('context_length') contextLength!: number;
+  @field('context_length_auto') contextLengthAuto!: boolean | null;
   @field('max_tool_calls') maxToolCalls!: number | null;
   @field('is_remote') isRemote!: boolean;
   @json('remote_config', (json: any) => json) remoteConfig!: WorkspaceType['remoteConfig'];
@@ -155,13 +162,19 @@ export default class Workspace extends Model {
   }
 
   static toWorkspaceObject(data: any): WorkspaceType {
-    const { name, slug, createdAt, systemPrompt, temperature, contextLength, maxToolCalls = null, isRemote = false, remoteConfig = null } = data;
+    const { name, slug, createdAt, systemPrompt, temperature, contextLength, contextLengthAuto, maxToolCalls = null, isRemote = false, remoteConfig = null } = data;
+    // Rows written before Auto existed have no flag. Low/default context values from those versions
+    // migrate to Auto; larger explicit values (4k+) keep their setting.
+    const resolvedAuto = contextLengthAuto === null || contextLengthAuto === undefined
+      ? isAutoContextLength(contextLength) || (typeof contextLength === 'number' && contextLength > 0 && contextLength <= 2048)
+      : !!contextLengthAuto;
     return {
       name: name,
       slug: slug,
       systemPrompt,
       temperature,
-      contextLength,
+      contextLength: resolvedAuto ? AUTO_CONTEXT_LENGTH : contextLength,
+      contextLengthAuto: resolvedAuto,
       maxToolCalls: maxToolCalls ?? null,
       isRemote,
       remoteConfig,
@@ -247,13 +260,14 @@ export default class Workspace extends Model {
       newWorkspace = await database.get(Workspace.table).create((workspace: any) => {
         workspace.name = name;
         workspace.slug = slug;
-        workspace.system_prompt = Workspace.defaultSystemPrompt;
+        workspace.systemPrompt = Workspace.defaultSystemPrompt;
         workspace.temperature = Workspace.defaultTemperature; // null - inherit the provider default
-        workspace.context_length = Workspace.defaultContextLength;
-        workspace.max_tool_calls = null; // provider type default
-        workspace.is_remote = false;
-        workspace.remote_config = null;
-        workspace.created_at = Date.now();
+        workspace.contextLength = AUTO_CONTEXT_LENGTH;
+        workspace.contextLengthAuto = true;
+        workspace.maxToolCalls = null; // provider type default
+        workspace.isRemote = false;
+        workspace.remoteConfig = null;
+        workspace.createdAt = Date.now();
       });
     });
     newWorkspace = this.toWorkspaceObject(newWorkspace);
@@ -284,6 +298,12 @@ export default class Workspace extends Model {
       await database.write(async () => {
         updatedWorkspace = await workspace.update((ws: any) => {
           Object.assign(ws, validatedFields);
+          if (Object.prototype.hasOwnProperty.call(validatedFields, 'contextLength')) {
+            const value = Number(validatedFields.contextLength);
+            const auto = isAutoContextLength(value);
+            ws.contextLength = auto ? AUTO_CONTEXT_LENGTH : value;
+            ws.contextLengthAuto = auto;
+          }
           return Workspace.toWorkspaceObject(ws);
         });
       });
@@ -353,12 +373,15 @@ export default class Workspace extends Model {
         Object.assign(workspace, data);
         if (!workspace.name) workspace.name = Workspace.defaultName;
         if (!workspace.slug) workspace.slug = slugify(workspace.name).toLowerCase();
-        if (!workspace.system_prompt) workspace.system_prompt = Workspace.defaultSystemPrompt;
+        if (!workspace.systemPrompt) workspace.systemPrompt = Workspace.defaultSystemPrompt;
         if (workspace.temperature === undefined) workspace.temperature = Workspace.defaultTemperature;
-        if (!workspace.context_length) workspace.context_length = Workspace.defaultContextLength;
-        if (!workspace.is_remote) workspace.is_remote = data.isRemote ?? false;
-        if (!workspace.remote_config) workspace.remote_config = data.remoteConfig ?? null;
-        workspace.created_at = Date.now();
+        if (workspace.contextLength === undefined) workspace.contextLength = AUTO_CONTEXT_LENGTH;
+        if (workspace.contextLengthAuto === undefined) {
+          workspace.contextLengthAuto = data.contextLengthAuto ?? isAutoContextLength(workspace.contextLength);
+        }
+        if (!workspace.isRemote) workspace.isRemote = data.isRemote ?? false;
+        if (!workspace.remoteConfig) workspace.remoteConfig = data.remoteConfig ?? null;
+        workspace.createdAt = Date.now();
       });
     });
     newWorkspace = this.toWorkspaceObject(newWorkspace);

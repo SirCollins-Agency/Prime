@@ -139,7 +139,8 @@ export function sanitizeToolMessageSequence<T extends BudgetMessage>(messages: T
         result.push(message, ...toolBlock);
       } else if (messageText(message.content).trim()) {
         // Keep any visible assistant text as a plain message, dropping the incomplete call.
-        const { tool_calls: _dropped, ...plain } = message as any;
+        const plain = { ...(message as any) };
+        delete plain.tool_calls;
         result.push(plain as T);
       }
       i = j - 1;

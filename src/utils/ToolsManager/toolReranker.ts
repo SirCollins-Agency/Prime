@@ -1,13 +1,13 @@
-import { RERANKER_MODEL, resolveDestinationPathFromGGUFUrl } from "@/utils/models/defaults";
+import { RERANKER_MODEL } from "@/utils/models/defaults";
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { downloadFileAtomic } from "@/utils/fs/atomicDownload";
-import { initLlama, LlamaContext } from "llama.rn";
-import Telemetry from "@/utils/Telemetry";
 import NetInfo from "@react-native-community/netinfo";
 import { Alert } from "react-native";
 import i18n from "@/i18n";
+import rerankerContext from "@/utils/models/rerankerContext";
+import { selectTools, type SelectableTool } from "./toolSelector";
 
-type ToolDefinition = {
+type ToolDefinition = SelectableTool & {
     type: 'function';
     function: {
         name: string;
@@ -18,12 +18,6 @@ type ToolDefinition = {
             required: readonly string[];
         };
     };
-};
-
-type RerankResult = {
-    tool: ToolDefinition;
-    score: number;
-    originalIndex: number;
 };
 
 type RerankerOptions = {
@@ -37,21 +31,20 @@ type RerankerOptions = {
     onStatus?: (message: string) => void;
 };
 
-const LLAMA_POOLING_TYPE_RANK = 'rank' as const;
 const LEGACY_MODEL_DIRECTORY = `${RNFS.DocumentDirectoryPath}/models/gguf/sinjab/ms-marco-MiniLM-L6-v2-Q8_0-GGUF`;
 
 /**
- * Intelligent tool selection via cross-encoder reranking.
+ * Optional cross-encoder tool reranker (`jina-reranker-v1-tiny-en`, ~37 MB) on top of the fast
+ * deterministic lexical selector.
  *
- * Loads a small GGUF cross-encoder model (jina-reranker-v1-tiny-en, ~37 MB)
- * into llama.rn, scores each tool definition against the user prompt, and
- * returns the top-N most relevant tools. The model is loaded on demand and
- * released immediately after scoring to preserve device memory.
+ * Selection never downloads a model: when the reranker is missing, `rerank` returns the lexical
+ * selection. The explicit `downloadModel()` is only called from user-initiated UI (Offline
+ * Readiness panel). The shared reranker context is reused between calls and unloaded when idle.
  */
 export default class ToolReranker {
     static instance: ToolReranker;
 
-    private modelPath = resolveDestinationPathFromGGUFUrl(RERANKER_MODEL.tag);
+    private modelPath = rerankerContext.path;
     private downloading: Promise<boolean> | null = null;
 
     constructor() {
@@ -63,16 +56,12 @@ export default class ToolReranker {
         console.log(`\x1b[36m[ToolReranker]\x1b[0m ${text}`, ...args);
     }
 
-    /**
-     * Check whether the reranker model has been downloaded.
-     */
+    /** Check whether the optional reranker model has already been downloaded. */
     async isModelReady(): Promise<boolean> {
-        return RNFS.exists(this.modelPath);
+        return rerankerContext.isModelReady();
     }
 
-    /**
-     * Delete the ms-marco-MiniLM-L6-v2 model that older versions downloaded.
-     */
+    /** Delete the ms-marco-MiniLM-L6-v2 model that older versions downloaded. */
     async removeLegacyModel(): Promise<void> {
         try {
             if (await RNFS.exists(LEGACY_MODEL_DIRECTORY)) await RNFS.unlink(LEGACY_MODEL_DIRECTORY);
@@ -82,29 +71,22 @@ export default class ToolReranker {
     }
 
     /**
-     * Download the reranker model. Returns true on success.
-     * If the user is on cellular, prompts for confirmation before downloading.
-     * Calls made while a download is running share it: two downloads would write the same `.part` file.
+     * Explicitly download the reranker model. Only call from a user action.
+     * Returns true on success. Prompts on cellular data. Concurrent calls share one download.
      */
-    downloadModel(options?: { silent?: boolean }): Promise<boolean> {
+    downloadModel(): Promise<boolean> {
         if (!this.downloading) {
-            this.downloading = this.runDownload(options).finally(() => { this.downloading = null; });
+            this.downloading = this.runDownload().finally(() => { this.downloading = null; });
         }
         return this.downloading;
     }
 
-    private async runDownload(options?: { silent?: boolean }): Promise<boolean> {
+    private async runDownload(): Promise<boolean> {
         try {
             if (await RNFS.exists(this.modelPath)) return true;
 
             const netState = await NetInfo.fetch();
-            if (options?.silent) {
-                // Silent mode: only download on WiFi, skip without prompting on cellular
-                if (netState.type !== 'wifi') {
-                    this.log('Skipping silent download - not on WiFi');
-                    return false;
-                }
-            } else if (netState.type === 'cellular') {
+            if (netState.type === 'cellular') {
                 const confirmed = await new Promise<boolean>((resolve) => {
                     Alert.alert(
                         i18n.t('tools.reranker.download_required_title'),
@@ -137,9 +119,20 @@ export default class ToolReranker {
         }
     }
 
+    /** Deletes the downloaded reranker file (user action from Offline Readiness). */
+    async deleteModel(): Promise<boolean> {
+        try {
+            await rerankerContext.release();
+            if (await RNFS.exists(this.modelPath)) await RNFS.unlink(this.modelPath);
+            return true;
+        } catch (error) {
+            this.log('Failed to delete reranker model', error);
+            return false;
+        }
+    }
+
     /**
-     * Convert a tool definition into a text document for the cross-encoder.
-     * Mirrors the core app's approach: name + description + parameter descriptions.
+     * Cross-encoder document for a tool definition (name + description + parameter descriptions).
      */
     private toolToDocument(tool: ToolDefinition): string {
         const fn = tool.function;
@@ -153,94 +146,38 @@ export default class ToolReranker {
                 if (desc) parts.push(`${key}: ${desc}`);
             }
         }
-
-        // Truncate to keep the cross-encoder input short
         return parts.join(' - ').slice(0, 512);
     }
 
     /**
-     * Load the model, rerank tools, then immediately unload.
-     * Returns the top-N tools sorted by relevance, or all tools on failure.
+     * Selects the top-N tools. Uses the fast lexical selector first; if the optional local
+     * reranker model is already downloaded, its scores refine that ranking. Never downloads.
      */
     async rerank({ prompt, tools, topN, onStatus }: RerankerOptions): Promise<ToolDefinition[]> {
-        const effectiveTopN = topN;
-        if (tools.length <= effectiveTopN) return tools;
+        if (tools.length <= topN) return tools;
 
-        let context: LlamaContext | null = null;
-        try {
-            // Ensure model is available
-            if (!(await this.isModelReady())) {
-                onStatus?.(i18n.t('tools.reranker.status_downloading'));
-                const downloaded = await this.downloadModel({ silent: false });
-                if (!downloaded) {
-                    this.log('Model not available, returning all tools');
-                    return tools;
+        if (await rerankerContext.isModelReady()) {
+            try {
+                onStatus?.(i18n.t('tools.reranker.status_selecting'));
+                const startTime = Date.now();
+                const documents = tools.map((tool) => this.toolToDocument(tool));
+                const reranked = await rerankerContext.rerank(prompt, documents);
+                if (reranked) {
+                    const scored = reranked.map((entry) => ({
+                        tool: tools[entry.index],
+                        score: entry.score,
+                        originalIndex: entry.index,
+                    }));
+                    scored.sort((a, b) => b.score - a.score || a.originalIndex - b.originalIndex);
+                    this.log(`Reranked ${tools.length} tools in ${Date.now() - startTime}ms → ${Math.min(topN, tools.length)}`);
+                    return scored.slice(0, topN).map((entry) => entry.tool);
                 }
-            }
-
-            onStatus?.(i18n.t('tools.reranker.status_selecting'));
-            this.log(`Reranking ${tools.length} tools against prompt: "${prompt.slice(0, 100)}..."`);
-            const startTime = Date.now();
-
-            // Load the cross-encoder into a temporary context
-            context = await Telemetry.trackNativeModelLoad('tool_reranker', this.modelPath, { n_ctx: 512 }, () => initLlama({
-                model: this.modelPath,
-                embedding: true,
-                pooling_type: LLAMA_POOLING_TYPE_RANK,
-                n_ctx: 512,
-                n_batch: 512,
-                n_ubatch: 512,
-                use_mlock: true,
-                use_mmap: true,
-                n_gpu_layers: 0,
-            }));
-
-            // Build documents from tool definitions
-            const documents = tools.map((tool) => this.toolToDocument(tool));
-            this.log('Tool documents:', documents.map((d, i) => `[${i}] ${d.slice(0, 80)}`));
-
-            // Run cross-encoder reranking
-            const rerankResults = await context.rerank(prompt, documents);
-            const loadAndRankMs = Date.now() - startTime;
-
-            // Sort by score descending and take top-N
-            const scored: RerankResult[] = rerankResults.map((r) => ({
-                tool: tools[r.index],
-                score: r.score,
-                originalIndex: r.index,
-            }));
-            scored.sort((a, b) => b.score - a.score);
-            const selected = scored.slice(0, effectiveTopN);
-            const removed = scored.slice(effectiveTopN);
-
-            // Logging for empirical evaluation
-            this.log(`Reranking completed in ${loadAndRankMs}ms`);
-            this.log('--- Tool Reranking Results ---');
-            for (const { tool, score } of scored) {
-                this.log(`  ${score >= selected[selected.length - 1].score ? '✓' : '✗'} [${score.toFixed(4)}] ${tool.function.name}`);
-            }
-            this.log(`Selected ${selected.length}/${tools.length} tools`);
-            this.log(`Removed tools: ${removed.map((r) => r.tool.function.name).join(', ') || 'none'}`);
-
-            const originalTokenEstimate = documents.join(' ').length;
-            const selectedDocs = selected.map((s) => this.toolToDocument(s.tool));
-            const selectedTokenEstimate = selectedDocs.join(' ').length;
-            this.log(`Estimated token savings: ${originalTokenEstimate} → ${selectedTokenEstimate} chars (~${((1 - selectedTokenEstimate / originalTokenEstimate) * 100).toFixed(0)}% reduction)`);
-
-            return selected.map((s) => s.tool);
-        } catch (error) {
-            this.log('Reranking failed, returning all tools', error);
-            return tools;
-        } finally {
-            // Always release the context to free memory
-            if (context) {
-                try {
-                    await context.release();
-                    this.log('Reranker context released');
-                } catch (e) {
-                    this.log('Failed to release reranker context', e);
-                }
+            } catch (error) {
+                this.log('Reranking failed, using lexical selector', error);
             }
         }
+
+        // Fast deterministic fallback (and primary selector when the optional model is absent).
+        return selectTools(tools, prompt, { topN });
     }
 }

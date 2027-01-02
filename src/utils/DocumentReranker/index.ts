@@ -1,22 +1,16 @@
-import { RERANKER_MODEL, resolveDestinationPathFromGGUFUrl } from "@/utils/models/defaults";
-import * as RNFS from '@dr.pogodin/react-native-fs';
-import { initLlama, LlamaContext } from "llama.rn";
-import Telemetry from "@/utils/Telemetry";
 import type { SemanticSearchResult } from "@/utils/VectorDB";
-
-const LLAMA_POOLING_TYPE_RANK = 'rank' as const;
+import rerankerContext from "@/utils/models/rerankerContext";
 
 /**
- * Reranks document chunks from vector search using a cross-encoder model.
- * Uses the same jina-reranker-v1-tiny-en GGUF model as tool reranking.
+ * Optional document chunk reranker using the shared on-device cross-encoder model.
  *
  * Flow: wider vector search → cross-encoder rerank → topK results.
- * Falls back gracefully when the model isn't downloaded yet.
+ * Never downloads a model: when the optional reranker is not on disk, or ranking fails, results
+ * keep their vector-search order. The native context is shared with tool reranking and reused
+ * across calls (unloaded when idle) instead of loaded/released on every prompt.
  */
 export default class DocumentReranker {
   static instance: DocumentReranker;
-
-  private modelPath = resolveDestinationPathFromGGUFUrl(RERANKER_MODEL.tag);
 
   constructor() {
     if (DocumentReranker.instance) return DocumentReranker.instance;
@@ -28,7 +22,7 @@ export default class DocumentReranker {
   }
 
   async isModelReady(): Promise<boolean> {
-    return RNFS.exists(this.modelPath);
+    return rerankerContext.isModelReady();
   }
 
   /**
@@ -49,63 +43,35 @@ export default class DocumentReranker {
     topK: number,
   ): Promise<(SemanticSearchResult & { rerankScore: number })[]> {
     if (results.length === 0) return [];
+    const fallback = () => results.slice(0, topK).map(r => ({ ...r, rerankScore: 1 - r.score }));
     if (results.length <= topK) {
       return results.map(r => ({ ...r, rerankScore: 1 - r.score }));
     }
 
-    let context: LlamaContext | null = null;
     try {
       if (!(await this.isModelReady())) {
         this.log('Model not available, skipping rerank');
-        return results.slice(0, topK).map(r => ({ ...r, rerankScore: 1 - r.score }));
+        return fallback();
       }
 
       this.log(`Reranking ${results.length} chunks against query: "${query.slice(0, 80)}..."`);
       const startTime = Date.now();
+      const documents = results.map(r => String(r.metadata.content ?? '').slice(0, 512));
+      const reranked = await rerankerContext.rerank(query, documents);
+      if (!reranked) return fallback();
 
-      context = await Telemetry.trackNativeModelLoad('reranker', this.modelPath, { n_ctx: 512 }, () => initLlama({
-        model: this.modelPath,
-        embedding: true,
-        pooling_type: LLAMA_POOLING_TYPE_RANK,
-        n_ctx: 512,
-        n_batch: 512,
-        n_ubatch: 512,
-        use_mlock: true,
-        use_mmap: true,
-        n_gpu_layers: 0,
-      }));
-
-      const documents = results.map(r =>
-        String(r.metadata.content ?? '').slice(0, 512)
-      );
-      const rerankResults = await context.rerank(query, documents);
-      const elapsed = Date.now() - startTime;
-
-      const scored = rerankResults.map(r => ({
-        ...results[r.index],
-        rerankScore: r.score,
+      const scored = reranked.map(entry => ({
+        ...results[entry.index],
+        rerankScore: entry.score,
       }));
       scored.sort((a, b) => b.rerankScore - a.rerankScore);
       const selected = scored.slice(0, topK);
 
-      this.log(`Reranked ${results.length} → ${selected.length} chunks in ${elapsed}ms`);
-      this.log('Scores:', selected.map(s =>
-        `[rerank=${s.rerankScore.toFixed(4)} cosine=${(1 - s.score).toFixed(4)}] ${String(s.metadata.name ?? '').slice(0, 40)}`
-      ).join('\n  '));
-
+      this.log(`Reranked ${results.length} → ${selected.length} chunks in ${Date.now() - startTime}ms`);
       return selected;
     } catch (error) {
       this.log('Reranking failed, falling back to vector search order', error);
-      return results.slice(0, topK).map(r => ({ ...r, rerankScore: 1 - r.score }));
-    } finally {
-      if (context) {
-        try {
-          await context.release();
-          this.log('Context released');
-        } catch (e) {
-          this.log('Failed to release context', e);
-        }
-      }
+      return fallback();
     }
   }
 }

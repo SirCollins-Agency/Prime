@@ -71,6 +71,7 @@ export async function seedDemoThreads(): Promise<ChatRouteParams> {
         record.systemPrompt = Workspace.defaultSystemPrompt;
         record.temperature = Workspace.defaultTemperature;
         record.contextLength = Workspace.defaultContextLength;
+        record.contextLengthAuto = true;
         record.maxToolCalls = null;
         record.isRemote = false;
         record.remoteConfig = null;

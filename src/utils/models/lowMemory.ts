@@ -66,14 +66,6 @@ export async function getLowMemoryStatus(provider: unknown): Promise<LowMemorySt
   const { estimate } = profile;
   const required = profile.loaded ? LOADED_MIN_FREE_BYTES : estimate.total;
   const isLow = memory.lowMemory || memory.available < required;
-  // TODO: remove before release - temporary logging while tuning the thresholds.
-  const mb = (bytes: number) => `${Math.round(bytes / 1e6)}MB`;
-  console.log(
-    `[LowMemory] available=${mb(memory.available)} total=${mb(memory.total)} loaded=${profile.loaded} ` +
-    `required=${mb(required)} osLowMemory=${memory.lowMemory} isLow=${isLow} forced=${FORCE_LOW_MEMORY_WARNING} | ` +
-    `estimate=${mb(estimate.total)} (weights=${mb(estimate.weights)} mmproj=${mb(estimate.mmproj)} ` +
-    `kv=${mb(estimate.kvCache)} compute=${mb(estimate.compute)} margin=${mb(estimate.margin)} fromMetadata=${estimate.fromMetadata})`,
-  );
   if (!isLow && !FORCE_LOW_MEMORY_WARNING) return null;
   return { ...memory, ...profile };
 }

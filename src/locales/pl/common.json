@@ -161,7 +161,8 @@
       "tool_limits": "Limity narzędzi",
       "tool_auto_approvals": "Automatyczne zatwierdzanie narzędzi",
       "clear_temp_files": "Wyczyść pliki tymczasowe",
-      "temp_files_cleared": "Pliki tymczasowe wyczyszczone"
+      "temp_files_cleared": "Pliki tymczasowe wyczyszczone",
+      "offline_readiness": "Gotowość offline"
     },
     "tool_limits": {
       "description": "Maksymalna liczba narzędzi oferowanych modelowi w jednej odpowiedzi. Jeśli masz włączonych więcej narzędzi niż limit, oferowane są tylko te najbardziej pasujące do Twojej wiadomości. Dotyczy wszystkich obszarów roboczych.",
@@ -233,6 +234,26 @@
       "model_placeholder": "Wpisz swój model (np. {{example}})",
       "models_load_failed": "Nie można załadować modeli od tego dostawcy. Sprawdź swoje poświadczenia lub wpisz nazwę modelu ręcznie.",
       "no_tool_calls": "Stwierdzono, że ten model ma <bold>brak obsługi wywołań narzędzi</bold>. Obsługiwane będą tylko prosty czat + RAG"
+    },
+    "offline_readiness": {
+      "page_title": "Gotowość offline",
+      "description": "Prime działa offline z tym, co jest zainstalowane na tym urządzeniu. Pakiety opcjonalne są pobierane tylko wtedy, gdy wybierzesz ich pobranie.",
+      "chat_model": "Model czatu",
+      "chat_model_description": "Model na urządzeniu używany do czatu bez połączenia.",
+      "templates": "Szablony czatu",
+      "templates_description": "Dołączony pakiet szablonów i rodzin modeli do zatrzymań, narzędzi i podpowiedzi. Zawsze dostępny offline.",
+      "embedding": "Model osadzeń",
+      "embedding_description": "Wyszukuje istotne fragmenty dokumentów i umożliwia wyszukiwanie w pamięci na urządzeniu.",
+      "reranker": "Reranker (opcjonalny)",
+      "reranker_description": "Opcjonalny cross-encoder poprawiający wybór dokumentów i narzędzi.",
+      "status_ready": "Gotowe",
+      "status_missing": "Nie zainstalowano",
+      "download": "Pobierz",
+      "remove": "Usuń",
+      "downloaded": "Pobieranie zakończone",
+      "download_failed": "Pobieranie nie powiodło się",
+      "removed": "Usunięto",
+      "remove_failed": "Nie udało się usunąć"
     }
   },
   "chat": {
@@ -520,8 +541,8 @@
       "unavailable": "Żadna aplikacja na tym telefonie nie może tego otworzyć"
     },
     "limits": {
-      "reply_cut_context": "Odpowiedź została przerwana, ponieważ okno kontekstu jest pełne. Podsumuj czat, aby zwolnić miejsce, a następnie poproś model o kontynuację.",
-      "history_dropped": "Okno kontekstu jest pełne, więc starsze wiadomości zostały pominięte w tej odpowiedzi. Podsumuj czat, aby zwolnić miejsce.",
+      "reply_cut_context": "Ta odpowiedź osiągnęła limit wolnego miejsca w oknie kontekstu modelu. Podsumuj czat, aby zwolnić miejsce, a następnie poproś model o kontynuowanie.",
+      "history_dropped": "Starsze wiadomości pominięto w tej odpowiedzi, aby zmieścić się w oknie kontekstu modelu. Podsumuj czat, aby zwolnić miejsce.",
       "reply_cut_tokens": "Odpowiedź została przerwana, ponieważ osiągnęła limit tokenów modelu.",
       "summarize": "Podsumuj czat"
     }
@@ -1113,7 +1134,8 @@
       "read_failed": "Nie można przeczytać {{name}}",
       "remove_title": "Usuń załącznik",
       "remove_message": "Czy na pewno chcesz usunąć ten załącznik z czatu?",
-      "shared_content_failed": "Nie można dołączyć udostępnionej zawartości"
+      "shared_content_failed": "Nie można dołączyć udostępnionej zawartości",
+      "embedder_missing": "Model osadzeń nie jest zainstalowany. Otwórz Ustawienia → Gotowość offline, aby go pobrać, lub użyj zewnętrznego dostawcy."
     },
     "memory_warning": {
       "short": "Ostrzeżenie pamięci",
@@ -1173,7 +1195,7 @@
       "using_summary_one": "Używanie streszczenia {{count}} wcześniejszej wiadomości",
       "using_summary_other": "Używanie streszczenia {{count}} wcześniejszych wiadomości",
       "loading_model": "Ładowanie modelu do pamięci",
-      "reply_truncated": "Odpowiedź została przycięta - okno kontekstu jest pełne",
+      "reply_truncated": "Odpowiedź skrócono, aby zmieściła się w oknie kontekstu modelu",
       "tool_call_limit_reached_few": "Osiągnięto limit {{count}} wywołań narzędzi - odpowiada, korzystając z dostępnych informacji",
       "tool_call_limit_reached_many": "Osiągnięto limit {{count}} wywołań narzędzi - odpowiada, korzystając z dostępnych informacji",
       "tool_call_limit_reached_one": "Osiągnięto limit {{count}} wywołania narzędzia - odpowiada, korzystając z dostępnych informacji",
@@ -1404,7 +1426,9 @@
       "hint": "Pamiętaj, że długość kontekstu zależy również od modelu, którego używasz, i ma implikacje pamięci dla Twojego urządzenia.",
       "description": "Długość kontekstu to maksymalna liczba tokenów, które AI może użyć podczas generowania odpowiedzi.",
       "provider_managed": "Ustalone przez dostawcę",
-      "disabled_description": "Długość kontekstu dotyczy tylko modeli działających na urządzeniu. Twój obecny dostawca zarządza własnym oknem kontekstu."
+      "disabled_description": "Długość kontekstu dotyczy tylko modeli działających na urządzeniu. Twój obecny dostawca zarządza własnym oknem kontekstu.",
+      "auto": "Automatycznie",
+      "auto_placeholder": "Automatycznie (model i urządzenie)"
     },
     "max_tool_calls": {
       "title": "Maksymalna liczba zapytań",
